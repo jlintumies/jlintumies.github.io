@@ -1,0 +1,11 @@
+snp;vanhempi;ajoitus;syntyalue;otsikko;kuvaus;linkki
+Z1933;N;-350;;Kolmas N-haplon saapumiserä Suomeen;Nykyisin suurin, noin 42 % Suomen miesväestöstä. Jakautui Karjalaan ja Päijät-Hämeeseen painottuviin haaroihin.;
+VL62;Z1933;;Etelä-Karjala (Lappee/Jääski);Karjalais-savolainen alahaara;Valtava määrä suomalaisia sukuja, esim. Tolvanen (Sääminki) ja sen jälkeläissuvut Määttä, Happonen, Immonen ja Tuunanen.;
+CTS6496;VL62;750;Savo;Savon suurimpia ryhmiä;;
+CTS7189;CTS6496;900;Rantasalmi;Rantasalmen keskittymä;;
+FT106265;CTS7189;1300;;;;
+BY9969;FT106265;;;;;
+CTS9976;N;;;;;
+CTS3451;CTS9976;;;;;
+FTA56178;CTS3451;1500;;Mäkelien ja Mattisten yhteinen haara;;
+Y53132;N;;;Huovisten isälinja;Ei kuulu Suomeen tulleisiin kolmeen N-päähaaraan.;

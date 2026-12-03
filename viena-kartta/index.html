@@ -297,10 +297,12 @@ function buildDb(kRows, sRows, hRows, yRows) {
       lon: parseCoord(pick(r, 'lon', 'pituusaste_lon', 'pituusaste')),
       tyyppi: norm(pick(r, 'tyyppi')) || 'viena',
       lisatieto: pick(r, 'lisatieto'),
-      sampo: sampoUrl(pick(r, 'sampo'), 'paikat'),
+      sampo: '',
       kuva: pick(r, 'kuva'),
       suvut: []
     };
+    // Sampon osoite on muotoa /paikat/<ascii-nimi>; oma sarake voittaa, vertailupaikoille ei oletusta
+    k.sampo = sampoUrl(pick(r, 'sampo') || (k.tyyppi === 'viena' ? id : ''), 'paikat');
     if (k.lat == null || k.lon == null) warn(`Kylältä "${k.nimi}" puuttuvat koordinaatit tai ne ovat väärässä muodossa.`);
     if (DB.kylat.has(id)) warn(`Kylä-id "${id}" esiintyy kahdesti.`);
     DB.kylat.set(id, k);
@@ -325,7 +327,7 @@ function buildDb(kRows, sRows, hRows, yRows) {
       kuva: pick(r, 'kuva', 'sukupuukuva'),
       linkit: pick(r, 'linkit'),
       paivitetty: parseDate(pick(r, 'paivitetty')),
-      sampo: sampoUrl(pick(r, 'sampo'), 'suvut')
+      sampo: sampoUrl(pick(r, 'sampo') || id, 'suvut')
     };
     f.uusi = isNew(f.paivitetty);
     if (f.testattu && !f.snp) warn(`Suku ${nimi} on merkitty testatuksi, mutta SNP puuttuu.`);

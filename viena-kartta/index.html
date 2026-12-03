@@ -253,7 +253,7 @@ async function loadCsv(url) {
 
 /* ---------- Google Sheets: yksi välilehti, kylärivi + sen alle sukurivit ---------- */
 const canon = n => key(n).split('_').filter(w => w && w !== 'historiallinen' && w !== 'kyla').join('_');
-function fromSheet(rows, localK) {
+function fromSheet(rows, localK, localS = []) {
   const byCanon = new Map();
   for (const r of localK) {
     const id = key(pick(r, 'kyla_id') || pick(r, 'nimi'));
@@ -280,6 +280,17 @@ function fromSheet(rows, localK) {
     fams.set(id, { suku_id: id, sukunimi: nimi, muunnelmat: muut, kylat: [cur],
       testattu: pick(r, 'testattu_kylla_ei', 'testattu'), snp: pick(r, 'haploryhma', 'snp'),
       kuvaus: pick(r, 'perustietoteksti', 'kuvaus'), kuva: pick(r, 'sukupuukuva', 'kuva') });
+  }
+  // Paikallinen suvut.csv täydentää: puuttuvat kentät (testi, kantaisä, Sampo…) ja taulukosta puuttuvat suvut
+  const extra = ['testi', 'kantaisa', 'kirkonkirjat_alkaen', 'linkit', 'paivitetty', 'sampo'];
+  for (const r of localS) {
+    const id = key(pick(r, 'suku_id') || pick(r, 'sukunimi'));
+    if (!id) continue;
+    const f = fams.get(id);
+    if (!f) { fams.set(id, { ...r, muunnelmat: split(pick(r, 'muunnelmat')), kylat: split(pick(r, 'kylat')).map(key) }); continue; }
+    for (const e of extra) if (!f[e] && pick(r, e)) f[e] = pick(r, e);
+    for (const m of split(pick(r, 'muunnelmat'))) if (!f.muunnelmat.includes(m)) f.muunnelmat.push(m);
+    if (!f.kuvaus) f.kuvaus = pick(r, 'kuvaus');
   }
   const sRows = [...fams.values()].map(f => ({ ...f, muunnelmat: f.muunnelmat.join(';'), kylat: f.kylat.join(';') }));
   return { kRows: [...kyl.values()], sRows };
@@ -867,13 +878,12 @@ async function init() {
     const useSheet = CONFIG.sheet && new URLSearchParams(location.search).get('lahde') !== 'paikallinen';
     let [k, s, h, y, sh] = await Promise.all([
       loadCsv(CONFIG.kylat).catch(e => { if (!useSheet) throw e; return []; }),
-      useSheet ? Promise.resolve([]) : loadCsv(CONFIG.suvut),
+      loadCsv(CONFIG.suvut).catch(e => { if (!useSheet) throw e; return []; }),
       loadCsv(CONFIG.haplo).catch(e => { warn('Haploryhmät-tiedostoa ei voitu ladata: ' + e.message); return []; }),
       loadCsv(CONFIG.yhteydet).catch(e => { warn('Yhteydet-tiedostoa ei voitu ladata: ' + e.message); return []; }),
       useSheet ? loadCsv(CONFIG.sheet).catch(e => { warn('Google Sheets -taulukkoa ei voitu ladata: ' + e.message); return null; }) : null
     ]);
-    if (useSheet && sh) { ({ kRows: k, sRows: s } = fromSheet(sh, k)); state.source = 'Google Sheets'; }
-    else if (useSheet) { s = await loadCsv(CONFIG.suvut); state.source = 'paikalliset tiedostot'; }
+    if (useSheet && sh) { ({ kRows: k, sRows: s } = fromSheet(sh, k, s)); state.source = 'Google Sheets'; }
     else state.source = 'paikalliset tiedostot';
     buildDb(k, s, h, y);
   } catch (e) {

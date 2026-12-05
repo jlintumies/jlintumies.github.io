@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Pielisjärven asiakirjahaku · Brahea ja Pielisjärvi 1650–1810</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Spectral:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --meri: #2C4051; --meri2: #1F2E3B; --leima: #B8511F; --leima2: #9A4218;
+    --muste: #1F2B36; --jaa: #5E6E7C; --paperi: #FBFAF7; --ruutu: #DCD8CF; --vaalea: #EEF1F4;
+    --kulta: #D9A441;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paperi); color: var(--muste); font-family: 'Spectral', Georgia, serif; font-size: 18px; line-height: 1.55; }
+  a { color: var(--leima); }
+  button { font: inherit; cursor: pointer; }
+  i, em { font-style: italic; }
+
+  /* ---------- otsake ---------- */
+  .otsake { position: relative; color: #fff; background: var(--meri2); overflow: hidden; }
+  .otsake::before { content: ""; position: absolute; inset: 0; background: url('kartta-1818.jpg') center 40% / cover no-repeat; opacity: 0.38; filter: sepia(0.35) saturate(0.8); }
+  .otsake::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(31,46,59,0.96) 0%, rgba(31,46,59,0.86) 45%, rgba(31,46,59,0.45) 100%); }
+  .otsake .sisa { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 46px 28px 34px; display: grid; grid-template-columns: 150px 1fr; gap: 34px; align-items: center; }
+  .sinetti { width: 150px; height: 150px; border-radius: 50%; border: 3px solid var(--leima); background: #fff url('sinetti.jpg') center / cover; box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+  .ylarivi { font-family: 'Archivo Narrow', sans-serif; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; font-size: 13px; color: var(--kulta); }
+  .otsake h1 { font-family: 'Spectral', serif; font-weight: 600; font-size: clamp(34px, 5vw, 54px); line-height: 1.08; margin: 8px 0 10px; }
+  .otsake .johdanto { font-size: 19px; max-width: 760px; color: #E6EBEF; font-weight: 300; }
+  .luvut { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 28px 30px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .luku { border-top: 1px solid rgba(255,255,255,0.28); padding-top: 10px; }
+  .luku b { display: block; font-family: 'Spectral', serif; font-weight: 600; font-size: 30px; color: #fff; line-height: 1.1; }
+  .luku span { font-family: 'Archivo Narrow', sans-serif; font-size: 14px; letter-spacing: 0.06em; color: #C9D3DB; }
+  .kuvateksti-otsake { position: absolute; right: 14px; bottom: 8px; z-index: 1; font-size: 11px; font-style: italic; color: rgba(255,255,255,0.55); }
+
+  /* ---------- välilehdet ---------- */
+  .valilehdet { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--ruutu); box-shadow: 0 2px 10px rgba(31,43,54,0.06); }
+  .valilehdet .sisa { max-width: 1180px; margin: 0 auto; padding: 0 20px; display: flex; gap: 2px; overflow-x: auto; }
+  .valilehdet a { flex: none; display: block; padding: 15px 16px 13px; font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 0.04em; color: var(--meri); text-decoration: none; border-bottom: 3px solid transparent; }
+  .valilehdet a:hover { color: var(--leima); }
+  .valilehdet a[aria-current="page"] { color: var(--leima); border-bottom-color: var(--leima); }
+
+  /* ---------- runko ---------- */
+  main { max-width: 1180px; margin: 0 auto; padding: 34px 28px 60px; }
+  .paneeli { display: none; }
+  .paneeli.auki { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+  .paneeli.leve.auki { grid-template-columns: minmax(0, 1fr); }
+  .paneeli h2 { font-family: 'Spectral', serif; font-weight: 600; font-size: 32px; color: var(--meri); line-height: 1.15; }
+  .paneeli .ingressi { margin: 8px 0 20px; font-size: 18px; color: var(--jaa); max-width: 760px; }
+  .sivupalkki { background: var(--vaalea); padding: 20px 22px; font-size: 15px; line-height: 1.55; position: sticky; top: 74px; }
+  .sivupalkki h3 { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meri); margin: 14px 0 6px; }
+  .sivupalkki h3:first-child { margin-top: 0; }
+  .sivupalkki p + p { margin-top: 8px; }
+  .sivupalkki ul { padding-left: 18px; }
+  .sivupalkki li { margin: 3px 0; }
+  .sivupalkki .esim { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 13px; background: #fff; border: 1px solid var(--ruutu); padding: 1px 6px; margin: 2px 2px 2px 0; cursor: pointer; color: var(--meri); }
+  .sivupalkki .esim:hover { border-color: var(--leima); color: var(--leima); }
+
+  /* ---------- hakulomakkeet ---------- */
+  .haku { background: #fff; border: 1px solid var(--ruutu); padding: 20px 22px; box-shadow: 0 1px 3px rgba(31,43,54,0.05); }
+  .haku label.otsikko { display: block; font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meri); margin-bottom: 8px; }
+  .hakurivi { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hakurivi input[type=search] { flex: 1 1 280px; min-width: 0; font: inherit; font-size: 19px; padding: 11px 14px; border: 1px solid #B9C1C8; background: #fff; color: var(--muste); }
+  .hakurivi input[type=search]:focus { outline: 2px solid var(--leima); outline-offset: -1px; border-color: var(--leima); }
+  .nappi { font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 0.06em; padding: 0 22px; min-height: 48px; border: 1px solid var(--leima); background: var(--leima); color: #fff; }
+  .nappi:hover { background: var(--leima2); border-color: var(--leima2); }
+  .nappi.toissij { background: transparent; color: var(--meri); border-color: var(--meri); }
+  .nappi.toissij:hover, .nappi.toissij[aria-expanded="true"] { background: var(--meri); color: #fff; }
+  .suodatin { margin-top: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 15px; color: var(--jaa); }
+  .suodatin select { font: inherit; font-size: 15px; padding: 5px 8px; border: 1px solid #B9C1C8; background: #fff; color: var(--muste); }
+  .harvat { display: block; margin-top: 10px; font-size: 15px; color: var(--jaa); cursor: pointer; }
+  .harvat input { margin-right: 6px; accent-color: var(--leima); }
+  .tila { margin: 16px 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--jaa); min-height: 18px; }
+
+  /* ---------- tulokset ---------- */
+  .tulokset { list-style: none; }
+  .tulos { padding: 16px 0 16px; border-bottom: 1px solid var(--ruutu); }
+  .tulos .lahde { font-family: 'Archivo Narrow', sans-serif; font-size: 14px; letter-spacing: 0.06em; color: var(--jaa); }
+  .tulos .merkki { display: inline-block; margin-left: 8px; padding: 0 6px; font-size: 12px; letter-spacing: 0.05em; border: 1px solid var(--ruutu); color: var(--jaa); }
+  .tulos .merkki.kone { border-color: #E2C9B9; color: var(--leima2); }
+  .tulos h3 { font-family: 'Spectral', serif; font-weight: 600; font-size: 20px; color: var(--meri); margin: 2px 0 4px; line-height: 1.3; }
+  .tulos .ote { font-size: 17px; }
+  .tulos mark { background: #F6DFC9; color: inherit; padding: 0 1px; }
+  .tulos .toiminnot { margin-top: 6px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 15px; }
+  .linkki { background: none; border: 0; padding: 0; color: var(--leima); text-decoration: underline; font-size: 15px; }
+  .tulos a.astia { font-family: 'Archivo Narrow', sans-serif; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; }
+  .tulos a.astia::after { content: " ↗"; }
+  .tulos .ote.lukittu { color: #3C4A56; }
+  .tulos .ote.lukittu::after { content: ""; }
+
+  .nimitulokset { list-style: none; }
+  .nimiryhma { border-bottom: 1px solid var(--ruutu); padding: 12px 0; }
+  .nimiryhma > button { background: none; border: 0; padding: 0; text-align: left; color: var(--muste); font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 22px; }
+  .nimiryhma > button::before { content: "▸ "; color: var(--leima); font-size: 16px; }
+  .nimiryhma.auki > button::before { content: "▾ "; }
+  .nimiryhma > button:hover { color: var(--leima); }
+  .nimiryhma .lkm { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--jaa); margin-left: 8px; font-weight: 400; }
+  .nimiryhma .muodot { font-size: 14px; color: var(--jaa); font-style: italic; margin-left: 20px; }
+  .maininnat { width: 100%; border-collapse: collapse; margin: 10px 0 4px 20px; font-size: 15px; max-width: calc(100% - 20px); }
+  .maininnat td { padding: 5px 10px 5px 0; border-bottom: 1px solid #ECE9E2; vertical-align: top; }
+  .maininnat td.v { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--jaa); white-space: nowrap; }
+  .maininnat td.l { font-size: 13px; color: var(--jaa); }
+  .lisaanimia { margin: 8px 0 0 20px; background: none; border: 1px solid var(--ruutu); padding: 5px 10px; color: var(--meri); font-size: 15px; }
+
+  .kirjaimet { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 14px; }
+  .kirjaimet button { min-width: 36px; padding: 6px 8px; background: #fff; border: 1px solid var(--ruutu); color: var(--meri); font-family: 'IBM Plex Mono', monospace; font-size: 14px; }
+  .kirjaimet button:hover { border-color: var(--leima); color: var(--leima); }
+  .kirjaimet button[aria-selected="true"] { background: var(--leima); border-color: var(--leima); color: #fff; }
+  .kirjaimet button small { font-size: 10px; opacity: 0.7; margin-left: 2px; }
+  .luettelo { margin-top: 6px; }
+
+  .aiheryhma { margin-top: 18px; }
+  .aiheryhma h3 { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meri); margin-bottom: 6px; }
+  .aiheryhma .napit { display: flex; flex-wrap: wrap; gap: 6px; }
+  .aiheryhma button { background: #fff; border: 1px solid var(--ruutu); color: var(--muste); padding: 4px 10px; font-size: 15px; }
+  .aiheryhma button:hover { border-color: var(--leima); color: var(--leima); }
+  .aiheryhma button.valittu { background: var(--leima); border-color: var(--leima); color: #fff; }
+  .aiheryhma button small { font-family: 'IBM Plex Mono', monospace; font-size: 11px; opacity: 0.65; margin-left: 4px; }
+
+  /* ---------- aikajana ---------- */
+  .aikajana-runko { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 34px; align-items: start; }
+  .aikajana { list-style: none; max-height: 72vh; overflow-y: auto; border-left: 2px solid var(--meri); padding-left: 0; position: sticky; top: 74px; }
+  .aikajana li.vuosisata { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 13px; color: var(--leima); padding: 14px 0 4px 16px; }
+  .aikajana button { display: grid; grid-template-columns: 52px 1fr; gap: 8px; width: 100%; text-align: left; background: none; border: 0; padding: 6px 10px 6px 16px; font-size: 16px; color: var(--muste); line-height: 1.3; }
+  .aikajana button:hover { background: var(--vaalea); }
+  .aikajana button.valittu { background: var(--meri); color: #fff; }
+  .aikajana .v { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--jaa); padding-top: 2px; }
+  .aikajana button.valittu .v { color: var(--kulta); }
+  .aikajana li.iso button { color: var(--jaa); font-style: italic; font-size: 15px; }
+  .aikajana li.iso button.valittu { color: #fff; }
+  .tapahtuma { background: var(--meri); color: #fff; padding: 20px 24px; margin-bottom: 10px; display: none; }
+  .tapahtuma .v { font-family: 'IBM Plex Mono', monospace; color: var(--kulta); font-size: 14px; }
+  .tapahtuma h3 { font-family: 'Spectral', serif; font-weight: 600; font-size: 26px; margin: 2px 0 6px; }
+  .tyhjä { color: var(--jaa); font-style: italic; }
+
+  /* ---------- tietoa ---------- */
+  .tietoa { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; }
+  .tietoa h3 { font-family: 'Spectral', serif; font-weight: 600; font-size: 22px; color: var(--meri); margin: 26px 0 6px; }
+  .tietoa h3:first-of-type { margin-top: 10px; }
+  .tietoa p + p { margin-top: 10px; }
+  .tietoa ul { padding-left: 22px; margin-top: 6px; }
+  .tietoa li { margin: 4px 0; }
+  .tietoa table { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 16px; }
+  .tietoa th, .tietoa td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--ruutu); vertical-align: top; }
+  .tietoa th { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--meri); }
+  .tietoa td.n { font-family: 'IBM Plex Mono', monospace; font-size: 14px; white-space: nowrap; }
+  .tietoa figure img { width: 100%; display: block; border: 1px solid var(--ruutu); box-shadow: 0 4px 14px rgba(31,43,54,0.12); }
+  .tietoa figcaption { font-size: 13px; font-style: italic; color: var(--jaa); margin-top: 6px; }
+  .tasot { margin-top: 10px; }
+  .tasot div { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 6px 0; }
+  .tasot b { font-family: 'IBM Plex Mono', monospace; color: var(--leima); }
+
+  footer { background: var(--meri2); color: #C9D3DB; font-size: 15px; }
+  footer .sisa { max-width: 1180px; margin: 0 auto; padding: 26px 28px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a { color: #fff; }
+
+  @media (max-width: 960px) {
+    .paneeli.auki, .tietoa, .aikajana-runko { grid-template-columns: 1fr; }
+    .sivupalkki, .aikajana { position: static; }
+    .aikajana { max-height: 46vh; }
+    .luvut { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .otsake .sisa { grid-template-columns: 1fr; gap: 16px; padding-top: 30px; }
+    .sinetti { width: 96px; height: 96px; }
+    .luvut, .kuvateksti-otsake { display: none; }
+    .otsake .sisa { padding-bottom: 26px; }
+    main { padding: 24px 16px 50px; }
+    .hakurivi .nappi { flex: 1 1 auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="otsake">
+  <div class="sisa">
+    <div class="sinetti" role="img" aria-label="Brahean kaupungin sinetti"></div>
+    <div>
+      <div class="ylarivi">Brahea ja Pielisjärvi · 1650–1810</div>
+      <h1>Pielisjärven asiakirjahaku</h1>
+      <p class="johdanto">Hae henkilöitä, kyliä ja tapahtumia Pielisjärven, Lieksan, Nurmeksen ja Brahean kaupungin tuomiokirjoista. Jokainen osuma vie alkuperäiseen sivuun Kansallisarkiston Astiassa.</p>
+    </div>
+  </div>
+  <div class="luvut">
+    <div class="luku"><b>9 985</b><span>tuomiokirjasivua</span></div>
+    <div class="luku"><b>49 805</b><span>henkilömainintaa</span></div>
+    <div class="luku"><b>22 875</b><span>paikkamainintaa</span></div>
+    <div class="luku"><b>125</b><span>raporttia ja muistiota</span></div>
+  </div>
+  <div class="kuvateksti-otsake">Taustalla Lieksan kylän verollepanokartta 1818–1819 (Kansallisarkisto)</div>
+</header>
+
+<nav class="valilehdet" aria-label="Haut">
+  <div class="sisa">
+    <a href="#henkilot" data-p="henkilot">Henkilöt</a>
+    <a href="#paikat" data-p="paikat">Paikat</a>
+    <a href="#tuomiokirjat" data-p="tuomiokirjat">Tuomiokirjojen teksti</a>
+    <a href="#raportit" data-p="raportit">Raportit ja muistiot</a>
+    <a href="#aikajana" data-p="aikajana">Aikajana</a>
+    <a href="#tietoa" data-p="tietoa">Aineisto ja ohjeet</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ================= HENKILÖT ================= -->
+  <section class="paneeli" id="p-henkilot">
+    <div>
+      <h2>Henkilöt tuomiokirjoissa</h2>
+      <p class="ingressi">Nimihakemisto kokoaa jokaisen henkilömaininnan Pielisjärveä, Lieksaa, Nurmesta tai Braheaa koskevilta tuomiokirjasivuilta 1650–1810. Saman nimen eri kirjoitusasut on yhdistetty.</p>
+      <form class="haku" id="nimilomake" autocomplete="off">
+        <label class="otsikko" for="nimi">Sukunimi tai nimen alku</label>
+        <div class="hakurivi">
+          <input id="nimi" type="search" placeholder="Esim. Mustonen, Sapattinen, Affleck">
+          <button class="nappi" type="submit">Hae nimeä</button>
+          <button class="nappi toissij" id="kaikkinimet" type="button" aria-expanded="false">Selaa nimiluetteloa</button>
+        </div>
+      </form>
+      <section id="nimiluettelo" hidden>
+        <div class="kirjaimet" id="kirjaimet" role="tablist" aria-label="Alkukirjain"></div>
+        <label class="harvat"><input type="checkbox" id="harvat" checked> Piilota nimet, joilla on vain yksi maininta (usein koneluennan virheitä)</label>
+        <p class="tila" id="luettelotila"></p>
+        <ol class="nimitulokset luettelo" id="luettelo"></ol>
+      </section>
+      <div class="tila" id="nimitila" role="status"></div>
+      <ol class="nimitulokset" id="nimitulokset"></ol>
+    </div>
+    <aside class="sivupalkki">
+      <h3>Näin haet</h3>
+      <p>Kirjoita sukunimi tai sen alku. Haku tuntee vanhat kirjoitusasut: <i>Mustoin</i>, <i>Mustoinen</i> ja <i>Mustonen</i> löytyvät samalla haulla, samoin naisten <i>-tar</i>-päätteet.</p>
+      <p>Klikkaa nimeä, niin näet jokaisen maininnan vuoden, koko nimen, mahdollisen kylän ja linkin alkuperäiseen sivuun.</p>
+      <h3>Kokeile</h3>
+      <p><span class="esim" data-k="nimi">Ikonen</span><span class="esim" data-k="nimi">Affleck</span><span class="esim" data-k="nimi">Sabbathin</span><span class="esim" data-k="nimi">Turunen</span><span class="esim" data-k="nimi">Stenius</span></p>
+      <h3>Muista</h3>
+      <p>Nimet on poimittu koneluetusta tekstistä. Osa puuttuu ja osa on väärin luettu. Tarkista maininta aina Astian sivukuvasta.</p>
+    </aside>
+  </section>
+
+  <!-- ================= PAIKAT ================= -->
+  <section class="paneeli" id="p-paikat">
+    <div>
+      <h2>Kylät ja paikat</h2>
+      <p class="ingressi">Paikannimihakemisto poimii samoilta sivuilta kylät, pitäjät, talot ja vesistöt. Yleisimmille paikoille on lisätty nykyinen nimi.</p>
+      <form class="haku" id="paikkalomake" autocomplete="off">
+        <label class="otsikko" for="paikka">Kylä, pitäjä tai talo</label>
+        <div class="hakurivi">
+          <input id="paikka" type="search" placeholder="Esim. Vuonislahti, Liexa, Kylänlahti">
+          <button class="nappi" type="submit">Hae paikkaa</button>
+          <button class="nappi toissij" id="kaikkipaikat" type="button" aria-expanded="false">Selaa paikkaluetteloa</button>
+        </div>
+      </form>
+      <section id="paikkaluettelo" hidden>
+        <div class="kirjaimet" id="pkirjaimet" role="tablist" aria-label="Alkukirjain"></div>
+        <label class="harvat"><input type="checkbox" id="pharvat" checked> Piilota paikat, joilla on vain yksi maininta</label>
+        <p class="tila" id="pluettelotila"></p>
+        <ol class="nimitulokset luettelo" id="pluettelo"></ol>
+      </section>
+      <div class="tila" id="paikkatila" role="status"></div>
+      <ol class="nimitulokset" id="paikkatulokset"></ol>
+    </div>
+    <aside class="sivupalkki">
+      <h3>Näin haet</h3>
+      <p>Haku toimii sekä nykynimellä että vanhalla kirjoitusasulla: <i>Lieksa</i> löytää myös <i>Liexa</i> ja <i>Lexa</i>, <i>Pielisjärvi</i> myös <i>Pjelisjerfvi</i>.</p>
+      <p>Paikat tunnistetaan sanoista kuten <i>by</i>, <i>Sochn</i>, <i>Pogost</i> ja <i>ifrån</i>. Jos maininnan yhteydessä on henkilö, hänen nimensä näkyy rivillä.</p>
+      <h3>Kokeile</h3>
+      <p><span class="esim" data-k="paikka">Vuonislahti</span><span class="esim" data-k="paikka">Vedensuu</span><span class="esim" data-k="paikka">Kelvä</span><span class="esim" data-k="paikka">Paalasmaa</span><span class="esim" data-k="paikka">Nurmes</span></p>
+      <h3>Vinkki</h3>
+      <p>Jos nykynimi ei tuota osumaa, kokeile <i>w</i>- tai <i>fw</i>-kirjoitusasua: <i>Wuonislax</i>, <i>Kelfwä</i>.</p>
+    </aside>
+  </section>
+
+  <!-- ================= TUOMIOKIRJAT ================= -->
+  <section class="paneeli" id="p-tuomiokirjat">
+    <div>
+      <h2>Tuomiokirjojen koko teksti</h2>
+      <p class="ingressi">Hae mitä tahansa sanaa 9 985 tuomiokirjasivun koneluetusta tekstistä tai valitse aihe valmiista luettelosta.</p>
+      <form class="haku" id="tklomake" autocomplete="off">
+        <label class="otsikko" for="tkq">Sanat pöytäkirjan kielellä</label>
+        <div class="hakurivi">
+          <input id="tkq" type="search" placeholder="Esim. hofläger Liexa tai kyrkia">
+          <button class="nappi" type="submit">Hae tekstistä</button>
+          <button class="nappi toissij" id="aiheet" type="button" aria-expanded="false">Aiheluettelo</button>
+        </div>
+        <div class="suodatin">
+          <span>Vuodet</span>
+          <select id="tkalku" aria-label="Alkaen"></select>
+          <span>–</span>
+          <select id="tkloppu" aria-label="Päättyen"></select>
+        </div>
+      </form>
+      <section id="aiheluettelo" hidden>
+        <p class="tila">189 oikeuden aihetta suomeksi. Aihe hakee tekstistä sen ruotsinkieliset vastineet vanhoin kirjoitusasuin. Luku kertoo, monellako sivulla aihe esiintyy koko aineistossa.</p>
+        <div id="aiheryhmat"></div>
+      </section>
+      <div class="tila" id="tktila" role="status"></div>
+      <ol class="tulokset" id="tktulokset"></ol>
+    </div>
+    <aside class="sivupalkki">
+      <h3>Näin haet</h3>
+      <p>Pöytäkirjat ovat ruotsiksi ja 1600–1700-luvun kirjoitusasulla. Kirjoita sanat niin kuin ne asiakirjassa ovat.</p>
+      <ul>
+        <li>Haku löytää sanan alun: <i>Mustoin</i> löytää myös <i>Mustoinen</i>.</li>
+        <li>Kaikkien sanojen on oltava samalla sivulla.</li>
+        <li>Rajaa vuosikymmenillä, niin haku on nopeampi.</li>
+      </ul>
+      <h3>Kokeile</h3>
+      <p><span class="esim" data-k="tkq">hofläger</span><span class="esim" data-k="tkq">skantz</span><span class="esim" data-k="tkq">björn</span><span class="esim" data-k="tkq">kyrkioherde Stenius</span><span class="esim" data-k="tkq">Pankakoski</span></p>
+      <h3>Hyödyllisiä sanoja</h3>
+      <p><i>by</i> kylä · <i>hemman</i> tila · <i>enka</i> leski · <i>skuld</i> velka · <i>stöld</i> varkaus · <i>kyrka</i> kirkko · <i>gränts</i> raja · <i>fiske</i> kalastus</p>
+    </aside>
+  </section>
+
+  <!-- ================= RAPORTIT ================= -->
+  <section class="paneeli" id="p-raportit">
+    <div>
+      <h2>Raportit ja muistiot</h2>
+      <p class="ingressi">Haku käy läpi Brahean ja Pielisjärven historiaa käsittelevät 125 raporttia, taustamuistiota ja työaineistoa. Tulos kertoo, mistä dokumentista ja miltä sivulta asia löytyy.</p>
+      <form class="haku" id="lomake" autocomplete="off">
+        <label class="otsikko" for="kysymys">Hakusanat tai kysymys</label>
+        <div class="hakurivi">
+          <input id="kysymys" type="search" placeholder="Esim. missä Brahean kirkko seisoi?">
+          <button class="nappi" type="submit">Hae</button>
+        </div>
+        <div class="suodatin">
+          <span>Rajaa</span>
+          <select id="osio" aria-label="Rajaa aineiston mukaan"><option value="">Kaikki aineistot</option></select>
+        </div>
+      </form>
+      <div class="tila" id="tila" role="status">Ladataan hakemistoa…</div>
+      <ol class="tulokset" id="tulokset"></ol>
+    </div>
+    <aside class="sivupalkki">
+      <h3>Mitä tulos näyttää</h3>
+      <p>Dokumentin nimen, sivun ja kohdan alun. Raportit eivät ole luettavissa tällä sivulla. Jos tarvitset kohdan kokonaan, kysy: <a href="mailto:jujukol@gmail.com">jujukol@gmail.com</a>.</p>
+      <p>Kansallisarkiston koneluetuista pöytäkirjoista näet koko kohdan ja linkin alkuperäiseen sivuun.</p>
+      <h3>Kokeile</h3>
+      <p><span class="esim" data-k="kysymys">Missä Brahean kirkko seisoi?</span><span class="esim" data-k="kysymys">Simo Hurtta</span><span class="esim" data-k="kysymys">Mustoset ja hovileiri</span><span class="esim" data-k="kysymys">kirkon palo 1828</span><span class="esim" data-k="kysymys">skanssi</span></p>
+      <h3>Merkinnät</h3>
+      <p>Muistioissa [A] tarkoittaa alkuperäisestä asiakirjasta luettua, [H] tekstihakua, [K] kirjallisuutta ja [P] päätelmää.</p>
+    </aside>
+  </section>
+
+  <!-- ================= AIKAJANA ================= -->
+  <section class="paneeli leve" id="p-aikajana">
+    <div>
+      <h2>Aikajana 1595–1936</h2>
+      <p class="ingressi">108 Lieksan ja Pielisjärven tapahtumaa sekä kursiivilla 30 valtakunnan tapahtumaa. Valitse tapahtuma, niin näet, mitä raporteissa ja muistioissa siitä kerrotaan.</p>
+      <div class="aikajana-runko">
+        <ol class="aikajana" id="aikajanalista"></ol>
+        <div>
+          <section class="tapahtuma" id="tapahtuma" aria-live="polite"><div class="v" id="tv"></div><h3 id="tt"></h3><p id="tk"></p></section>
+          <p class="tyhjä" id="ajtyhja">Valitse tapahtuma vasemmalta.</p>
+          <div class="tila" id="ajtila"></div>
+          <ol class="tulokset" id="ajtulokset"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIETOA ================= -->
+  <section class="paneeli leve" id="p-tietoa">
+    <div class="tietoa">
+      <div>
+        <h2>Aineisto ja ohjeet</h2>
+        <p class="ingressi">Haun pohjana on Kansallisarkiston digitoima ja tekoälyllä koneluettu tuomiokirja-aineisto sekä oma Brahea- ja Pielisjärvi-tutkimukseni syksyltä 2026.</p>
+
+        <h3>Mitä aineisto sisältää</h3>
+        <table>
+          <tr><th>Osa</th><th>Sisältö</th><th>Laajuus</th></tr>
+          <tr><td>Tuomiokirjat</td><td>Kaikki Pielisjärveä, Lieksaa, Nurmesta tai Braheaa mainitsevat koneluetut tuomiokirjasivut. Lähteinä Brahean raastuvanoikeus, Kajaanin vapaaherrakunta, Käkisalmen läänin tuomiokunta, Karjalan laamannikunta sekä Karjalan, Karjalan ylisen ja alisen tuomiokunnan pöytäkirjat.</td><td class="n">9 985 sivua<br>1650–1810</td></tr>
+          <tr><td>Nimihakemisto</td><td>Henkilömaininnat noilta sivuilta, kirjoitusasut yhdistettyinä.</td><td class="n">49 805 mainintaa<br>5 750 sukunimeä</td></tr>
+          <tr><td>Paikkahakemisto</td><td>Kylät, pitäjät, talot ja vesistöt, nykynimet yleisimmille.</td><td class="n">22 875 mainintaa<br>3 639 nimeä</td></tr>
+          <tr><td>Aiheluettelo</td><td>Oikeuden aiheet ja syytteet suomeksi, haku ruotsinkielisillä vastineilla.</td><td class="n">189 aihetta</td></tr>
+          <tr><td>Raportit ja muistiot</td><td>Omat raporttini, taustamuistiot, transkriptiot ja koneluetut Brahean pöytäkirjat. Haettavissa, ei luettavissa.</td><td class="n">125 dokumenttia</td></tr>
+          <tr><td>Aikajana</td><td>Paikalliset ja valtakunnalliset tapahtumat.</td><td class="n">138 tapahtumaa</td></tr>
+        </table>
+
+        <h3>Koneluenta ja sen rajat</h3>
+        <p>Kansallisarkisto on lukenut käsinkirjoitetut pöytäkirjat tekoälyllä tekstiksi. Koneluenta on nopea mutta erehtyväinen: se sekoittaa nimiä, kirjaimia ja numeroita, ja osa sivuista on luettu huonosti. Siksi:</p>
+        <ul>
+          <li>Hakemisto voi jättää nimen löytämättä, vaikka se on sivulla.</li>
+          <li>Osa hakemiston nimistä on koneluennan virheitä. Nimet, joilla on vain yksi maininta, kannattaa tarkistaa erityisen huolella.</li>
+          <li>Jokaisen tuloksen yhteydessä on linkki alkuperäiseen sivukuvaan Astiassa. Tieto on varmistettu vasta, kun olet lukenut sen kuvasta.</li>
+        </ul>
+
+        <h3>Vanhat kirjoitusasut</h3>
+        <p>1600- ja 1700-luvun kirjurit kirjoittivat nimet korvakuulolta ja ruotsin oikeinkirjoituksella. Sama mies voi olla <i>Iggoin</i>, <i>Iggonen</i> ja <i>Ikonen</i>, sama kylä <i>Wuonislax</i> ja <i>Vuonislahti</i>. Nimi- ja paikkahaku yhdistävät tavallisimmat vaihtelut: w ja v, fw ja v, ck ja k, -oin ja -onen. Tekstihaku etsii vain sitä, mitä kirjoitat.</p>
+
+        <h3>Varmuusmerkinnät muistioissa</h3>
+        <div class="tasot">
+          <div><b>[A]</b><span>Luettu alkuperäisestä asiakirjasta tai kartasta.</span></div>
+          <div><b>[H]</b><span>Löytynyt tekstihaulla, tarkistamatta sivukuvasta.</span></div>
+          <div><b>[K]</b><span>Kirjallisuudesta, esimerkiksi Pielisjärven historiasta.</span></div>
+          <div><b>[P]</b><span>Oma päätelmä usean aineiston perusteella.</span></div>
+        </div>
+
+        <h3>Lähteet ja käyttö</h3>
+        <p>Tuomiokirjojen sivukuvat ja koneluenta: Kansallisarkisto, Astia (astia.narc.fi). Hakemistot, aiheluettelo, aikajana ja raportit: Juri Jukola 2026. Aineistoa saa käyttää omaan tutkimukseen ja sukututkimukseen. Mainitse lähteenä alkuperäinen asiakirja ja sen Astia-tunniste.</p>
+        <p>Sivua ei ole julkaistu yleisesti. Jos linkki on tullut sinulle, käytä sitä vapaasti, mutta älä jaa sitä eteenpäin kysymättä.</p>
+        <p>Korjaukset, löydöt ja kysymykset: <a href="mailto:jujukol@gmail.com">jujukol@gmail.com</a>.</p>
+      </div>
+      <figure>
+        <img src="kasiala-1672.jpg" alt="Brahean kaupunginkirjuri Carl Lukassonin käsialaa vuodelta 1672">
+        <figcaption>Kaupunginkirjuri Carl Lukassonin käsialaa, Brahean raastuvanoikeus 1672. Tällaista tekstiä koneluenta lukee. Kansallisarkisto.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="sisa">
+    <span>Pielisjärven asiakirjahaku · Juri Jukola · aineisto päivitetty <span id="versio">19.11.2026</span></span>
+    <span><a href="mailto:jujukol@gmail.com">jujukol@gmail.com</a></span>
+  </div>
+</footer>
+
+<script src="minisearch.min.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+
+  // ---------- välilehdet ----------
+  const PANEELIT = ['henkilot', 'paikat', 'tuomiokirjat', 'raportit', 'aikajana', 'tietoa'];
+  function avaa(nimi, rullaa) {
+    if (!PANEELIT.includes(nimi)) nimi = 'henkilot';
+    PANEELIT.forEach(p => $('p-' + p).classList.toggle('auki', p === nimi));
+    document.querySelectorAll('.valilehdet a').forEach(a => a.setAttribute('aria-current', a.dataset.p === nimi ? 'page' : 'false'));
+    if (nimi === 'raportit' || nimi === 'aikajana') lataa();
+    if (rullaa) document.querySelector('.valilehdet').scrollIntoView({ behavior: 'smooth' });
+  }
+  window.addEventListener('hashchange', () => avaa(location.hash.slice(1), true));
+  document.querySelectorAll('.esim').forEach(e => e.addEventListener('click', () => {
+    const k = e.dataset.k; $(k).value = e.textContent;
+    ({ nimi: haeNimi, paikka: haePaikka, tkq: () => haeTk(), kysymys: () => hae('kysymys', 'tulokset', 'tila') })[k]();
+  }));
+
+  // ---------- yhteiset ----------
+  const SEIS = new Set(('ja on ei se oli että kun mutta tai jos niin kuin myös vain mitä missä mikä mihin miten miksi kuka ketkä kenen keitä milloin onko oliko ovat olivat olla ole sen siitä sitä hän he ne nämä tämä tuo joka jotka jonka joita mistä minne voi voiko kertoa kerro tietää och att det som i på med av till för den har var en ett är the of and').split(' '));
+  const perusmuoto = s => s.toLowerCase().normalize('NFC').replace(/[^0-9a-zåäöüéw]/g, '');
+  const sanat = s => s.split(/[\s.,;:!?()"'«»„“”\[\]\/–—-]+/).map(perusmuoto).filter(w => w.length > 1 && !SEIS.has(w));
+  const katkaise = w => w.length > 7 ? w.slice(0, Math.max(5, w.length - 3)) : w;
+  function korosta(el, teksti, re) {
+    if (!re) { el.textContent = teksti; return; }
+    let i = 0; re.lastIndex = 0; let m;
+    while ((m = re.exec(teksti))) {
+      if (m.index > i) el.appendChild(document.createTextNode(teksti.slice(i, m.index)));
+      const mk = document.createElement('mark'); mk.textContent = m[0]; el.appendChild(mk);
+      i = m.index + m[0].length;
+      if (!m[0].length) re.lastIndex++;
+    }
+    if (i < teksti.length) el.appendChild(document.createTextNode(teksti.slice(i)));
+  }
+  function astiaLinkki(href, teksti) {
+    const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.className = 'astia'; a.textContent = teksti || 'Avaa sivu Astiassa';
+    return a;
+  }
+  const ASTIA = fid => 'https://astia.narc.fi/uusiastia//viewer/?fileId=' + fid;
+
+  // ---------- raportit ja muistiot ----------
+  const KONE = 'Koneluetut pöytäkirjat';
+  let A = null, ms = null, lataus = null;
+  function lataa() {
+    if (lataus) return lataus;
+    lataus = fetch('raportit.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+      A = d;
+      ms = MiniSearch.loadJSON(JSON.stringify(d.idx), { fields: ['t', 'x'], storeFields: [], tokenize: s => sanat(s), processTerm: w => w });
+      delete A.idx;
+      [...new Set(A.docs.map(x => x.s))].forEach(o => { const op = document.createElement('option'); op.value = o; op.textContent = o; $('osio').appendChild(op); });
+      $('tila').textContent = A.docs.length + ' dokumenttia, ' + A.c.length + ' tekstikohtaa haettavissa';
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) { $('kysymys').value = q; avaa('raportit'); hae('kysymys', 'tulokset', 'tila'); }
+    }).catch(() => { $('tila').textContent = 'Hakemiston lataus epäonnistui. Päivitä sivu.'; lataus = null; });
+    return lataus;
+  }
+  function hae(kentta, kohde, tilakentta, vuosi) {
+    lataa().then(() => {
+      if (!ms) return;
+      const q = (kentta === 'kysymys' ? $('kysymys').value : kentta).trim();
+      const os = kohde === 'tulokset' ? $('osio').value : '';
+      $(kohde).innerHTML = '';
+      if (!q) { $(tilakentta).textContent = 'Kirjoita hakusanoja.'; return; }
+      const termit = sanat(q).map(katkaise);
+      if (!termit.length) { $(tilakentta).textContent = 'Haussa ei ollut hakusanoja.'; return; }
+      const opt = { prefix: true, fuzzy: t => t.length > 6 ? 0.2 : false, boost: { t: 2 }, filter: os ? r => A.docs[A.c[r.id][0]].s === os : undefined };
+      let tul = ms.search(termit.join(' '), Object.assign({ combineWith: 'AND' }, opt));
+      if (tul.length < 5) {
+        const nahty = new Set(tul.map(r => r.id));
+        tul = tul.concat(ms.search(termit.join(' '), Object.assign({ combineWith: 'OR' }, opt)).filter(r => !nahty.has(r.id)));
+      }
+      if (vuosi) tul = tul.map((r, i) => ({ r, i, on: (A.c[r.id][2] || '').indexOf(vuosi) >= 0 })).sort((a, b) => (b.on - a.on) || (a.i - b.i)).map(x => x.r);
+      const perDoc = {}, val = [];
+      for (const r of tul) {
+        const d = A.c[r.id][0]; perDoc[d] = (perDoc[d] || 0) + 1;
+        if (perDoc[d] <= (A.docs[d].s === KONE ? 8 : 3)) val.push(r);
+        if (val.length >= 20) break;
+      }
+      $(tilakentta).textContent = val.length ? 'Osumia ' + tul.length + ', näytetään ' + val.length + ' osuvinta' : 'Ei osumia. Kokeile toisia sanoja tai vanhaa kirjoitusasua.';
+      const esc = termit.filter(t => t.length > 2).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      const re = esc.length ? new RegExp('(' + esc.join('|') + ')[\\wåäöÅÄÖ]*', 'gi') : null;
+      val.forEach(r => $(kohde).appendChild(tulosRivi(r, re)));
+      if (kentta === 'kysymys' && q.length > 3) history.replaceState(null, '', '?q=' + encodeURIComponent(q) + '#raportit');
+    });
+  }
+  function tulosRivi(r, re) {
+    const [di, sivu, teksti, url] = A.c[r.id];
+    const d = A.docs[di], kone = d.s === KONE;
+    const li = document.createElement('li'); li.className = 'tulos';
+    const l = document.createElement('div'); l.className = 'lahde';
+    l.textContent = d.s + (sivu && !kone ? ' · sivu ' + sivu : '');
+    const mk = document.createElement('span'); mk.className = 'merkki' + (kone ? ' kone' : '');
+    mk.textContent = kone ? 'koneluenta, tarkistamaton' : (d.m || 'ei verkossa');
+    l.appendChild(mk);
+    const h = document.createElement('h3'); h.textContent = d.t;
+    const p = document.createElement('p'); p.className = 'ote' + (kone ? '' : ' lukittu');
+    li.append(l, h, p);
+    const toim = document.createElement('div'); toim.className = 'toiminnot';
+    if (kone) {
+      let alku = re ? Math.max(0, teksti.search(re) - 160) : 0;
+      if (alku > 0) { const s = teksti.indexOf(' ', alku); alku = s > 0 ? s + 1 : alku; }
+      korosta(p, (alku > 0 ? '… ' : '') + teksti.slice(alku, alku + 480) + (alku + 480 < teksti.length ? ' …' : ''), re);
+      if (teksti.length > 500) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'linkki'; b.textContent = 'Näytä koko kohta';
+        b.addEventListener('click', () => { p.textContent = ''; korosta(p, teksti, re); b.remove(); });
+        toim.appendChild(b);
+      }
+      if (url) toim.appendChild(astiaLinkki(url, 'Avaa alkuperäinen sivu Astiassa'));
+    } else {
+      korosta(p, teksti, re);
+      const k = document.createElement('a'); k.className = 'linkki';
+      k.href = 'mailto:jujukol@gmail.com?subject=' + encodeURIComponent('Kysymys: ' + d.t + (sivu ? ', s. ' + sivu : ''));
+      k.textContent = 'Kysy tästä kohdasta';
+      toim.appendChild(k);
+    }
+    if (toim.children.length) li.appendChild(toim);
+    return li;
+  }
+  $('lomake').addEventListener('submit', e => { e.preventDefault(); hae('kysymys', 'tulokset', 'tila'); });
+  $('osio').addEventListener('change', () => hae('kysymys', 'tulokset', 'tila'));
+
+  // ---------- aikajana ----------
+  const AIKAJANA = [{"y": "1595", "t": "Täyssinän rauha", "k": "Ruotsin ja Venäjän raja vedettiin Pohjois-Suomeen; Pielisjärvi jäi Venäjän puolelle.", "q": "Täyssinän rauha", "iso": 1}, {"y": "1617", "t": "Ensimmäinen luterilainen kirkko", "k": "Stolbovan rauhan jälkeen Lieksaan rakennettiin ensimmäinen luterilainen kirkko Haukkaniemelle.", "q": "Haukkaniemi kirkko 1617"}, {"y": "1617", "t": "Stolbovan rauha", "k": "Käkisalmen lääni ja Pielisjärvi siirtyivät Ruotsille; kreikanuskoisia alkoi muuttaa Venäjälle.", "q": "Stolbovan rauha", "iso": 1}, {"y": "1630", "t": "Ruotsi kolmikymmenvuotiseen sotaan", "k": "Kustaa II Aadolf vei Ruotsin Saksan sotaan; sotaväenotot kasvoivat koko valtakunnassa.", "q": "kolmikymmenvuotinen sota", "iso": 1}, {"y": "1637", "t": "Per Brahe kenraalikuvernööriksi", "k": "Per Brahe toimi Suomen kenraalikuvernöörinä 1637–1640 ja 1648–1654.", "q": "Per Brahe kenraalikuvernööri", "iso": 1}, {"y": "1640", "t": "Turun akatemia", "k": "Suomen ensimmäinen yliopisto perustettiin Turkuun.", "q": "Turun akatemia", "iso": 1}, {"y": "1650", "t": "Pielisjärvi Brahen vapaaherrakuntaan", "k": "Pielisjärvi liitettiin kreivi Per Brahen Kajaanin vapaaherrakuntaan.", "q": "vapaaherrakunta Brahe Pielisjärvi"}, {"y": "1653", "t": "Brahean kaupunki perustetaan", "k": "Brahean kaupunki perustettiin Varasjoen suulle 26.5.1653.", "q": "Brahea perustaminen 1653"}, {"y": "1654", "t": "Markkinat käräjien aikaan", "k": "Käräjillä määrättiin, että Brahean markkinat pidetään talvella ja kesällä samaan aikaan kuin käräjät.", "q": "markkinat käräjien aikaan"}, {"y": "1655", "t": "Brahean ensimmäinen pappila", "k": "Mårten Liukkosen talo otettiin pappilaksi 20.6.1655.", "q": "Liukkonen pappila 1655"}, {"y": "1656", "t": "Venäläisten hyökkäys", "k": "Sodan alussa kaupunki ja pappila poltettiin.", "q": "1656 poltettiin hyökkäys"}, {"y": "1656", "t": "Venäjän sota", "k": "Ruotsin ja Venäjän sota 1656–1658 ulottui Karjalaan.", "q": "Venäjän sota 1656", "iso": 1}, {"y": "1659", "t": "Porvariluettelot ja skanssi", "k": "Brahean porvariluettelot laadittiin helmikuussa 1659; skanssi rakennettiin sodan aikana.", "q": "porvariluettelo 1659 skanssi"}, {"y": "1661", "t": "Kreikanuskoiset puolittuvat", "k": "Ruptuurisodan jälkeen Lieksan kylän kreikanuskoisten määrä oli pudonnut viidestäkymmenestä 16:een.", "q": "kreikanuskoiset Lieksa 1661"}, {"y": "1661", "t": "Kärden rauha", "k": "Sota päättyi; raja palautettiin Stolbovan rauhan mukaiseksi.", "q": "Kärden rauha", "iso": 1}, {"y": "1667", "t": "Kirkko saarekkeelle", "k": "Kreivi rakennutti uuden kirkon matalalle saarekkeelle Varasjoen suulle.", "q": "1667 kirkko saareke holme"}, {"y": "1668", "t": "Raastuvanoikeus kokoontuu", "k": "Brahean raastuvanoikeuden pöytäkirjat 1668–1679 kertovat kaupungin arjesta.", "q": "raastuvanoikeus Bergenhemb 1668"}, {"y": "1674", "t": "Erich Ahlholm ja kaupunginkirjuri", "k": "Pormestarin avioton poika Erich Ahlholm valitti kaupunginkirjuri Lukassonin herjauksesta.", "q": "Ahlholm Lukasson 1674"}, {"y": "1675", "t": "Ikoset Pielisjärvellä", "k": "Risto Ikonen puolusti kaskimaataan, jonka hänen isoisänsä oli kaatanut jo Venäjän sodan aikaan 1656–1658.", "q": "Ikoset Brahean aikaan isoisä"}, {"y": "1677", "t": "Marki Timoskaisen surma", "k": "Lieksan venäläinen talonpoika surmattiin pihallaan; hänen lapsensa lähtivät Venäjälle.", "q": "Timoskainen 1677"}, {"y": "1680", "t": "Suuri reduktio", "k": "Valtiopäivät päättivät palauttaa lahjoitusmaat kruunulle; vapaaherrakunnat lakkautettiin.", "q": "reduktio 1680", "iso": 1}, {"y": "1681", "t": "Reduktio ja kaupungin loppu", "k": "Pielisjärvi palautettiin kruunulle, ja kaupungin purkamisesta annettiin määräys.", "q": "reduktio 1681 kaupunki"}, {"y": "1684", "t": "Enberg vuokraajaksi", "k": "Salomon Enberg sai Pielisjärven kruununtilan vuokralle 26.11.1684.", "q": "Enberg vuokrasopimus 1684"}, {"y": "1684", "t": "Varas Ikosen aitassa", "k": "Eerik Ikonen otti aittansa varkaan itse kiinni ja lähetti hänet Käkisalmen linnaan.", "q": "Eerik Ikonen varas Käkisalmen linnaan"}, {"y": "1685", "t": "Skanssin tarkastus", "k": "Skanssi tarkastettiin; se toimi lähinnä kapakkana ja sateensuojana kirkkomiehille.", "q": "skanssi 1685 Kapakka-Matti"}, {"y": "1686", "t": "Tulkaa tuumaan, musta miero", "k": "Tapaninpäivänä 1686 kirkkomaalla kutsuttiin kansa koolle vuokraajaa vastaan.", "q": "musta miero 1686"}, {"y": "1686", "t": "Kirkkolaki", "k": "Uusi kirkkolaki määräsi rippikirjat, lukutaidon ja kirkonkirjat.", "q": "kirkkolaki 1686", "iso": 1}, {"y": "1688", "t": "Kaupunki kynnetään pelloksi", "k": "Porvarien valituksen mukaan tontit ja kadut kynnettiin pelloksi; käräjätaloa piiritettiin.", "q": "kynnettiin pelloksi 1688"}, {"y": "1689", "t": "Kirjurin salavuoteus", "k": "Kirjuri Simon Affleck sakotettiin salavuoteudesta irtolaisnainen Carin Johansdotterin kanssa.", "q": "Affleck salavuoteus Carin 1689"}, {"y": "1689", "t": "Danila Timoskaisen kuolema", "k": "Timoskaisten suvun viimeinen mies kuoli lukkari Monniuksen lyönnistä; lukkari katosi.", "q": "Danila Timoskainen Monnius 1689"}, {"y": "1691", "t": "Ryöstösaaliin rahat", "k": "Rovasti kertoi, että Affleck oli maksanut ryöstösaaliin rahoilla välttääkseen häpeäpaalun.", "q": "häpeäpaalu Kainulainen 1691"}, {"y": "1693", "t": "Tupakkakauppias Rautiainen", "k": "Vuokraaja vaati irtolaisena kauppaa käyvän Anders Rautiaisen karkottamista.", "q": "Rautiainen tupakka 1693"}, {"y": "1694", "t": "Hovin krouvi", "k": "Sortavalalainen porvari pysähtyi Lieksan hovin krouviin matkalla Kajaanin markkinoille.", "q": "krouvi Hyvönen Kajaanin markkinoille"}, {"y": "1696", "t": "Nälkätalvi ja tappoyritykset", "k": "Affleckia yritettiin tappaa, ja Lieksan ja Nurmeksen hoveja ryöstettiin kuukauden aikana ainakin kuusi kertaa.", "q": "nälkätalvi tappoyritys Affleck 1696"}, {"y": "1696", "t": "Suuret nälkävuodet", "k": "Katovuodet 1695–1697 tappoivat Suomessa arviolta neljänneksen väestöstä.", "q": "nälkävuodet 1696", "iso": 1}, {"y": "1697", "t": "Kato ja ryöstöt", "k": "Katovuosina vuokraaja lainasi viljaa, ja hovi ryöstettiin.", "q": "1697 kato ryöstö"}, {"y": "1697", "t": "Saalis jaettiin Vedensuussa", "k": "Lieksan hovin ryöstäjät jakoivat saaliin Olli Turusen talossa Vedensuussa.", "q": "Vedensuu saalis Turunen 1697"}, {"y": "1700", "t": "Simon Affleck ja hovi", "k": "Majuri Simon Affleck siirsi hovileirin rakennukset kirkkomaalle.", "q": "Affleck hovileiri kirkkomaalle"}, {"y": "1700", "t": "Suuri Pohjan sota alkaa", "k": "Ruotsi joutui sotaan Venäjää, Puolaa ja Tanskaa vastaan.", "q": "Suuri Pohjan sota", "iso": 1}, {"y": "1704", "t": "Hapaisen talo", "k": "Luutnantti Affleck yritti viedä itsellisen vaimon vuoteeseensa ja löi häntä; hänet sakotettiin.", "q": "Hapainen Elin 1704"}, {"y": "1706", "t": "Pakolaisena Kajaanissa", "k": "Venäläiset pakottivat Simon Affleckin muuttamaan Kajaaniin.", "q": "pakotti muuttamaan Kajaaniin Affleck"}, {"y": "1706", "t": "Rovasti pakenee Vedensuuhun", "k": "Vihollisen lähestyessä Lieksan kylä tyhjeni, ja rovasti pakeni Vedensuuhun ja muihin kyliin.", "q": "rovasti pakeni Vedensuuhun 1706"}, {"y": "1707", "t": "Tappelu Lappeenrannan markkinoilla", "k": "Affleck pieksi rantasalmelaisen talonpojan markkinoilla lähes hengiltä ja sai sakot.", "q": "Lappeenrannan markkinoilla 1707 pieksi"}, {"y": "1708", "t": "Sotavero omasta pussista", "k": "Affleck kertoi maksaneensa pitäjän sotaveron ainoalla omaisuudellaan, ettei rahvasta ulosmitattaisi.", "q": "sotavero 1708 ainoa omaisuutensa"}, {"y": "1709", "t": "Pultavan taistelu", "k": "Kaarle XII:n armeija tuhoutui Ukrainassa.", "q": "Pultava 1709", "iso": 1}, {"y": "1710", "t": "Vala tsaarille", "k": "Pielisjärven talonpojat vannoivat uskollisuutta tsaarille; Affleck ja Enberg pakenivat Kajaaniin.", "q": "vannoivat tsaarille 1710"}, {"y": "1710", "t": "Viipuri ja Käkisalmi kukistuvat", "k": "Venäjä valtasi Viipurin ja Käkisalmen linnan.", "q": "Käkisalmi 1710", "iso": 1}, {"y": "1712", "t": "Ryöstöretki Kajaaniin", "k": "Venäläiset veivät Affleckin vaimon ja lapset vangiksi, ja oma komendantti poltti hänen talonsa.", "q": "1712 vaimo lapset vangiksi Kajaani"}, {"y": "1713", "t": "Isoviha", "k": "Venäjä miehitti Suomen 1713–1721.", "q": "isoviha", "iso": 1}, {"y": "1721", "t": "Uudenkaupungin rauha", "k": "Käkisalmen lääni siirtyi Venäjälle; Pielisjärvi jäi Ruotsille rajapitäjäksi.", "q": "Uudenkaupungin rauha", "iso": 1}, {"y": "1722", "t": "Sotkamon rahvaan kiitos", "k": "Kajaanin läänin rahvas kirjautti pöytäkirjaan, että Affleck oli rehellinen ja oikeamielinen mies.", "q": "rehellinen oikeamielinen 1722 Sotkamo"}, {"y": "1725", "t": "Simo Hurtta kuolee", "k": "Simon Affleck kuoli 9.5.1725 varattomana, todennäköisesti Kajaanin seudulla.", "q": "Affleck kuoli 1725 kuolinpesä"}, {"y": "1726", "t": "Simo Hurtta haudataan", "k": "Majuri Simon Affleck haudattiin 1726, samalle aukeamalle tyttären häiden kanssa.", "q": "Affleck haudattiin 1726"}, {"y": "1729", "t": "Iggolan kauppa", "k": "Carl Affleck myi Matti Iggoselle Vaakanaisen ja Parttasen talot sekä hovileirin vanhan tuvan.", "q": "Iggola 1729 Carl Affleck kauppa"}, {"y": "1731", "t": "Valtiopäiväanomus", "k": "Pitäjäläiset lähettivät Eerik Iggosen laatimaan valituksia vuoden 1731 valtiopäiville.", "q": "valtiopäivät 1731 Iggonen"}, {"y": "1731", "t": "Kiista Porosaaresta", "k": "Olli Herranen vaati Pekka Kakkista lähtemään Porosaaren talosta, johon tämä oli tullut venäläisvallan aikana.", "q": "Porosaari Herranen Kakkinen 1731"}, {"y": "1732", "t": "Talo Paalasmaan saarelle", "k": "Olli Gröning siirsi talonsa mantereelta Paalasmaan saarelle, jossa oli vain vanha riihi.", "q": "Paalasmaa Gröning saari 1732"}, {"y": "1734", "t": "Lapsi kalmistoon", "k": "Keyrityn Henrik Korhonen sakotettiin, koska hän oli haudannut lapsensa kylän kalmistoon eikä kirkkomaahan.", "q": "kalmisto Keyritty 1734"}, {"y": "1734", "t": "Ruotsin valtakunnan laki", "k": "Uusi yleislaki tuli voimaan 1736.", "q": "vuoden 1734 laki", "iso": 1}, {"y": "1736", "t": "Käräjätalo kirkkomaalle", "k": "Nimismies Johan Winter lupasi rakennuttaa käräjätalon 25.4.1736.", "q": "Winter käräjätalo 1736"}, {"y": "1738", "t": "Hauet päineen", "k": "Pielisjärven talonpojat menettivät Kajaanin markkinoilla haukensa, koska ne oli tuotu päineen.", "q": "hauet päineen 1738"}, {"y": "1741", "t": "Hattujen sota", "k": "Pikkuviha 1741–1743; Venäjä miehitti Suomen.", "q": "pikkuviha 1741", "iso": 1}, {"y": "1743", "t": "Turun rauha", "k": "Raja siirtyi Kymijoelle; Savonlinna ja Lappeenranta Venäjälle.", "q": "Turun rauha 1743", "iso": 1}, {"y": "1744", "t": "Tapulikysymys", "k": "Eerik Iggonen valittiin pitäjän edustajaksi, kun kysyttiin Porvoon tapulioikeuksista.", "q": "tapulioikeuksista Porvoo Iggonen"}, {"y": "1745", "t": "Kirkon suuri korjaus", "k": "Vuoden 1667 kirkkoa korjattiin 1745–1753; kellotapuli rakennettiin 1751–1755.", "q": "kirkko korjaus 1745 tapuli"}, {"y": "1747", "t": "Pankakosken ennätyssaalis", "k": "Lieksanjoen kruununkalastamosta saatiin kymmenen tynnyriä lohta, arviolta 1 200 kiloa.", "q": "Pankakoski 1747 tynnyriä lohta"}, {"y": "1749", "t": "Väestötilasto alkaa", "k": "Tabellverket: papit alkoivat laatia väkilukutauluja.", "q": "väkilukutaulu", "iso": 1}, {"y": "1750", "t": "Koira söi kirkkoherran lampaat", "k": "Kirkkoherra Stenius haastoi Eerik Iggosen käräjille, koska tämän koira oli syönyt lampaita.", "q": "koira lampaita Stenius Iggonen"}, {"y": "1751", "t": "Mustoset ostavat hovileirin", "k": "Kajaanin porvarit Sigfred ja Johan Mustonen ostivat kaksi kolmasosaa hovileiristä 5.9.1751.", "q": "Mustonen hovileiri 1751"}, {"y": "1753", "t": "Nimismies hukkuu", "k": "Johan Winter hukkui jäihin 24.4.1753.", "q": "Winter hukkui 1753"}, {"y": "1753", "t": "Siikajoen koski", "k": "Iggosen veljekset puolustivat kalapaikkaansa, jossa saatiin kavelsiikaa rysillä ja merroilla.", "q": "Siikajoen koski kavelsiikaa"}, {"y": "1754", "t": "Saari saarelaisille", "k": "Maaherra päätti, että Paalasmaan saarta saavat käyttää vain sen asukkaat.", "q": "Paalasmaa maaherra 1754"}, {"y": "1755", "t": "Kalastajan kalenteri", "k": "Akkosalmen sopimus määräsi pyyntiajat säyneelle, kuhalle ja siialle.", "q": "Akkosalmi 1755 kuhalle"}, {"y": "1757", "t": "Riita käräjätalon vieressä", "k": "Sigfred Mustonen alkoi rakentaa tupaa käräjätalon viereen.", "q": "Sigfred Mustonen 1757 käräjätalo"}, {"y": "1757", "t": "Tuhkarokko", "k": "Lieksan kylässä kuoli tuhkarokkoon kymmeniä lapsia.", "q": "tuhkarokko 1757 Lieksa"}, {"y": "1757", "t": "Isojakoasetus", "k": "Isojako alkoi; Pielisjärvellä se toteutui vasta 1800-luvulla.", "q": "isojako asetus", "iso": 1}, {"y": "1758", "t": "Voita venäläisille", "k": "Pielisjärven voita myytiin Puhoksen markkinoilla venäläisille 12 taalerilla leiviskältä.", "q": "Puhos voi venäläisille"}, {"y": "1759", "t": "Kalastuslaite Haukkaniemeen", "k": "Lieksanjokeen sovittiin rakennettavaksi kalastuslaite, koska jäät rikkoivat rantapadot.", "q": "Haukkaniemi kalastuslaite 1759"}, {"y": "1761", "t": "Kestikievari kirkon naapurissa", "k": "Johan Mustonen mainitaan kestikievarina.", "q": "kestikievari Mustonen 1761"}, {"y": "1761", "t": "Nuotalla mikkelinpäivänä", "k": "Paavo Utriainen veti nuottaa pyhäpäivänä saadakseen sairaalle vaimolleen tuoretta kalaa.", "q": "Utriainen mikkelinpäivä nuotta"}, {"y": "1762", "t": "Viisitoista nuottakuntaa", "k": "Vuonislahden kyläläiset haastoivat Enon miehet, jotka vetivät nuottaa heidän muikkuapajillaan.", "q": "Läpikäytävä Eno nuotta 1762"}, {"y": "1763", "t": "Kuoreen kevätkalastus", "k": "Lieksan talonpojat valittivat, että hovileirin haltijat pitivät kuoreenkalastuksen itsellään.", "q": "kuore 1763 kevätkalastus"}, {"y": "1764", "t": "Muikkunuotat Pielisellä", "k": "Enon ja Vuonislahden miehet kiistelivät muikun syysnuottapaikoista.", "q": "muikku nuotilla 1764 Eno"}, {"y": "1765", "t": "Uusi kirkko", "k": "Pielisjärven uusi kirkko rakennettiin 1765.", "q": "1765 kirkko uusi"}, {"y": "1766", "t": "Muikkutynnyri varastetaan", "k": "Pielisen rannan kalakojusta varastettiin tynnyri pakattua muikkua.", "q": "kalakoju tynnyri muikkua"}, {"y": "1771", "t": "Muikkusota Tukholmassa", "k": "Kamarikollegio tuomitsi Läpikäytävän ja Karhulahden apajat Pielisjärven kylille.", "q": "kamarikollegio 1771 Läpikäytävä"}, {"y": "1772", "t": "Erkki Ikonen muistaa kaupungin", "k": "Erkki Ikonen todisti, mitä isä oli kertonut Brahean kylästä Kaupunginniemellä.", "q": "Erkki Ikonen 1772 todisti"}, {"y": "1772", "t": "Kustaa III:n vallankaappaus", "k": "Kuningas palautti yksinvallan; vapaudenaika päättyi.", "q": "Kustaa III 1772", "iso": 1}, {"y": "1774", "t": "Pitäjän makasiini", "k": "Pitäjä päätti kerätä maksun oman viljamakasiinin rakentamiseen.", "q": "makasiini 1774"}, {"y": "1775", "t": "Kivenheittoa Ristisaarella", "k": "Vedensuun ja Kylänlahden miehet riitelivät Ristisaaren kaskesta; kiviä heiteltiin.", "q": "Ristisaari kaski 1775"}, {"y": "1775", "t": "Yksi venäläinen talo", "k": "Pielisjärvellä oli yksi venäläinen talo, joka kuului Liperin kreikkalaiseen seurakuntaan.", "q": "kreikkalainen seurakunta Pielisjärvi 1775"}, {"y": "1777", "t": "Neljä poikaa kuumeeseen", "k": "Iggolan Paavo Iggonen menetti kahdessa kuukaudessa neljä poikaansa kuumeeseen.", "q": "neljä poikaansa kuumeeseen Iggola"}, {"y": "1777", "t": "Voi laahoilla Kajaaniin", "k": "Rajaseudun väki kuljetti voinsa kesällä laahoilla soiden yli Kajaanin markkinoille.", "q": "laahoilla voi Kajaanin"}, {"y": "1778", "t": "Steniuksen kirkkohistoria", "k": "Kirkkoherra Jaakko Stenius kirjoitti luonnoksen pitäjän kirkkojen historiasta.", "q": "Stenius 1778 luonnos"}, {"y": "1782", "t": "Ahvenkosken pato", "k": "Ahvenkosken pato nosti Pielisen vettä, ja rantaniityt tulvivat.", "q": "Ahvenkoski 1782"}, {"y": "1782", "t": "Kadonnut mies Paalasmaalta", "k": "Mielenvikainen Mårten Grön katosi, eikä häntä löydetty koskaan.", "q": "Mårten Grön katosi Paalasmaa"}, {"y": "1783", "t": "Iggolanlampi ojitetaan", "k": "Iggoset ja kirkkoherran leski sopivat Iggolanlammen ojittamisesta niityksi.", "q": "Iggolanlampi ojitetaan"}, {"y": "1788", "t": "Kustaa III:n sota", "k": "Sota kulki Pielisjärven rajan yli; pitäjä perusti jääkärikomppanian.", "q": "sota 1788 jääkäri Pielisjärvi"}, {"y": "1788", "t": "Kustaa III:n sota", "k": "Sota Venäjää vastaan 1788–1790; Anjalan liitto.", "q": "Kustaa III:n sota", "iso": 1}, {"y": "1789", "t": "Luutnantti rinnuksista", "k": "Matti Iggonen tarttui värväysupseeri Wallenia rinnuksista pääsiäisenä ja sai raippoja.", "q": "Wallen rinnuksista 1789"}, {"y": "1789", "t": "Nimismies hakemaan", "k": "Kun nimismies tuli viemään Olli Valtasta sotaan, hänen kimppuunsa hyökättiin, ja Olli pääsi pakoon.", "q": "Valtanen nimismies Kärkkäinen 1789"}, {"y": "1789", "t": "Jääkärikapina Mähkössä", "k": "Pielisjärven jääkärit kieltäytyivät 26.6.1789 palveluksesta ja lähtivät pois.", "q": "jääkärikapina Mähkö 1789"}, {"y": "1789", "t": "Valtiopäivämies Tukholmassa", "k": "Savijärven Martti Keränen edusti Pielisjärveä valtiopäivillä ja anoi jääkäreille vapautusta.", "q": "Keränen valtiopäivämies 1789"}, {"y": "1789", "t": "Murha Lackmanien talossa", "k": "Tilanhoitaja Anders Lackman surmattiin yöllä 7.–8.10.1789; vaimo Anna Brita Toljander tuomittiin roviolle.", "q": "Lackman murha Toljander 1789"}, {"y": "1790", "t": "Kuume Vuonislahdessa", "k": "Vuoden aikana kymmenen Turusta kuoli kuumeeseen ja punatautiin; 1791 kylässä kuoli 44 ihmistä.", "q": "Vuonislahti kuume 1791 Turunen"}, {"y": "1790", "t": "Myllärin kuolemantuomio", "k": "Eerik Roivas tuomittiin jääkärikapinaan yllyttämisestä kuolemaan; hovioikeus määräsi mestauksen.", "q": "Roivas kuolemantuomio 1790"}, {"y": "1790", "t": "Värälän rauha", "k": "Sota päättyi ilman rajamuutoksia.", "q": "Värälän rauha", "iso": 1}, {"y": "1791", "t": "Lohisaalis romahtaa", "k": "Kruununkalastamon vuokraaja valitti, että saalis oli enää 3–4 tynnyriä lohta.", "q": "vuokraaja 1791 saalis vähäinen"}, {"y": "1791", "t": "Kuninkaan armo", "k": "Kustaa III vapautti mylläri Eerik Roivaksen kaikesta vastuusta jääkärikapinassa.", "q": "Roivas armahdus 1791"}, {"y": "1792", "t": "Kuolemantuomio Pielisjärvellä", "k": "Itsellinen Pekka Iggonen tuomittiin kuolemaan; tuomio muutettiin raipoiksi ja Viaporiksi.", "q": "Pekka Iggonen kuolemantuomio Viapori"}, {"y": "1793", "t": "Väärä ilmianto", "k": "Anna Brita Toljander tuomittiin raippoihin rovasti Steniuksen perättömästä maanpetossyytöksestä.", "q": "Toljander Stenius ilmianto 1793"}, {"y": "1794", "t": "Pitäjän rahat", "k": "Risto Iggonen valittiin viemään pitäjän asiaa Tukholmaan; rovasti syytti Iggosia rahojen käytöstä.", "q": "pitäjän rahat Tukholmaan Iggonen"}, {"y": "1794", "t": "Keränen pidätetään Tukholmassa", "k": "Pitäjän valtakirjalla matkustanut Martti Keränen tuotiin vankina takaisin; Eerik Valtanen kuulutettiin etsintään.", "q": "Keränen Tukholma valtakirja Valtanen"}, {"y": "1795", "t": "Ylikylä ei luovuta", "k": "Neljätoista Ylikylän talonpoikaa ja leski vapautettiin syytteestä Eerik Valtasen piilottelusta.", "q": "Ylikylä piilottelusta Valtanen"}, {"y": "1797", "t": "Neljätoista valitusta", "k": "Vaasan hovioikeudessa oli vireillä 14 valitusta Iggosten ja rovasti Steniuksen välillä.", "q": "neljätoista valitusasiaa Stenius Iggoset"}, {"y": "1799", "t": "Talo jaettiin suomeksi", "k": "Kylänlahden Pehkoset jakoivat kruununtalonsa sopimuksella, joka kirjoitettiin tuomiokirjaan suomeksi.", "q": "Pehkonen Kylänlahti jako 1799 suomeksi"}, {"y": "1801", "t": "Šungan markkinat", "k": "Antti Iggonen palasi Äänisen Šungan markkinoilta sokerin ja karhuntaljan kanssa.", "q": "Šunga 1801 Iggonen"}, {"y": "1801", "t": "Kievari keskellä järveä", "k": "Porosaaressa oli kestikievari, johon Höljäkän miehet joutuivat kyytivuoroon.", "q": "Porosaaren kievari"}, {"y": "1808", "t": "Kuolema metsässä", "k": "Martti Keränen kuoli 25.6.1808 tuntemattomalla tavalla metsässä; hänet haudattiin vasta joulukuussa.", "q": "Keränen kuoli metsässä 1808"}, {"y": "1808", "t": "Suomen sota", "k": "Venäjä valtasi Suomen 1808–1809.", "q": "Suomen sota 1808", "iso": 1}, {"y": "1809", "t": "Sodan kuolonvuodet", "k": "Suomen sodan aikana Vuonislahdessa kuoli 52 ihmistä 1809 ja 49 vuonna 1811.", "q": "Vuonislahti 1809 kuoli"}, {"y": "1809", "t": "Haminan rauha", "k": "Suomi liitettiin Venäjään autonomisena suuriruhtinaskuntana; Porvoon valtiopäivät.", "q": "Haminan rauha 1809", "iso": 1}, {"y": "1810", "t": "Kirkko matalalla holmilla", "k": "Kirkon sanotaan seisovan pienellä, melko matalalla holmilla.", "q": "holme 1810 kirkko"}, {"y": "1812", "t": "Vanha Suomi liitetään", "k": "Viipurin lääni yhdistettiin suuriruhtinaskuntaan; Helsinki pääkaupungiksi.", "q": "Vanha Suomi 1812", "iso": 1}, {"y": "1818", "t": "Verollepanokartta", "k": "Lieksan kylä kartoitettiin vuosien 1818–1819 verollepanokartalle.", "q": "verollepanokartta 1818"}, {"y": "1818", "t": "Iggolan isäntä kuolee", "k": "Paavo Eerikinpoika Iggonen, Lieksan talon N:o 24 isäntä, kuoli 52-vuotiaana.", "q": "Paavo Eerikinpoika Iggola 1818"}, {"y": "1828", "t": "Lönnrot ja kirkon palo", "k": "Elias Lönnrot kävi Lieksassa; kirkko ja tapuli paloivat salamaniskusta 14.8.1828.", "q": "kirkon palo 1828 Lönnrot"}, {"y": "1831", "t": "Uuden kirkon paikka", "k": "Maaherra ratkaisi uuden kirkon paikan 14.6.1831.", "q": "kirkkopaikka 1831 maaherra"}, {"y": "1835", "t": "Kalevala", "k": "Elias Lönnrotin Kalevala ilmestyi.", "q": "Kalevala Lönnrot", "iso": 1}, {"y": "1836", "t": "Katovuosi ja hätäaputyöt", "k": "Halla ja aikainen lumi tuhosivat sadon.", "q": "katovuosi 1836"}, {"y": "1838", "t": "Isojakokartta", "k": "Vuosien 1838–1840 isojakokartta näyttää Kyrkoplanin, Tingsplanin ja Hovilan tontit.", "q": "isojakokartta 1838"}, {"y": "1854", "t": "Krimin sota", "k": "Sota ulottui Suomen rannikolle 1854–1855.", "q": "Krimin sota", "iso": 1}, {"y": "1860", "t": "Iggolasta Ikola", "k": "Kirkonkirjaan merkittiin Lieksan Ikola: talon nimi oli saanut suomenkielisen muodon.", "q": "Ikola 1860 Paavo Henrikinpoika"}, {"y": "1860", "t": "Oma raha", "k": "Suomen markka otettiin käyttöön.", "q": "markka 1860", "iso": 1}, {"y": "1867", "t": "Suuret nälkävuodet", "k": "Katovuodet 1866–1868; Suomessa kuoli noin 150 000 ihmistä.", "q": "nälkävuodet 1867", "iso": 1}, {"y": "1872", "t": "Maakauppias Eerik Ikonen", "k": "Eerik Mikonpoika Ikonen toimi Lieksan kylän maakauppiaana.", "q": "maakauppias Eerik Mikonpoika"}, {"y": "1934", "t": "Lieksan palo", "k": "Kipinä työväentalon katolla 9.5.1934; neljässä tunnissa tuhoutui noin 70 rakennusta ja kirkonkylän puukeskusta.", "q": "Lieksan palo 1934 työväentalo"}, {"y": "1936", "t": "Lieksan kauppala", "k": "Palon jälkeinen jälleenrakennus johti siihen, että Lieksan kirkonkylä sai kauppalanoikeudet.", "q": "kauppala 1936 Lieksa"}];
+  (function rakennaAikajana() {
+    let vs = null;
+    AIKAJANA.forEach((e, i) => {
+      const v100 = Math.floor(+e.y / 100);
+      if (v100 !== vs) { vs = v100; const h = document.createElement('li'); h.className = 'vuosisata'; h.textContent = v100 + '00-luku'; $('aikajanalista').appendChild(h); }
+      const li = document.createElement('li'); if (e.iso) li.className = 'iso';
+      const b = document.createElement('button'); b.type = 'button';
+      const v = document.createElement('span'); v.className = 'v'; v.textContent = e.y;
+      const t = document.createElement('span'); t.textContent = e.t;
+      b.append(v, t);
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.aikajana button.valittu').forEach(x => x.classList.remove('valittu'));
+        b.classList.add('valittu');
+        $('tv').textContent = e.y; $('tt').textContent = e.t; $('tk').textContent = e.k;
+        $('tapahtuma').style.display = 'block'; $('ajtyhja').style.display = 'none';
+        hae(e.q, 'ajtulokset', 'ajtila', e.y);
+        if (window.matchMedia('(max-width: 960px)').matches) $('tapahtuma').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      li.appendChild(b); $('aikajanalista').appendChild(li);
+    });
+  })();
+
+  // ---------- nimihakemisto ----------
+  let NH = null, nhLataus = null;
+  function nimiavain(x) {
+    let k = x.toLowerCase();
+    [['fw','v'],['fv','v'],['å','o'],['ph','f'],['th','t'],['ck','k'],['w','v'],['c','k'],['q','k'],['z','s'],['ü','y'],['é','e'],['è','e'],['ß','s'],['b','p'],['d','t'],['g','k']].forEach(([a,b]) => { k = k.split(a).join(b); });
+    k = k.replace(/(.)\1+/g, '$1');
+    if (k.startsWith('afl')) return 'aflek';
+    if (k.startsWith('steni')) return 'stenius';
+    k = k.replace(/(sers|ser|s)$/, '');
+    k = k.replace(/(tar|tär|atar|ätär)$/, '');
+    k = k.replace(/(nen|n)$/, '').replace(/i$/, '');
+    return k;
+  }
+  function lataaNimet() {
+    if (!nhLataus) nhLataus = fetch('nimihakemisto.json').then(r => r.json()).then(d => { NH = d; d.n.forEach(n => { n.k = n.v.map(nimiavain); n.l = n.v.map(x => x.toLowerCase()); }); return d; });
+    return nhLataus;
+  }
+  function mainintaTaulu(li, n, d, rivi) {
+    const taulu = document.createElement('div');
+    const t = document.createElement('table'); t.className = 'maininnat';
+    let nayta = 0, lb = null;
+    const lisaa = () => {
+      n.m.slice(nayta, nayta + 100).forEach(m => {
+        const p = d.p[m[0]];
+        const tr = document.createElement('tr');
+        const v = document.createElement('td'); v.className = 'v'; v.textContent = p[0] + (p[1] && p[1] !== p[0] ? '–' + String(p[1]).slice(2) : '');
+        const nm = document.createElement('td'); nm.textContent = rivi(m, d);
+        const lk = document.createElement('td'); lk.className = 'l';
+        lk.append(document.createTextNode(d.src[p[3]] + ' · '), astiaLinkki(ASTIA(p[2]), 'Astia'));
+        tr.append(v, nm, lk); t.appendChild(tr);
+      });
+      nayta += 100;
+      if (nayta >= n.m.length && lb) lb.remove();
+    };
+    taulu.appendChild(t);
+    if (n.m.length > 100) { lb = document.createElement('button'); lb.type = 'button'; lb.className = 'lisaanimia'; lb.textContent = 'Näytä lisää mainintoja'; lb.addEventListener('click', lisaa); taulu.appendChild(lb); }
+    lisaa();
+    return taulu;
+  }
+  function ryhma(n, d, otsikko, lkmTeksti, rivi) {
+    const li = document.createElement('li'); li.className = 'nimiryhma';
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = otsikko;
+    const l = document.createElement('span'); l.className = 'lkm'; l.textContent = lkmTeksti; b.appendChild(l);
+    const mu = document.createElement('div'); mu.className = 'muodot'; mu.textContent = 'Kirjoitusasut: ' + n.v.join(', ');
+    li.append(b, mu);
+    let taulu = null;
+    b.addEventListener('click', () => {
+      if (taulu) { taulu.remove(); taulu = null; li.classList.remove('auki'); return; }
+      taulu = mainintaTaulu(li, n, d, rivi); li.appendChild(taulu); li.classList.add('auki');
+    });
+    return li;
+  }
+  const nimiRivi = (m, d) => (m[2] >= 0 ? d.s[m[2]] + ' ' : '') + d.s[m[1]] + (m[3] >= 0 ? ', ' + d.s[m[3]] : '');
+  const nimiRyhma = (n, d) => ryhma(n, d, n.n, n.m.length + ' mainintaa', nimiRivi);
+  function haeNimi() {
+    const q = $('nimi').value.trim();
+    $('nimitulokset').innerHTML = '';
+    if (q.length < 3) { $('nimitila').textContent = 'Kirjoita vähintään kolme kirjainta.'; return; }
+    $('nimitila').textContent = NH ? '' : 'Ladataan nimihakemistoa…';
+    lataaNimet().then(d => {
+      const ql = q.toLowerCase().split(/\s+/).pop(), qk = nimiavain(ql);
+      let os = d.n.filter(n => n.k.includes(qk) || n.l.some(v => v.startsWith(ql)));
+      if (os.length < 3 && qk.length >= 4) os = os.concat(d.n.filter(n => !os.includes(n) && n.k.some(k => k.startsWith(qk))));
+      os.sort((a, b) => b.m.length - a.m.length);
+      const yht = os.reduce((s, n) => s + n.m.length, 0);
+      $('nimitila').textContent = os.length ? 'Nimiä ' + os.length + ', mainintoja ' + yht + '. Klikkaa nimeä, niin näet maininnat.' : 'Ei osumia. Kokeile vanhaa kirjoitusasua tai lyhyempää nimen alkua.';
+      os.slice(0, 40).forEach(n => $('nimitulokset').appendChild(nimiRyhma(n, d)));
+    }).catch(() => { $('nimitila').textContent = 'Nimihakemiston lataus epäonnistui. Päivitä sivu.'; nhLataus = null; });
+  }
+  $('nimilomake').addEventListener('submit', e => { e.preventDefault(); haeNimi(); });
+  $('nimi').addEventListener('focus', lataaNimet, { once: true });
+
+  function kirjainLuettelo(cfg) {
+    let ryhmat = null, nyky = null;
+    function nayta(k, d) {
+      const r = (ryhmat[k] || []).filter(n => !$(cfg.harvat).checked || n.m.length > 1);
+      nyky = k;
+      document.querySelectorAll('#' + cfg.kirjaimet + ' button').forEach(b => b.setAttribute('aria-selected', b.dataset.k === k ? 'true' : 'false'));
+      $(cfg.lista).innerHTML = '';
+      const yht = r.reduce((s, n) => s + n.m.length, 0);
+      $(cfg.tila).textContent = k + ': ' + r.length + ' ' + cfg.sana + ', ' + yht + ' mainintaa.';
+      const frag = document.createDocumentFragment();
+      r.forEach(n => frag.appendChild(cfg.ryhma(n, d)));
+      $(cfg.lista).appendChild(frag);
+    }
+    $(cfg.nappi).addEventListener('click', () => {
+      const p = $(cfg.paneeli), nappi = $(cfg.nappi);
+      if (!p.hidden) { p.hidden = true; nappi.setAttribute('aria-expanded', 'false'); return; }
+      p.hidden = false; nappi.setAttribute('aria-expanded', 'true');
+      $(cfg.tila).textContent = 'Ladataan luetteloa…';
+      cfg.lataa().then(d => {
+        if (!ryhmat) {
+          ryhmat = {};
+          d.n.forEach(n => { const k0 = (n.n[0] || '?').toUpperCase(); const k = (k0 === 'V' || k0 === 'W') ? 'V/W' : ('ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'.includes(k0) ? k0 : '#'); (ryhmat[k] = ryhmat[k] || []).push(n); });
+          Object.values(ryhmat).forEach(r => r.sort((a, b) => a.n.localeCompare(b.n, 'fi')));
+          Object.keys(ryhmat).sort((a, b) => a.localeCompare(b, 'fi')).forEach(k => {
+            const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'tab');
+            b.append(document.createTextNode(k));
+            const sm = document.createElement('small'); sm.textContent = ryhmat[k].length; b.appendChild(sm);
+            b.addEventListener('click', () => nayta(k, d));
+            $(cfg.kirjaimet).appendChild(b);
+          });
+        }
+        nayta(Object.keys(ryhmat).sort((a, b) => a.localeCompare(b, 'fi'))[0], d);
+      }).catch(() => { $(cfg.tila).textContent = 'Luettelon lataus epäonnistui. Päivitä sivu.'; });
+    });
+    $(cfg.harvat).addEventListener('change', () => { if (nyky) cfg.lataa().then(d => nayta(nyky, d)); });
+  }
+  kirjainLuettelo({ nappi: 'kaikkinimet', paneeli: 'nimiluettelo', kirjaimet: 'kirjaimet', harvat: 'harvat', tila: 'luettelotila', lista: 'luettelo', sana: 'nimeä', lataa: lataaNimet, ryhma: nimiRyhma });
+
+  // ---------- paikkahakemisto ----------
+  let PH = null, phLataus = null;
+  function paikkaAvain(x) {
+    let k = x.toLowerCase();
+    [['fw','v'],['fv','v'],['ph','f'],['th','t'],['ck','k'],['w','v'],['c','k'],['q','k'],['z','s'],['å','o'],['ä','a'],['ö','o'],['é','e'],['ü','y']].forEach(([a,b]) => { k = k.split(a).join(b); });
+    k = k.split('pj').join('pi').split('ie').join('i').replace(/^lex/, 'lix').split('jerv').join('jarv').split('jerf').join('jarf').split('jarfv').join('jarv');
+    k = k.replace(/(.)\1+/g, '$1');
+    if (k.length > 5) k = k.replace(/s$/, '');
+    if (k.length > 6) k = k.replace(/(ta|lta|sta|lla|ssa|n)$/, '');
+    return k;
+  }
+  function lataaPaikat() {
+    if (!phLataus) phLataus = fetch('paikkahakemisto.json').then(r => r.json()).then(d => {
+      PH = d; d.n.forEach(n => { n.k = n.v.map(paikkaAvain); n.l = n.v.map(x => x.toLowerCase()).concat(n.a ? [n.a.toLowerCase()] : []); if (n.a) n.k.push(paikkaAvain(n.a)); });
+      return d;
+    });
+    return phLataus;
+  }
+  const paikkaRivi = (m, d) => d.s[m[1]] + (m[2] >= 0 ? ' (' + d.s[m[2]] + ')' : '') + (m[3] >= 0 ? ' · ' + d.s[m[3]] : '');
+  const paikkaRyhma = (n, d) => ryhma(n, d, n.n + (n.a ? ' (' + n.a + ')' : ''), (n.t ? n.t + ' · ' : '') + n.m.length + ' mainintaa', paikkaRivi);
+  function haePaikka() {
+    const q = $('paikka').value.trim();
+    $('paikkatulokset').innerHTML = '';
+    if (q.length < 3) { $('paikkatila').textContent = 'Kirjoita vähintään kolme kirjainta.'; return; }
+    $('paikkatila').textContent = PH ? '' : 'Ladataan paikkahakemistoa…';
+    lataaPaikat().then(d => {
+      const ql = q.toLowerCase(), qk = paikkaAvain(ql);
+      let os = d.n.filter(n => n.k.includes(qk) || n.l.some(v => v.startsWith(ql)));
+      if (os.length < 3 && qk.length >= 4) os = os.concat(d.n.filter(n => !os.includes(n) && n.k.some(k => k.startsWith(qk))));
+      os.sort((a, b) => b.m.length - a.m.length);
+      const yht = os.reduce((s, n) => s + n.m.length, 0);
+      $('paikkatila').textContent = os.length ? 'Paikkoja ' + os.length + ', mainintoja ' + yht + '. Klikkaa paikkaa, niin näet maininnat.' : 'Ei osumia. Kokeile vanhaa kirjoitusasua (w tai fw v:n tilalla) tai lyhyempää alkua.';
+      os.slice(0, 40).forEach(n => $('paikkatulokset').appendChild(paikkaRyhma(n, d)));
+    }).catch(() => { $('paikkatila').textContent = 'Paikkahakemiston lataus epäonnistui. Päivitä sivu.'; phLataus = null; });
+  }
+  $('paikkalomake').addEventListener('submit', e => { e.preventDefault(); haePaikka(); });
+  $('paikka').addEventListener('focus', lataaPaikat, { once: true });
+  kirjainLuettelo({ nappi: 'kaikkipaikat', paneeli: 'paikkaluettelo', kirjaimet: 'pkirjaimet', harvat: 'pharvat', tila: 'pluettelotila', lista: 'pluettelo', sana: 'paikkaa', lataa: lataaPaikat, ryhma: paikkaRyhma });
+
+  // ---------- tuomiokirjojen tekstihaku ----------
+  let TKH = null; const TKD = {};
+  const tkHakemisto = () => TKH || (TKH = fetch('hakemisto.json').then(r => r.json()));
+  tkHakemisto().then(h => {
+    h.osat.forEach(o => {
+      ['tkalku', 'tkloppu'].forEach(id => { const op = document.createElement('option'); op.value = o.d; op.textContent = id === 'tkalku' ? o.d : (o.d + 9); $(id).appendChild(op); });
+    });
+    $('tkalku').value = h.osat[0].d; $('tkloppu').value = h.osat[h.osat.length - 1].d;
+  }).catch(() => {});
+  const tkOsa = o => TKD[o.d] || (TKD[o.d] = fetch(o.f.split('/').pop()).then(r => r.json()));
+  const KIRJ = '0-9A-Za-zÅÄÖåäöÜüéß';
+  function haeTk(aihe) {
+    const q = aihe ? aihe[1].join(', ') : $('tkq').value.trim();
+    $('tktulokset').innerHTML = '';
+    const sanaLista = aihe ? aihe[1] : q.split(/\s+/).map(w => w.replace(new RegExp('[^' + KIRJ + ':]', 'g'), '')).filter(w => w.length >= 2);
+    if (!sanaLista.length) { $('tktila').textContent = 'Kirjoita vähintään yksi sana.'; return; }
+    const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const osa = w => esc(w) + (aihe && w.length <= 4 ? '(?![' + KIRJ + '])' : '');
+    const res = aihe
+      ? [new RegExp('(^|[^' + KIRJ + '])(' + sanaLista.map(osa).join('|') + ')', 'i')]
+      : sanaLista.map(w => new RegExp('(^|[^' + KIRJ + '])(' + esc(w) + ')', 'i'));
+    const kor = new RegExp('(' + sanaLista.map(esc).join('|') + ')[' + KIRJ + ']*', 'gi');
+    tkHakemisto().then(h => {
+      const a = +$('tkalku').value, b = +$('tkloppu').value;
+      const osat = h.osat.filter(o => o.d >= Math.min(a, b) && o.d <= Math.max(a, b));
+      let valmis = 0; const osumat = [];
+      $('tktila').textContent = 'Ladataan ja haetaan… 0/' + osat.length + ' vuosikymmentä';
+      return Promise.all(osat.map(o => tkOsa(o).then(d => {
+        d.r.forEach(r => { if (res.every(rx => rx.test(r[4]))) osumat.push({ r, src: d.src }); });
+        valmis++; $('tktila').textContent = 'Ladataan ja haetaan… ' + valmis + '/' + osat.length + ' vuosikymmentä';
+      }))).then(() => {
+        osumat.sort((x, y) => x.r[0] - y.r[0]);
+        $('tktila').textContent = (aihe ? aihe[0] + ' · ' : '') + (osumat.length ? 'Sivuja ' + osumat.length + (osumat.length > 300 ? ', näytetään 300 ensimmäistä' : '') : 'Ei osumia. Kokeile toista kirjoitusasua tai lyhyempää sanan alkua.');
+        osumat.slice(0, 300).forEach(o => $('tktulokset').appendChild(tkRivi(o, res[0], kor)));
+      });
+    }).catch(() => { $('tktila').textContent = 'Haku epäonnistui. Päivitä sivu ja yritä uudelleen.'; });
+  }
+  function tkRivi(o, rx, kor) {
+    const [y, y2, fid, si, t] = o.r;
+    const li = document.createElement('li'); li.className = 'tulos';
+    const l = document.createElement('div'); l.className = 'lahde';
+    l.textContent = (y2 && y2 !== y ? y + '–' + y2 : y) + ' · ' + o.src[si];
+    const mk = document.createElement('span'); mk.className = 'merkki kone'; mk.textContent = 'koneluenta'; l.appendChild(mk);
+    const m = t.search(rx);
+    let alku = Math.max(0, m - 200); if (alku > 0) { const s = t.indexOf(' ', alku); alku = s > 0 ? s + 1 : alku; }
+    const p = document.createElement('p'); p.className = 'ote';
+    korosta(p, (alku > 0 ? '… ' : '') + t.slice(alku, alku + 520) + (alku + 520 < t.length ? ' …' : ''), kor);
+    const toim = document.createElement('div'); toim.className = 'toiminnot';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'linkki'; b.textContent = 'Näytä koko sivu';
+    b.addEventListener('click', () => { p.textContent = ''; korosta(p, t, kor); b.remove(); });
+    toim.append(b, astiaLinkki(ASTIA(fid)));
+    li.append(l, p, toim);
+    return li;
+  }
+  const AIHEET = {"Väkivalta ja henkirikokset": [["Tappo", ["dråp", "dråpare", "ihjälslag", "ihjälslog", "dräpit", "dräpt"], 46], ["Murha", ["mord", "mördare", "mördat"], 24], ["Lapsenmurha", ["barnamord", "barnamörd", "fosterfördrif"], 12], ["Pahoinpitely", ["misshandel", "misshandla", "öfwerfall", "öfverfall"], 162], ["Lyöminen", ["slagit", "slog", "slag på", "hugg"], 490], ["Haavoittaminen", ["sår", "sårad", "blodwite", "blodvite"], 199], ["Tappelu", ["slagsmål", "slagsmähl", "tilltrasslan"], 221], ["Ampuminen", ["skjutit", "skott", "bössa", "bösse"], 114], ["Kirves", ["yxa", "yxe"], 131], ["Puukko, veitsi", ["knif", "knijf"], 72], ["Uhkailu", ["hot", "hotat", "hotelse", "hotade"], 46], ["Väkivalta virkamiestä kohtaan", ["wåldsamhet", "våldsamhet", "wåld", "våld"], 141], ["Kuolemantuomio", ["halshugg", "lifwet", "lifvet", "dödsstraff", "mista lifwet"], 70], ["Hirttäminen", ["hängas", "galge", "hängd"], 24]], "Varkaus ja omaisuusrikokset": [["Varkaus", ["stöld", "stulit", "stulet", "stal", "tiufnad", "tjufnad"], 448], ["Varas", ["tiuf", "tjuf"], 99], ["Ryöstö", ["rån", "rånat", "röfwa", "röfva", "röfwer"], 140], ["Murto", ["inbrott", "bråt"], 53], ["Kätkeminen", ["gömt", "gömde", "undangömt"], 17], ["Petos", ["bedrägeri", "bedrägit", "bedrog"], 6], ["Väärennös", ["förfalsk", "falsk"], 45], ["Tuhopoltto", ["mordbrand", "uppsåtelig brand", "satt eld"], 4]], "Siveys, avioliitto ja perhe": [["Salavuoteus", ["lönskaläger", "lönskeläger", "lönska"], 241], ["Huoruus", ["hor", "horsbrott", "horeri", "enkelt hor", "dubbelt hor"], 70], ["Raiskaus", ["wåldtäkt", "våldtäkt", "wåldfört", "våldfört", "lägra med wåld"], 3], ["Eläimeen sekaantuminen", ["tidelag", "tidelagsbrott"], 4], ["Avioton lapsi", ["oäkta", "horbarn", "lönskebarn"], 10], ["Elatus", ["uppfostran", "födo", "underhåll"], 131], ["Kihlaus", ["trolofning", "trolowning", "trolofwad"], 100], ["Avioliittolupaus", ["äktenskapslöfte", "äktenskaps löfte"], 6], ["Avioero", ["skillnad", "hjonskillnad"], 123], ["Avioliitto", ["äktenskap", "giftermål"], 100], ["Häät", ["bröllop", "bröllup"], 34], ["Leski", ["enka", "enkan", "enckia", "enckian", "änckia", "enkian"], 1129], ["Holhous", ["förmyndare", "förmynderskap", "omyndig"], 608], ["Perintö", ["arf", "arfskifte", "arfwode", "arfvingar", "arfwingar"], 1050], ["Perinnönjako", ["arfskifte", "arfwskifte", "skifte"], 344], ["Testamentti", ["testamente", "testamentet"], 248], ["Myötäjäiset", ["hemgift", "morgongåfwa", "morgongåfva"], 3], ["Lapset", ["barn", "barnen", "barnet"], 1293]], "Kunnia ja sanat": [["Solvaus", ["okwäd", "oqwäd", "ohöflig"], 163], ["Kiroilu", ["sworit", "svordom", "swordom", "ed och swordom"], 49], ["Valhe", ["lögn", "ljugit", "ljugare"], 3], ["Kunnianpalautus", ["afbön", "afbedja"], 37], ["Huhu, puhe", ["rykte", "sqwaller", "sqvaller"], 15]], "Velat, kauppa ja raha": [["Velka", ["skuld", "skulden", "skulder", "gäld", "gälden"], 1632], ["Velkakirja", ["skuldsedel", "förskrifning", "förskrifwning", "obligation", "revers"], 709], ["Laina", ["lån", "lånet", "lånat", "låne"], 476], ["Korko", ["ränta", "interesse"], 1034], ["Pantti", ["pant", "pantsatt"], 196], ["Ulosmittaus", ["utmätning", "utmätt", "exekution", "execution"], 550], ["Takaus", ["borgen", "borgesman", "löftesman", "caution"], 771], ["Kauppa", ["köp", "köpt", "köpebref", "köpebrefw"], 556], ["Luvaton kauppa", ["olaga handel", "förbuden handel", "förbjuden handel"], 3], ["Markkinat", ["marknad"], 74], ["Tupakka", ["toback", "tobak"], 164], ["Suola", ["salt"], 209], ["Viina", ["brännwin", "brännvin", "bränwin"], 43], ["Viinanpoltto", ["brännwinsbränning", "brännvinsbränning", "pannor"], 9], ["Hinta, arvo", ["wärde", "värde", "taxa"], 1326], ["Raha", ["penningar", "penningarne", "riksdaler", "daler kopparmynt", "daler silfwermynt"], 2776], ["Palkka", ["lön", "lönen", "stat"], 430], ["Saatava", ["fordran", "fordrar"], 2135], ["Vahingonkorvaus", ["skadestånd", "ersättning", "ersättia", "ersätta"], 2513]], "Maa, talot ja tilat": [["Tila, talo", ["hemman", "hemmanet"], 3309], ["Perintötila", ["skattehemman", "skatte hemman"], 89], ["Kruununtila", ["kronohemman", "krono hemman"], 585], ["Verovapaa tila, rälssi", ["frälse"], 29], ["Torppa", ["torp", "torpare"], 449], ["Itsellinen", ["inhyses", "inhysing"], 1371], ["Raja", ["rå", "råmärke", "råmärken", "rålinien", "rågång", "rågången"], 216], ["Kaskiriita", ["swedia", "swedjeland", "svedjeland", "kaskis", "kaske"], 169], ["Kaski", ["swedjande", "swedja", "kytö"], 186], ["Pelto", ["åker", "åkern", "åkrar"], 865], ["Niitty", ["äng", "ängen", "ängar", "slåtter"], 1314], ["Laidun", ["bete", "betesmark", "hage"], 140], ["Metsä", ["skog", "skogen"], 573], ["Aita", ["gärdesgård", "gärdsgård", "gärde"], 210], ["Mylly", ["qwarn", "qvarn", "kvarn"], 198], ["Saha", ["såg", "sågqwarn"], 227], ["Sauna", ["bastu", "badstuga", "badstufwa"], 84], ["Aitta", ["bod", "bodar", "härbre"], 151], ["Riihi", ["ria", "rian"], 76], ["Navetta", ["ladugård", "fähus"], 88], ["Rakennus", ["byggnad", "byggning", "husesyn"], 155], ["Katselmus", ["syn", "synen", "besiktning", "syneförrättning", "laga syn"], 1028], ["Huonemuutto, asumisoikeus", ["inrymning", "inrymd"], 60], ["Häätö", ["afhysa", "afhyst", "uthyst", "afwika", "afträda"], 428], ["Lunastus", ["lösen", "inlösen", "inlöst", "bördsrätt"], 469], ["Isojako", ["storskifte", "storskiftet"], 17], ["Maanmittari", ["landtmätare", "landtmätaren", "landtmäteri"], 84], ["Verollepano", ["skattläggning", "skattlagd"], 67], ["Autiotila", ["öde", "ödes", "ödeshemman"], 164], ["Uudistila", ["nybygge", "nybyggare"], 299]], "Kalastus, metsästys ja eläimet": [["Kalastus", ["fiske", "fiskeri", "fiskewatn", "fiskvatten"], 198], ["Kalapato", ["fiskeskär", "fiskeskären", "pata", "patan", "fiskepata"], 4], ["Nuotta", ["not", "noten", "notdrägt", "notwarp"], 81], ["Lohi", ["lax"], 249], ["Pankakoski, kruunun kalastus", ["kronofiske", "krono fiske", "pankakåski", "pankakoski", "pankacoski"], 5], ["Metsästys", ["jagt", "jakt", "skytte"], 20], ["Karhu", ["björn", "biörn"], 118], ["Susi", ["warg", "varg", "ulf"], 9], ["Hevonen", ["häst", "hästen", "hästar", "sto", "ston", "fåle"], 1411], ["Lehmä, karja", ["kor", "boskap", "kreatur", "nöt", "koen", "kon"], 623], ["Lammas", ["får", "fåren"], 837], ["Sika", ["swin", "svin"], 87], ["Koira", ["hund", "hunden"], 77], ["Orava, turkikset", ["gråwärk", "gråverk", "ekorr", "skinn"], 78]], "Kirkko ja usko": [["Kirkko", ["kyrka", "kyrkan", "kyrkia", "kyrkian", "kyrkio"], 834], ["Kirkkoherra", ["kyrkoherde", "kyrkioherde", "pastor"], 721], ["Kappalainen", ["capellan", "kapellan", "comminister"], 465], ["Lukkari", ["klockare"], 212], ["Pappila", ["prestgård", "prästgård", "prestegård"], 23], ["Hautausmaa", ["kyrkogård", "kyrkiogård", "begrafning"], 58], ["Hautaus", ["begraf", "jordfäst"], 79], ["Kirkonrangaistus", ["kyrkoplikt", "uppenbar kyrkoplikt", "skriftermål"], 46], ["Jumalanpalveluksen häiritseminen", ["under gudstjenst", "gudstjänst", "sabbatsbrott"], 8], ["Pyhäpäivän rikkominen", ["helgdag", "sabbat"], 164], ["Kreikanuskoiset", ["grekisk", "ryska tron", "grek"], 11], ["Taikuus", ["trolldom", "widskepelse", "vidskepelse", "signeri", "trollkonst"], 6], ["Kymmenykset", ["tionde"], 15]], "Hallinto, verot ja virkamiehet": [["Vero", ["skatt", "skatten", "räntan", "räntor"], 704], ["Kruununvero", ["kronoränta", "kronoutskylder", "utskylder"], 160], ["Henkikirja, manttaali", ["mantal", "mantals"], 137], ["Rästit", ["restantier", "restans", "balans"], 16], ["Kruununvouti", ["kronofogde", "kronofogden"], 8], ["Nimismies", ["länsman", "länsmannen"], 2629], ["Lautamies", ["nämndeman", "nämdeman"], 2960], ["Kihlakunnantuomari", ["häradshöfding", "härads höfding"], 779], ["Vuokraaja", ["arrendator", "arrende"], 152], ["Hovileiri, hovi", ["hofläger", "hoflägret", "hoflägers", "lexa gård", "liexa gård", "lexa hof", "liexa hof"], 153], ["Kestikievari", ["gästgifwar", "gästgifvar", "gästgifweri"], 20], ["Kyyditys", ["skjuts", "skiuts", "skjutsning"], 248], ["Silta, tie", ["bro", "bron", "broar", "wägen", "vägen", "landswägen", "landsvägen"], 503], ["Siltavouti", ["brofogde"], 214], ["Käräjätalo", ["tingshus", "tingsstuga", "tingstuga"], 38], ["Vankila", ["fängelse", "häkte", "arrest"], 278], ["Sakko", ["böter", "plikt", "saköre"], 1733], ["Valitus", ["besvär", "beswär", "klagan", "klagomål"], 1268], ["Vetoaminen", ["vad", "appell", "vädjan"], 386], ["Kuninkaan kirje", ["kongl. maj", "kongl. resolution", "kongl. bref", "resolution"], 257], ["Maaherra", ["landshöfding", "landshöfdinge", "gouverneur"], 294], ["Rajankäynti", ["gränseruttning", "rågång"], 27], ["Kapina, niskoittelu", ["uppror", "upprorisk", "motwillighet", "motvillighet", "tredska"], 31], ["Valtakunnan raja", ["gräns", "gränsen", "riksgräns"], 25]], "Sota ja sotaväki": [["Sotilas", ["soldat", "soldater"], 135], ["Ruotujakolaitos", ["rote", "roten", "rotehållare"], 17], ["Rusthollari", ["rusthåll", "rusthållare"], 42], ["Kenraalit, upseerit", ["capitain", "leutnant", "lieutenant", "major", "fendrik"], 306], ["Karkuri", ["rymmare", "desertör", "rymd"], 17], ["Venäläiset, vihollinen", ["ryss", "ryssar", "fienden", "fiendt"], 79], ["Ryöstöretket", ["ströfparti", "strövparti", "partie"], 35], ["Sotaväen kuljetus", ["förning", "proviant"], 14], ["Skanssi", ["skants", "skantz", "skans"], 19]], "Työ ja palvelus": [["Renki", ["dräng", "drängen"], 1091], ["Piika", ["piga", "pigan"], 611], ["Palkollinen", ["tjenstehjon", "tjänstehjon", "legohjon"], 8], ["Laillinen suojelu", ["laga försvar", "laga förswar"], 6], ["Irtolainen", ["lösdrifware", "lösdrifvare", "bobul"], 32], ["Kerjäläinen", ["tiggare", "tiggeri"], 22], ["Köyhäinhoito", ["fattig", "fattighjon", "fattigdom"], 303], ["Päivätyö", ["dagsverke", "dagswerk"], 31], ["Seppä", ["smed", "smedja"], 37], ["Puuseppä, kirvesmies", ["snickare", "timmerman"], 50], ["Venemies, lotja", ["båt", "lodja", "lådja", "skeppare"], 113], ["Tervanpoltto", ["tiära", "tjära", "tjärdal"], 22]], "Arki, terveys ja onnettomuudet": [["Tulipalo", ["brand", "eldsvåda", "afbrunnit", "brann"], 345], ["Hukkuminen", ["drunkn", "omkommit under isen"], 6], ["Sairaus", ["sjukdom", "sjuk"], 248], ["Mielisairaus", ["sinnessvaghet", "sinnes swaghet", "wansinn", "vansinn"], 3], ["Kulkutauti", ["farsot", "smitta", "pest"], 4], ["Kato, nälkä", ["missväxt", "hungersnöd", "nöd", "missgröda"], 76], ["Halla", ["frost"], 13], ["Vilja", ["spannmål", "råg", "korn", "hafra"], 1963], ["Makasiini", ["magasin", "magazin"], 40], ["Juopumus", ["fylleri", "drucken", "drukken", "rus"], 179], ["Kapakka", ["krog", "krögare"], 16], ["Vaatteet", ["kläder", "rock", "tröja"], 219], ["Kirja, kirjoitus", ["bok", "boken", "skrift", "skriftelig", "bref", "brefwet"], 2777]], "Paikat": [["Lieksa", ["liexa", "lexa"], 4896], ["Brahea", ["brahea"], 9], ["Nurmes", ["nurmis", "nurmes"], 3633], ["Juuka", ["juga", "juuka"], 672], ["Ilomantsi", ["ilomants"], 338], ["Kajaani", ["cajana", "kajana"], 199], ["Joensuu", ["joensuu"], 4], ["Käkisalmi", ["kexholm"], 10], ["Sortavala", ["sordawal", "sordaval"], 69], ["Venäjä", ["ryssland"], 75]]};
+  Object.entries(AIHEET).forEach(([kat, lista]) => {
+    const div = document.createElement('div'); div.className = 'aiheryhma';
+    const h = document.createElement('h3'); h.textContent = kat; div.appendChild(h);
+    const napit = document.createElement('div'); napit.className = 'napit';
+    lista.forEach(a => {
+      const b = document.createElement('button'); b.type = 'button'; b.title = 'Hakusanat: ' + a[1].join(', ');
+      b.append(document.createTextNode(a[0]));
+      const sm = document.createElement('small'); sm.textContent = a[2]; b.appendChild(sm);
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.aiheryhma button.valittu').forEach(x => x.classList.remove('valittu'));
+        b.classList.add('valittu'); $('tkq').value = '';
+        haeTk(a); $('tktila').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      napit.appendChild(b);
+    });
+    div.appendChild(napit); $('aiheryhmat').appendChild(div);
+  });
+  $('aiheet').addEventListener('click', () => { const p = $('aiheluettelo'); p.hidden = !p.hidden; $('aiheet').setAttribute('aria-expanded', String(!p.hidden)); });
+  $('tklomake').addEventListener('submit', e => { e.preventDefault(); haeTk(); });
+
+  avaa(location.hash.slice(1) || (new URLSearchParams(location.search).get('q') ? 'raportit' : 'henkilot'));
+})();
+</script>
+</body>
+</html>

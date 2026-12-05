@@ -46,6 +46,12 @@
   /* ---------- runko ---------- */
   main { max-width: 1180px; margin: 0 auto; padding: 34px 28px 60px; }
   .paneeli { display: none; }
+  .hauskat { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; margin-top: 10px; }
+  .hauska { background: #fff; border: 1px solid #dde3e8; border-top: 4px solid var(--leima, #B8511F); padding: 18px 20px 14px; }
+  .hauska .v { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--leima, #B8511F); letter-spacing: .04em; }
+  .hauska h3 { font-family: 'Spectral', serif; font-weight: 600; font-size: 22px; color: var(--meri); margin: 4px 0 8px; }
+  .hauska p { margin: 0 0 10px; line-height: 1.55; }
+  .hauska .lahde { font-size: 13px; color: var(--jaa); border-top: 1px solid #e6eaee; padding-top: 8px; margin-top: 6px; }
   .paneeli.auki { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
   .paneeli.leve.auki { grid-template-columns: minmax(0, 1fr); }
   .paneeli h2 { font-family: 'Spectral', serif; font-weight: 600; font-size: 32px; color: var(--meri); line-height: 1.15; }
@@ -200,6 +206,7 @@
     <a href="#tuomiokirjat" data-p="tuomiokirjat">Tuomiokirjojen teksti</a>
     <a href="#raportit" data-p="raportit">Raportit ja muistiot</a>
     <a href="#aikajana" data-p="aikajana">Aikajana</a>
+    <a href="#luento" data-p="luento">Luento: hauskat</a>
     <a href="#tietoa" data-p="tietoa">Aineisto ja ohjeet</a>
   </div>
 </nav>
@@ -360,6 +367,76 @@
     </div>
   </section>
 
+  <!-- ================= LUENTO: HAUSKAT ================= -->
+  <section class="paneeli leve" id="p-luento">
+    <div>
+      <h2>Luento: asiakirjat eivät ole tylsiä</h2>
+      <p class="ingressi">Lieksan kansalaisopiston luennon kalvolla mainitut tapaukset tarkemmin. Kaikki ovat alkuperäisistä pöytäkirjoista. Ruotsinkieliset lainaukset on suomennettu suluissa.</p>
+      <div class="hauskat">
+
+        <article class="hauska">
+          <div class="v">5.8.1674</div>
+          <h3>Kirjuri, joka kirjoitti oman tuomionsa</h3>
+          <p>Erich Ahlholm valitti Brahean raastuvassa, että kaupunginkirjuri Carl Lukasson huusi häntä monessa paikassa <i>skälm och hoorunge</i> (lurjukseksi ja äpäräksi). Lukasson ei pyytänyt anteeksi vaan vastasi, että koska Ahlholm kerran on äpärä, hän saa kyllä kutsua tätä lurjukseksi. Lisäksi hän kertoi, että Ahlholm oli lyönyt häntä korvalle Ivar Sapattisen talossa yöllä kolmannen suuren rukouspäivän jälkeen.</p>
+          <p>Ahlholm myönsi lyönnin: hän ei ollut saanut Lukassonilta rauhaa, vaan oli joutunut <i>uthi alle gelagh</i> (kaikissa kemuissa) kuulemaan samat sanat. Raati sakotti Lukassonia herjauksesta 12 markkaa hopeaa ja Ahlholmia lyönnistä 6 markkaa, ja asetti 40 markan uhkasakon, jos Ahlholmia herjataan uudelleen.</p>
+          <p>Pöytäkirjan kirjoitti kaupunginkirjuri, eli Lukasson itse. Hän kirjasi kauniilla käsialallaan oman tuomionsa ja haukkumasanan pysyvästi kaupungin pöytäkirjaan.</p>
+          <p class="lahde">Brahean raastuvanoikeus, tuomiokirjat c:1 1668–1679, kuva 0233. <a href="https://astia.narc.fi/uusiastia//viewer/?fileId=9381267834&amp;aineistoId=2318743212" target="_blank" rel="noopener">Alkuperäinen sivu Astiassa</a></p>
+        </article>
+
+        <article class="hauska">
+          <div class="v">1836</div>
+          <h3>Välikatolla</h3>
+          <p>Uusi kirkko oli rakenteilla joen toisella puolella. Noin kymmenvuotias Johan Kärkkäinen kiipesi kirkon välikatolle ja virtsasi sieltä alas kuoriin. Asia päätyi pitäjänkokouksen pöytäkirjaan.</p>
+          <p class="lahde">Pielisjärven seurakunnan arkisto, pitäjänkokousten pöytäkirjat II Ca:2 (1835–1839). Raportti <i>Palaneen kirkon paikka</i>, luku 7.8.</p>
+        </article>
+
+        <article class="hauska">
+          <div class="v">1836–1837</div>
+          <h3>Kattokruunut, jalkapuu ja itkevä lapsi</h3>
+          <p>Uuteen kirkkoon tarjottiin kattokruunuja. Pitäjä vastasi, ettei se <i>nu hwarken kunna eller wilja</i> (nyt voi eikä halua) niitä ostaa.</p>
+          <p>Kirkkojärjestystä kiristettiin samaan aikaan. Penkkien yli kiipeäviä ja jumalanpalveluksen aikana kulkevia rangaistiin 1837 jalkapuulla, <i>sitta uti stocken</i> (istua jalkapuussa). Vanhempi, joka ei vienyt itkevää lasta ulos kirkosta, maksoi 50 kopeekan sakon.</p>
+          <p class="lahde">Pielisjärven seurakunnan arkisto, pitäjänkokousten pöytäkirjat II Ca:2 (1835–1839). Raportti <i>Palaneen kirkon paikka</i>, luku 7.8.</p>
+        </article>
+
+        <article class="hauska">
+          <div class="v">1820-luku</div>
+          <h3>Miksi olemme köyhiä?</h3>
+          <p>Kun pitäjältä kysyttiin köyhyyden syitä, pitäjänkokous vastasi <i>mangrant</i> (yhteen ääneen): hallayöt, joita aiheutti <i>landets nära belägenhet till ishafwet</i> (maan läheisyys Jäämereen), soiden kylmyys, maanmittarien päivätyöt sekä viidenkymmenen peninkulman matka Ouluun.</p>
+          <p>Hätä oli todellinen. Vuonna 1832 keisari myönsi Pielisjärvelle ja Juukalle 290 tynnyriä ruista ja 110 tynnyriä ohraa, ja 1836 pöytäkirja totesi suurimman osan väestä olevan nälkäkuoleman uhan alla.</p>
+          <p class="lahde">Pielisjärven seurakunnan arkisto, pitäjänkokousten pöytäkirjat II Ca:1–2. Raportti <i>Palaneen kirkon paikka</i>, luku 7.6.</p>
+        </article>
+
+        <article class="hauska">
+          <div class="v">2.2.1671</div>
+          <h3>Lakit lattialla</h3>
+          <p>Matkalla Kajaaniin majatalon isäntä kysyi, eikö olisi hyödyllistä, että jokainen matkalainen ostaisi ryypyn ennen lähtöä. Kaikki suostuivat sillä ehdolla, että jokainen ottaa lakin päästään ja pitää sitä lattialla, kunnes on maksanut ryyppynsä.</p>
+          <p>Hemming Sastamoin pani lakin päähänsä ennen kuin hänen ryyppynsä oli tuotu. Hans Hortanain riuhtaisi sen lattialle. Kun sama toistui, Sastamoin kysyi, oliko hänen lakissaan narrinkulkuset. Hortanain sylki kouraansa ja löi, Sastamoin löi takaisin ja tarttui hiuksiin. Todistajat veivät Hortanainin ulos, mutta tämä huusi tahtovansa sisään sopimaan. Hänet päästettiin – ja hän löi Sastamoinia heti airolla päähän. Sastamoin makasi neljä viikkoa lääkärin hoidossa.</p>
+          <p>Tuomio: Sastamoin 6 markkaa korvapuustista ja tukistamisesta, Hortanain 20 markkaa päähaavasta ja lisäksi 24 markkaa kivusta, säryistä ja lääkärinpalkasta.</p>
+          <p class="lahde">Brahean raastuvanoikeus, tuomiokirjat c:1, käsitelty 8.4.1671, kuvat 0190–0191. <a href="https://astia.narc.fi/uusiastia//viewer/?fileId=9381267705&amp;aineistoId=2318743212" target="_blank" rel="noopener">Alkuperäinen sivu Astiassa</a></p>
+        </article>
+
+        <article class="hauska">
+          <div class="v">8.11.1671</div>
+          <h3>Kolme palloa</h3>
+          <p>Margeta Knifwelatar ilmoitti, että Marcus Partainen oli siittänyt hänelle lapsen ja luvannut avioliiton. Partainen myönsi lapsen mutta ei lupausta – ja väitti, että nainen oli käyttänyt taikuutta ja antanut hänelle jotakin sisään.</p>
+          <p>Oikeudessa esitettiin kolme pientä palloa. Nainen kertoi saaneensa ohjeen vanhalta vaimolta Sicilia Roikittarelta: kun Partainen saa ne, hän mieltyy naiseen ja ottaa tämän vaimokseen. Pallot oli tehty naisen omasta hiestä, hiiren karvoista, lepakon lihasta ja ruisjauhoista. Sicilia kiisti antaneensa mitään sisään ja sanoi tehneensä sen yksinkertaisuudessaan.</p>
+          <p>Tuomio: Partainen 20 taalaria salavuoteudesta, nainen vapaaksi ensimmäisellä kerralla ja Sicilia 40 markkaa taikuudesta. Asia alistettiin Turun hovioikeudelle.</p>
+          <p class="lahde">Brahean raastuvanoikeus, tuomiokirjat c:1, kuva 0191. <a href="https://astia.narc.fi/uusiastia//viewer/?fileId=9381267708&amp;aineistoId=2318743212" target="_blank" rel="noopener">Alkuperäinen sivu Astiassa</a></p>
+        </article>
+
+        <article class="hauska">
+          <div class="v">10.–17.10.1674</div>
+          <h3>Kolmekymmentä kirvestä</h3>
+          <p>Sigfred Heinosen aitan ovi oli murrettu yöllä, ja sieltä oli viety arkku, jossa oli 150 taalaria kuparirahaa. Hän syytti Thomas Hulkoista, koska tämän kirves sopi murtojälkeen. Raati lähetti miehet keräämään porvarien kirveet. Kaikkia ei saatu, koska porvarit eivät olleet kotona, mutta noin kolmestakymmenestä kokeillusta vain Hulkoisen kirves sopi.</p>
+          <p>Hulkoinen vastasi, että Heinonen oli itse lainannut juuri sitä kirvestä ja tonkinut edellisenä päivänä kepillä hänen viljalaarejaan sanaakaan sanomatta. Hänellä oli toinenkin saman sepän tekemä kirves – ehkä sekin sopii. Hän vaati, että koko kaupungin ja kylien kirveet kootaan ja raati katsoo jäljen itse. Majatalon isäntä vannoi, että he nukkuivat varkausyönä saman peiton alla.</p>
+          <p>Kun kaikki kirveet oli koottu, pormestari ja raati totesivat, että kuusitoista kirvestä sopi jälkeen yhtä hyvin kuin Hulkoisen. Hulkoinen julistettiin vapaaksi, ja Heinonen sai 40 markkaa sakkoa Hulkoiselle ja 20 markkaa kuninkaalle ja kaupungille.</p>
+          <p class="lahde">Brahean raastuvanoikeus, tuomiokirjat c:1, kuvat 0234–0236. <a href="https://astia.narc.fi/uusiastia//viewer/?fileId=9381267837&amp;aineistoId=2318743212" target="_blank" rel="noopener">Alkuperäinen sivu Astiassa</a></p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
   <!-- ================= TIETOA ================= -->
   <section class="paneeli leve" id="p-tietoa">
     <div class="tietoa">
@@ -424,7 +501,7 @@
   const $ = id => document.getElementById(id);
 
   // ---------- välilehdet ----------
-  const PANEELIT = ['henkilot', 'paikat', 'tuomiokirjat', 'raportit', 'aikajana', 'tietoa'];
+  const PANEELIT = ['henkilot', 'paikat', 'tuomiokirjat', 'raportit', 'aikajana', 'luento', 'tietoa'];
   function avaa(nimi, rullaa) {
     if (!PANEELIT.includes(nimi)) nimi = 'henkilot';
     PANEELIT.forEach(p => $('p-' + p).classList.toggle('auki', p === nimi));

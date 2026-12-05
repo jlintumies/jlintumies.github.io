@@ -46,7 +46,7 @@
   /* ---------- runko ---------- */
   main { max-width: 1180px; margin: 0 auto; padding: 34px 28px 60px; }
   .paneeli { display: none; }
-  .hauskat { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; margin-top: 10px; }
+  .hauskat { display: grid; grid-template-columns: 1fr; gap: 26px; margin-top: 10px; max-width: 780px; }
   .hauska { background: #fff; border: 1px solid #dde3e8; border-top: 4px solid var(--leima, #B8511F); padding: 18px 20px 14px; }
   .hauska .v { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--leima, #B8511F); letter-spacing: .04em; }
   .hauska h3 { font-family: 'Spectral', serif; font-weight: 600; font-size: 22px; color: var(--meri); margin: 4px 0 8px; }
@@ -371,66 +371,78 @@
   <section class="paneeli leve" id="p-luento">
     <div>
       <h2>Luento: asiakirjat eivät ole tylsiä</h2>
-      <p class="ingressi">Lieksan kansalaisopiston luennon kalvolla mainitut tapaukset tarkemmin. Kaikki ovat alkuperäisistä pöytäkirjoista. Ruotsinkieliset lainaukset on suomennettu suluissa.</p>
+      <p class="ingressi">Lieksan kansalaisopiston luennon kalvolla mainitut tapaukset tarkemmin. Kaikki ovat alkuperäisistä pöytäkirjoista, ja lainaukset on tarkistettu käsikirjoituksen kuvista. Ruotsinkieliset lainaukset ovat kursiivilla, ja suomennos on heti perässä sulkeissa.</p>
       <div class="hauskat">
 
         <article class="hauska">
           <div class="v">5.8.1674</div>
           <h3>Kirjuri, joka kirjoitti oman tuomionsa</h3>
-          <p>Erich Ahlholm valitti Brahean raastuvassa, että kaupunginkirjuri Carl Lukasson huusi häntä monessa paikassa <i>skälm och hoorunge</i> (lurjukseksi ja äpäräksi). Lukasson ei pyytänyt anteeksi vaan vastasi, että koska Ahlholm kerran on äpärä, hän saa kyllä kutsua tätä lurjukseksi. Lisäksi hän kertoi, että Ahlholm oli lyönyt häntä korvalle Ivar Sapattisen talossa yöllä kolmannen suuren rukouspäivän jälkeen.</p>
-          <p>Ahlholm myönsi lyönnin: hän ei ollut saanut Lukassonilta rauhaa, vaan oli joutunut <i>uthi alle gelagh</i> (kaikissa kemuissa) kuulemaan samat sanat. Raati sakotti Lukassonia herjauksesta 12 markkaa hopeaa ja Ahlholmia lyönnistä 6 markkaa, ja asetti 40 markan uhkasakon, jos Ahlholmia herjataan uudelleen.</p>
-          <p>Pöytäkirjan kirjoitti kaupunginkirjuri, eli Lukasson itse. Hän kirjasi kauniilla käsialallaan oman tuomionsa ja haukkumasanan pysyvästi kaupungin pöytäkirjaan.</p>
-          <p class="lahde">Brahean raastuvanoikeus, tuomiokirjat c:1 1668–1679, kuva 0233. <a href="https://astia.narc.fi/uusiastia//viewer/?fileId=9381267834&amp;aineistoId=2318743212" target="_blank" rel="noopener">Alkuperäinen sivu Astiassa</a></p>
-        </article>
-
-        <article class="hauska">
-          <div class="v">1836</div>
-          <h3>Välikatolla</h3>
-          <p>Uusi kirkko oli rakenteilla joen toisella puolella. Noin kymmenvuotias Johan Kärkkäinen kiipesi kirkon välikatolle ja virtsasi sieltä alas kuoriin. Asia päätyi pitäjänkokouksen pöytäkirjaan.</p>
-          <p class="lahde">Pielisjärven seurakunnan arkisto, pitäjänkokousten pöytäkirjat II Ca:2 (1835–1839). Raportti <i>Palaneen kirkon paikka</i>, luku 7.8.</p>
-        </article>
-
-        <article class="hauska">
-          <div class="v">1836–1837</div>
-          <h3>Kattokruunut, jalkapuu ja itkevä lapsi</h3>
-          <p>Uuteen kirkkoon tarjottiin kattokruunuja. Pitäjä vastasi, ettei se <i>nu hwarken kunna eller wilja</i> (nyt voi eikä halua) niitä ostaa.</p>
-          <p>Kirkkojärjestystä kiristettiin samaan aikaan. Penkkien yli kiipeäviä ja jumalanpalveluksen aikana kulkevia rangaistiin 1837 jalkapuulla, <i>sitta uti stocken</i> (istua jalkapuussa). Vanhempi, joka ei vienyt itkevää lasta ulos kirkosta, maksoi 50 kopeekan sakon.</p>
-          <p class="lahde">Pielisjärven seurakunnan arkisto, pitäjänkokousten pöytäkirjat II Ca:2 (1835–1839). Raportti <i>Palaneen kirkon paikka</i>, luku 7.8.</p>
-        </article>
-
-        <article class="hauska">
-          <div class="v">1820-luku</div>
-          <h3>Miksi olemme köyhiä?</h3>
-          <p>Kun pitäjältä kysyttiin köyhyyden syitä, pitäjänkokous vastasi <i>mangrant</i> (yhteen ääneen): hallayöt, joita aiheutti <i>landets nära belägenhet till ishafwet</i> (maan läheisyys Jäämereen), soiden kylmyys, maanmittarien päivätyöt sekä viidenkymmenen peninkulman matka Ouluun.</p>
-          <p>Hätä oli todellinen. Vuonna 1832 keisari myönsi Pielisjärvelle ja Juukalle 290 tynnyriä ruista ja 110 tynnyriä ohraa, ja 1836 pöytäkirja totesi suurimman osan väestä olevan nälkäkuoleman uhan alla.</p>
-          <p class="lahde">Pielisjärven seurakunnan arkisto, pitäjänkokousten pöytäkirjat II Ca:1–2. Raportti <i>Palaneen kirkon paikka</i>, luku 7.6.</p>
+          <p>Brahean raastuvan pöytäkirjoissa on kaunis käsiala. Kirjaimet kaartuvat leveinä, alkukirjaimet on piirretty huolella, ja vuoden 1669 pöytäkirjojen lopussa on kaupungin sinetti ja kaupunginkirjurin todistus: <i>Carll Lukaßon, Notarius Civitatis</i> (<i>Carl Lukasson, kaupunginnotaari</i>). Elokuun 5. päivänä 1674 sama kynä joutui kirjoittamaan juttua, jossa vastaaja oli kirjuri itse.</p>
+          <p>Kantaja oli Erich Ahlholm. Hän valitti, että Lukasson huusi häntä <i>på åthskillige rum och ställe</i> (<i>monessa eri paikassa</i>) nimellä <i>een Skälm och Hoorunge</i> (<i>lurjus ja huoranpenikka</i>). Ahlholm ei kiistänyt olevansa avioton. Hän vaati Lukassonia todistamaan, <i>om han är een tillwunnin skälm, fast han är oächta</i> (<i>onko hän todistetusti lurjus, vaikka onkin avioton</i>). Haukkumanimen jälkimmäinen puolisko oli siis totta, ja oikeuteen vietiin vain ensimmäinen.</p>
+          <p>Lukasson ei perääntynyt. Hänen vastauksensa on pöytäkirjassa hänen omalla käsialallaan: <i>Effter han war een Hoorunge, skulle han wäll få kalla honom een Skälm</i> (<i>koska hän oli huoranpenikka, hän sai kyllä kutsua häntä lurjukseksi</i>). Kun yksi sana kerran piti paikkansa, kirjurin mielestä toinenkin sai mennä samassa. Perään hän esitti vastasyytöksen. Ahlholm oli lyönyt häntä korvalle Ivar Sapattisen talossa yöllä kolmannen suuren rukouspäivän jälkeen.</p>
+          <p>Ahlholm myönsi lyöneensä. <i>Emedan iagh icke kunde få fred af honom, uthan uthi alle Gelagh måste höra dhe smädeliga ordh</i> (<i>koska en saanut häneltä rauhaa vaan jouduin kaikissa kemuissa kuulemaan ne herjaavat sanat</i>), hän selitti, <i>gaff iagh honom een Öhrfijll för Skälens stycke</i> (<i>annoin hänelle korvapuustin siitä lurjuksesta</i>). Korvapuusti oli tarkasti mitoitettu. Se tuli lurjus-sanasta, ei äpärästä.</p>
+          <p>Raati tuomitsi Lukassonin herjauksesta 12 markkaa hopeaa ja Ahlholmin 6 markkaa siitä, että hän oli käyttänyt kättään lain sijasta. Lisäksi raati asetti 40 markan uhkasakon sille, joka vielä herjaisi Ahlholmia. Lukasson kirjasi kaiken: oman sakkonsa, oman tuomionsa ja oman haukkumasanansa, joka on nyt säilynyt arkistossa yli 350 vuotta.</p>
+          <p>Jatko on melkein parempi. Muutaman vuoden kuluttua Lukasson nai edesmenneen pormestari Hindrich Ahlholmin lesken, saman naisen, joka oli kasvattanut Erich Ahlholmin lapsesta asti. Mies sai isäpuolekseen kirjurin, joka oli haukkunut häntä kaikissa kemuissa. Tammikuussa 1679, lesken jo kuoltua, tämän lapset vaativat raadissa äitinsä omaisuutta <i>deras Styffader Stadzskrifwaren Carll Lukaßon</i> (<i>heidän isäpuoleltaan, kaupunginkirjuri Carl Lukassonilta</i>). Samana keväänä Caretha Tervoitar kertoi raadille, että Lukasson oli maannut hänet naimalupauksen varjolla. Kun kirjurilta kysyttiin, aikooko hän naida naisen, hän vastasi <i>Ingalunda</i> (<i>ei suinkaan</i>). Vuoden 1679 pöytäkirjat on kirjoittanut joku muu.</p>
+          <p class="lahde">Brahean raastuvanoikeus, tuomiokirjat c:1 1668–1679, kuva 0233 (5.8.1674) ja vuoden 1679 sivut kuvasta 0292 alkaen. <a href="https://astia.narc.fi/uusiastia//viewer/?fileId=9381267834&amp;aineistoId=2318743212" target="_blank" rel="noopener">Alkuperäinen sivu Astiassa</a></p>
         </article>
 
         <article class="hauska">
           <div class="v">2.2.1671</div>
           <h3>Lakit lattialla</h3>
-          <p>Matkalla Kajaaniin majatalon isäntä kysyi, eikö olisi hyödyllistä, että jokainen matkalainen ostaisi ryypyn ennen lähtöä. Kaikki suostuivat sillä ehdolla, että jokainen ottaa lakin päästään ja pitää sitä lattialla, kunnes on maksanut ryyppynsä.</p>
-          <p>Hemming Sastamoin pani lakin päähänsä ennen kuin hänen ryyppynsä oli tuotu. Hans Hortanain riuhtaisi sen lattialle. Kun sama toistui, Sastamoin kysyi, oliko hänen lakissaan narrinkulkuset. Hortanain sylki kouraansa ja löi, Sastamoin löi takaisin ja tarttui hiuksiin. Todistajat veivät Hortanainin ulos, mutta tämä huusi tahtovansa sisään sopimaan. Hänet päästettiin – ja hän löi Sastamoinia heti airolla päähän. Sastamoin makasi neljä viikkoa lääkärin hoidossa.</p>
-          <p>Tuomio: Sastamoin 6 markkaa korvapuustista ja tukistamisesta, Hortanain 20 markkaa päähaavasta ja lisäksi 24 markkaa kivusta, säryistä ja lääkärinpalkasta.</p>
+          <p>Helmikuun toisena päivänä 1671 joukko brahealaisia oli <i>på Marcknadz wägen till Cajana</i> (<i>Kajaanin markkinatiellä</i>). Majatalossa isäntä esitti ehdotuksen, jonka porvari Johan Viljakainen myöhemmin vannoi raadille sanasta sanaan: <i>om icke dedh skulle wara nyttigt för Resande folk, att hwar skulle köpa een begare brändwijn på persohn för ähn dhe resa skulle</i> (<i>eikö matkalaisille olisi hyödyllistä, että kukin ostaisi pikarillisen paloviinaa ennen lähtöä</i>).</p>
+          <p>Kaikki suostuivat yhdellä ehdolla. Jokainen ottaa lakin päästään ja pitää sitä lattialla, kunnes on maksanut ryyppynsä. Vasta sitten lakki saa palata päähän. Hemming Sastamoin tilasi oman ryyppynsä ja nosti lakin päähänsä ennen kuin pikari oli tuotu. Hans Hortanain riuhtaisi sen pois ja heitti lattialle. Sastamoin otti sen ensimmäisellä kerralla hyvällä, koska isäntä ei ollut vielä tullut viinan kanssa. Hetken päästä lakki oli taas hänen päässään, ja Hortanain heitti sen taas lattialle muiden lakkien joukkoon.</p>
+          <p>Nyt Sastamoin kysyi, <i>om hans Myßa war een Narr, eller hwar för han så offta henne kastadt</i> (<i>oliko hänen lakkinsa narri, vai miksi hän sitä niin usein heitteli</i>). Hortanain vastasi sylkäisemällä nyrkkiinsä, <i>spottat i näfwen</i>, ja lyömällä. Sastamoin löi takaisin kämmenselällä korvalle ja tarttui toista tukkaan. Hortanainin mukaan Sastamoin oli lisäksi haukkunut hänet <i>skälm och hundsfått</i> (<i>lurjukseksi ja konnaksi</i>).</p>
+          <p>Todistajat erottivat miehet ja veivät Hortanainin ulos tuvan ovesta. Ulkona tämä <i>altydh hafwer ropadt och welat inn och förlijkas</i> (<i>huusi koko ajan ja tahtoi sisään sopimaan</i>). Hänet päästettiin. Heti sisään tultuaan hän löi Sastamoinia airolla päähän niin, että tämä kaatui maahan. Mistä airo tuli majatalon tupaan, sitä pöytäkirja ei kerro. Sastamoin makasi neljä viikkoa <i>under Läkiare händer</i> (<i>lääkärin käsissä</i>).</p>
+          <p>Tuomio: Sastamoin 6 markkaa korvapuustista ja tukistamisesta, Hortanain 20 markkaa vaarallisesta päähaavasta ja lisäksi 24 markkaa kivusta, särystä ja lääkärinpalkasta. Lakeista raati ei sanonut mitään.</p>
           <p class="lahde">Brahean raastuvanoikeus, tuomiokirjat c:1, käsitelty 8.4.1671, kuvat 0190–0191. <a href="https://astia.narc.fi/uusiastia//viewer/?fileId=9381267705&amp;aineistoId=2318743212" target="_blank" rel="noopener">Alkuperäinen sivu Astiassa</a></p>
         </article>
 
         <article class="hauska">
           <div class="v">8.11.1671</div>
           <h3>Kolme palloa</h3>
-          <p>Margeta Knifwelatar ilmoitti, että Marcus Partainen oli siittänyt hänelle lapsen ja luvannut avioliiton. Partainen myönsi lapsen mutta ei lupausta – ja väitti, että nainen oli käyttänyt taikuutta ja antanut hänelle jotakin sisään.</p>
-          <p>Oikeudessa esitettiin kolme pientä palloa. Nainen kertoi saaneensa ohjeen vanhalta vaimolta Sicilia Roikittarelta: kun Partainen saa ne, hän mieltyy naiseen ja ottaa tämän vaimokseen. Pallot oli tehty naisen omasta hiestä, hiiren karvoista, lepakon lihasta ja ruisjauhoista. Sicilia kiisti antaneensa mitään sisään ja sanoi tehneensä sen yksinkertaisuudessaan.</p>
-          <p>Tuomio: Partainen 20 taalaria salavuoteudesta, nainen vapaaksi ensimmäisellä kerralla ja Sicilia 40 markkaa taikuudesta. Asia alistettiin Turun hovioikeudelle.</p>
-          <p class="lahde">Brahean raastuvanoikeus, tuomiokirjat c:1, kuva 0191. <a href="https://astia.narc.fi/uusiastia//viewer/?fileId=9381267708&amp;aineistoId=2318743212" target="_blank" rel="noopener">Alkuperäinen sivu Astiassa</a></p>
+          <p>Margeta Knifwelatar ilmoitti raadille, että Marcus Partainen oli siittänyt hänelle lapsen ja luvannut naida hänet. Partainen myönsi lapsen mutta kiisti lupauksen. Hänellä oli oma selityksensä: nainen <i>hafwer brukat widskeppelse, och uthan twifwell någodt honom ingifwit</i> (<i>oli käyttänyt taikuutta ja epäilemättä antanut hänelle jotakin sisään</i>).</p>
+          <p>Todisteet olivat pöydällä: kolme pientä palloa. Raati kysyi, mistä nainen oli ne saanut. Hän kertoi saaneensa ohjeen vanhalta vaimolta Sicilia Andersdotter Roikittarelta. Kun Partainen saisi pallot, hän mieltyisi naiseen ja ottaisi tämän vaimokseen. Seuraavaksi raati kysyi, mistä aineesta pallot oli tehty. Vastaus on kirjattu tarkasti: <i>Af egen Swett, Näbbmuß håår, Flädermuß kött och Råghmiöhl tillhopa beblandat</i> (<i>omasta hiestä, päästäisen karvoista, lepakon lihasta ja ruisjauhoista yhteen sekoitettuna</i>).</p>
+          <p>Sitten tuli käänne. Nainen tunnusti, <i>att hon ingalunda hafwer gifwit Partainen inn</i> (<i>ettei hän ollut suinkaan syöttänyt niitä Partaiselle</i>), koska siihen ei ollut tullut tilaisuutta. Hän ei osannut mitään taitoa, vaan oli tehnyt pallot <i>i sin renfaldigheet</i> (<i>yksinkertaisuudessaan</i>). Rakkaustaika oli siis koko ajan ollut naisen taskussa, eikä Partaisen selitys pitänyt.</p>
+          <p>Tuomio: Partainen 20 taalaria hopeaa, koska hän oli jo toista kertaa langennut salavuoteuteen eikä tahtonut naida naista. Nainen vapautui salavuoteudesta ensimmäisenä kertana, mutta taikuudesta Partaista vastaan hän sai 40 markkaa sakkoa. Asia alistettiin Turun hovioikeudelle. Pöytäkirjan alla on allekirjoitus <i>Ex Protocollo, Carll Lukaßon, Not.</i> (<i>pöytäkirjasta, Carl Lukasson, notaari</i>). Päästäisen karvat kirjasi sama mies, joka kolme vuotta myöhemmin kirjasi oman herjaustuomionsa.</p>
+          <p class="lahde">Brahean raastuvanoikeus, tuomiokirjat c:1, kuvat 0191–0192. <a href="https://astia.narc.fi/uusiastia//viewer/?fileId=9381267708&amp;aineistoId=2318743212" target="_blank" rel="noopener">Alkuperäinen sivu Astiassa</a></p>
         </article>
 
         <article class="hauska">
           <div class="v">10.–17.10.1674</div>
           <h3>Kolmekymmentä kirvestä</h3>
-          <p>Sigfred Heinosen aitan ovi oli murrettu yöllä, ja sieltä oli viety arkku, jossa oli 150 taalaria kuparirahaa. Hän syytti Thomas Hulkoista, koska tämän kirves sopi murtojälkeen. Raati lähetti miehet keräämään porvarien kirveet. Kaikkia ei saatu, koska porvarit eivät olleet kotona, mutta noin kolmestakymmenestä kokeillusta vain Hulkoisen kirves sopi.</p>
-          <p>Hulkoinen vastasi, että Heinonen oli itse lainannut juuri sitä kirvestä ja tonkinut edellisenä päivänä kepillä hänen viljalaarejaan sanaakaan sanomatta. Hänellä oli toinenkin saman sepän tekemä kirves – ehkä sekin sopii. Hän vaati, että koko kaupungin ja kylien kirveet kootaan ja raati katsoo jäljen itse. Majatalon isäntä vannoi, että he nukkuivat varkausyönä saman peiton alla.</p>
-          <p>Kun kaikki kirveet oli koottu, pormestari ja raati totesivat, että kuusitoista kirvestä sopi jälkeen yhtä hyvin kuin Hulkoisen. Hulkoinen julistettiin vapaaksi, ja Heinonen sai 40 markkaa sakkoa Hulkoiselle ja 20 markkaa kuninkaalle ja kaupungille.</p>
+          <p>Lokakuussa 1674 Sigfred Heinosen aitan ovi oli murrettu yöllä, ja sieltä oli viety pieni arkku, jossa oli 150 taalaria kuparirahaa eri valuutoissa. Heinonen tiesi syyllisen. Thomas Hulkoisen kirves sopi oven murtojälkeen, ja kaksi porvaria oli käynyt kokeilemassa sen.</p>
+          <p>Raati otti asian vakavasti ja lähetti miehiä keräämään kaupungin porvarien kirveet. Kaikkia ei saatu, koska porvarit eivät olleet kotona, mutta noin kolmekymmentä kokeiltiin, <i>men ingen fanns till bråttet, uthan Hulkoins yxe allena</i> (<i>eikä yksikään sopinut murtojälkeen, paitsi Hulkoisen kirves yksin</i>).</p>
+          <p>Hulkoisen puolustus oli taitava. Heinonen oli itse tullut lainaamaan juuri sitä kirvestä korjatakseen porttiaan, vaikka hänelle sanottiin, ettei kirves ole terävä. Edellisenä päivänä Heinonen oli käynyt Hulkoisen aitassa ja tonkinut kepillä viljalaareja sanomatta sanaakaan. Lisäksi Hulkoisella oli toinenkin kirves: <i>een Smed hafwer giordt dem bådhe, kanske hon sämies och med bråttet</i> (<i>sama seppä on tehnyt molemmat, kenties sekin sopii murtojälkeen</i>). Lopuksi hän käänsi syytöksen: <i>Nu emedan han hafwer tillägnat migh Tiuffstycke, må han det bewijsa, eller ware sielf den samme</i> (<i>koska hän on lukenut minun syykseni varkauden, näyttäköön sen toteen tai olkoon itse varas</i>).</p>
+          <p>Hulkoinen vaati, että <i>hela Stadz yxar, sampt Byars, må tillhopa colligeras</i> (<i>koko kaupungin ja kylien kirveet kootaan yhteen</i>) ja että pormestari ja raati katsastavat murtojäljen itse. Hänen majatalonisäntänsä Anders Sandman vannoi lisäksi, että he olivat nukkuneet varkausyönä saman peiton alla.</p>
+          <p>Kun kaikki kirveet oli koottu, pormestari ja raati totesivat, että <i>16 st. yxar, som så wäll stämbde öfwereens med bråttet som min</i> (<i>kuusitoista kirvestä sopi murtojälkeen yhtä hyvin kuin minun</i>). Lause on kirjattu Hulkoisen suulla, ja voitto kuuluu siitä. Heinonen myönsi, ettei hänellä ollut parempia todisteita, ja pyysi anteeksi ymmärtämättömyyttään. Hulkoinen ei suostunut sopimaan vaan vaati tuomion. Hänet julistettiin vapaaksi, ja Heinonen maksoi 40 markkaa Hulkoiselle ja 20 markkaa kuninkaalle ja kaupungille.</p>
           <p class="lahde">Brahean raastuvanoikeus, tuomiokirjat c:1, kuvat 0234–0236. <a href="https://astia.narc.fi/uusiastia//viewer/?fileId=9381267837&amp;aineistoId=2318743212" target="_blank" rel="noopener">Alkuperäinen sivu Astiassa</a></p>
+        </article>
+
+        <article class="hauska">
+          <div class="v">19.6.1836</div>
+          <h3>Välikatolla</h3>
+          <p>Uusi kirkko oli vielä kesken, mutta jumalanpalvelukset pidettiin jo siellä. Kirkossa oli välikatto, ja sinne oli moneen kertaan kuulutettu, ettei kukaan saa kiivetä. Sunnuntaina 19.6.1836 itsellisen poika Johan Amnesson Kärkkäinen Vaaraniemeltä oli kuitenkin <i>uppå Kyrkans mellantak</i> (<i>kirkon välikatolla</i>). Kesken jumalanpalveluksen hän <i>medelst tillfredsställande af sin naturliga utömning</i> (<i>luonnollista tarvettaan tyydyttäen</i>) laski vetensä sieltä alas kuoriin alttarin kohdalle. Kaksi pienempää poikaa teki saman.</p>
+          <p>Asia käsiteltiin pitäjänkokouksessa samana päivänä. Johan myönsi teon itse. Hän oli noin kymmenvuotias, ja hänen äitinsä ja isänsä olivat <i>stadd på tiggeri, utan uppgift hwar</i> (<i>kerjuulla, kukaan ei tiennyt missä</i>). Pitäjänmiehet päättivät, että poika viettää yön vanginvartija Bambergin luona, ja seuraavana päivänä kirkonvahti Winter piiskaa hänet, <i>agas med ris</i> (<i>vitsalla</i>), kirkkoneuvoston jäsenten nähden. Pienemmät pojat jäivät ilman rangaistusta, koska he olivat <i>ganska små och förledde</i> (<i>aivan pieniä ja houkuteltuja</i>).</p>
+          <p>Pöytäkirja on samalla todiste kirkon rakennusvaiheesta. Kesäkuussa 1836 uudessa kirkossa oli kuori, alttari ja välikatto, jolle pääsi kiipeämään.</p>
+          <p class="lahde">Pielisjärven seurakunnan arkisto, pitäjänkokousten pöytäkirjat II Ca:2 (1835–1839), kuva 25. Raportti <i>Palaneen kirkon paikka</i>, luku 7.8.</p>
+        </article>
+
+        <article class="hauska">
+          <div class="v">1836–1837</div>
+          <h3>Kattokruunut, jalkapuu ja itkevä lapsi</h3>
+          <p>Joulukuussa 1836 uudelle kirkolle tuli tarjous. Juutalainen kauppias Isacsson tarjosi kirkkoon kahta kruunua, ilmeisesti kattokruunuja. Puheenjohtaja kysyi pitäjäläisiltä, haluavatko he ostaa ne. Vastaus on kirjattu: <i>de sådant nu hwarken kunna eller wilja</i> (<i>he eivät nyt voi eivätkä halua</i>). Samassa kokouksessa käsiteltiin nälänhätää, joten vastaus oli rehellinen.</p>
+          <p>Kirkkorauhasta pidettiin tiukasti kiinni. Koska <i>andagten wid Gudstjensten i Kyrkan, ofta genom Barns gråtande blifwit störd</i> (<i>hartaus jumalanpalveluksessa on usein häiriintynyt lasten itkun takia</i>), pitäjänmiehet sopivat 50 kopeekan sakosta vanhemmalle, joka ei vie lastaan ulos, <i>då det börjar att gråta eller annars åstadkommer oljud</i> (<i>kun se alkaa itkeä tai muuten pitää meteliä</i>). Sakko jaettiin puoliksi kirkolle ja köyhille.</p>
+          <p>Vuonna 1837 kuri kiristyi. Penkkien yli kiipeävät ja jumalanpalveluksen aikana sisään ja ulos kulkevat tuomittiin <i>sitta uti stocken</i> (<i>istumaan jalkapuussa</i>). Ruplan sakon sai se, joka jäi kirkonkylään tai <i>å Kyrkowallen</i> (<i>kirkkovallille</i>) eikä mennyt sisään lainkaan.</p>
+          <p>Samoihin aikoihin rakennusmestari Tolpo vaati erillistä palkkaa kirkon kattorännien valvonnasta. Pitäjäläiset katsoivat, että valvonta kuului kirkon rakennusmestarille muutenkin, eivätkä luvanneet mitään. Pöytäkirjan mukaan Tolpo <i>slutligen lät sig nöja</i> (<i>lopulta tyytyi siihen</i>).</p>
+          <p class="lahde">Pielisjärven seurakunnan arkisto, pitäjänkokousten pöytäkirjat II Ca:2 (1835–1839), kuvat 24, 32 ja 41. Raportti <i>Palaneen kirkon paikka</i>, luku 7.8.</p>
+        </article>
+
+        <article class="hauska">
+          <div class="v">1820–1836</div>
+          <h3>Miksi olemme köyhiä?</h3>
+          <p>Kun pitäjältä 1820-luvulla kysyttiin köyhyyden syitä, pitäjänkokous vastasi <i>mangrant</i> (<i>yhteen ääneen</i>). Syitä oli neljä: hallayöt, joita aiheutti <i>landets nära belägenhet till ishafwet</i> (<i>maan läheinen sijainti Jäämereen nähden</i>), soiden kylmyys, maanmittarien vaatimat päivätyöt ja viidenkymmenen peninkulman matka Ouluun.</p>
+          <p>Hätä oli todellinen. Vuonna 1832 keisari myönsi Pielisjärvelle ja Juukalle 290 tynnyriä ruista ja 110 tynnyriä ohraa. Kesällä 1836 ruoste ja halla tuhosivat sadon, ja monen puolikypsän viljan peitti <i>för tidigt fallen snö</i> (<i>liian aikaisin satanut lumi</i>). Pitäjä oli jo niin veloissa kruunulle ja yksityisille, ettei se uskaltanut enää pyytää lainaa. Se ehdotti hätäaputöitä: naisille kehruuta talvella ja miehille soiden raivausta ja koskenperkausta kesällä, <i>då nöden wanligen är störst</i> (<i>jolloin hätä on tavallisesti suurin</i>).</p>
+          <p class="lahde">Pielisjärven seurakunnan arkisto, pitäjänkokousten pöytäkirjat II Ca:1–2, II Ca:2 kuva 32. Raportti <i>Palaneen kirkon paikka</i>, luku 7.6.</p>
         </article>
 
       </div>

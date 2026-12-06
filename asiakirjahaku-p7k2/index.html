@@ -46,6 +46,18 @@
   /* ---------- runko ---------- */
   main { max-width: 1180px; margin: 0 auto; padding: 34px 28px 60px; }
   .paneeli { display: none; }
+  .haud-luvut { display: flex; flex-wrap: wrap; gap: 14px; margin: 14px 0 18px; }
+  .haud-luvut div { flex: 1 1 200px; background: #fff; border: 1px solid #dde3e8; border-top: 4px solid var(--leima, #B8511F); padding: 12px 14px; font-size: 15px; }
+  .haud-luvut span { display: block; font-family: 'Spectral', serif; font-weight: 600; font-size: 30px; color: var(--meri); }
+  .haud-taulu { overflow-x: auto; margin: 8px 0 20px; }
+  .haud-taulu table { border-collapse: collapse; width: 100%; font-size: 14px; background: #fff; }
+  .haud-taulu th, .haud-taulu td { border-bottom: 1px solid #e3e7eb; padding: 5px 8px; text-align: left; vertical-align: top; }
+  .haud-taulu th { position: sticky; top: 0; background: var(--meri); color: #fff; font-weight: 600; }
+  .haud-taulu td:first-child { white-space: nowrap; }
+  .haud-taulu tr.vali td { background: #eef1f4; font-weight: 600; }
+  #p-haudat p { margin: 0 0 12px; line-height: 1.6; }
+  #p-haudat h3 { margin: 22px 0 8px; }
+  #p-haudat p.pieni { font-size: 14px; color: var(--jaa); }
   .hauskat { display: grid; grid-template-columns: 1fr; gap: 26px; margin-top: 10px; max-width: 780px; }
   .hauska { background: #fff; border: 1px solid #dde3e8; border-top: 4px solid var(--leima, #B8511F); padding: 18px 20px 14px; }
   .hauska .v { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--leima, #B8511F); letter-spacing: .04em; }
@@ -207,6 +219,7 @@
     <a href="#raportit" data-p="raportit">Raportit ja muistiot</a>
     <a href="#aikajana" data-p="aikajana">Aikajana</a>
     <a href="#luento" data-p="luento">Luento: hauskat</a>
+    <a href="#haudat" data-p="haudat">Kirkon alle haudatut</a>
     <a href="#tietoa" data-p="tietoa">Aineisto ja ohjeet</a>
   </div>
 </nav>
@@ -450,6 +463,317 @@
   </section>
 
   <!-- ================= TIETOA ================= -->
+  <section class="paneeli leve" id="p-haudat">
+    <div>
+      <h2>Kirkon alle haudatut 1657–1820</h2>
+      <p class="ingressi">Huhtikuun 27. päivänä 1820 Pielisjärven pitäjänkokous päätti, että <i>Liken bora från kyrkan upptagas och i kyrkojorden nedsättas</i> (<i>ruumiit on nostettava kirkosta ja laskettava kirkkomaahan</i>). Tässä ovat ne, joiden tiedetään tai oletetaan maanneen kirkon lattian alla Varasjoen suulla siihen asti.</p>
+      <div class="haud-luvut">
+        <div><span>219</span>asiakirjasta todettua 1741–1777</div>
+        <div><span>48</span>säätyläistä ja lukkarin väkeä 1777–1820, kirkkohauta päätelmä</div>
+        <div><span>650–770</span>arvio lattian alla nostohetkellä 1820</div>
+      </div>
+      <h3>Mistä tiedetään</h3>
+      <p>Pielisjärven haudattujen luettelossa on vuodesta 1741 maaliskuuhun 1777 oma sarake hautapaikalle, <i>Locus sepulturae</i>. Kävin sen läpi rivi riviltä ja poimin jokaisen, jonka kohdalle on kirjoitettu <i>under Kyrkan</i> (<i>kirkon alle</i>), <i>i Kyrkan</i> tai <i>i Kyrkian</i> (<i>kirkkoon</i>) tai niiden perään <i>ibidem</i> (<i>samaan paikkaan</i>). Muiden kohdalla lukee <i>i Kyrkogården</i> (<i>kirkkomaahan</i>). Juuan kappelin vainajat jätin pois, koska Juualla oli oma kirkko. Tulos on 219 vainajaa, osa A alla.</p>
+      <p>Maaliskuusta 1777 sarake puuttuu. Tarkistin sen alkuperäisistä sivuista: vuosien 1778 ja 1789 aukeamilla viimeisessä sarakkeessa on vain kylä ja lyhenteitä, eikä hautapaikkaa ole kirjattu edes kirkkoherralle. Rovasti Jacob Stenius nuoremman, Koski-Jaakon, kohdalla 1809 lukee vain <i>Contracts Probst och Kyrckoherde</i> (<i>lääninrovasti ja kirkkoherra</i>). Vuosilta 1777–1820 kirkkohauta jää siksi päätelmäksi. Kävin HisKistä läpi kaikki tämän ajan noin 6 000 haudattua ja poimin papit, virkamiehet, upseerit, lukkarit ja heidän perheensä, joille hauta kirkon lattian alla oli aseman puolesta tavallinen. Heitä on 48, osa B.</p>
+      <p>Arvio on haarukka. Alaraja on nämä 48. Yläraja syntyy, jos kirkkoon haudattiin sama osuus kuin vuosina 1767–1776, jolloin 20 vainajaa 666:sta eli 3 % haudattiin kirkkoon. Se tekisi vuosille 1777–1820 noin 180. Kirkkohautaus harvinaistui koko Suomessa 1700-luvun lopulla, ja keisarillinen asetus kielsi sen lopullisesti 1822, joten oikea luku on luultavasti lähempänä alarajaa. Vuosilta 1667–1740 hautapaikkaa ei ole kirjattu; arvioin 5 hautausta vuodessa, puolet vuosien 1748–1764 tahdista. Yhteensä lattian alla oli 1820 arviolta 650–770 vainajaa. Varmaa on vain, että heitä oli satoja.</p>
+      <p>Nostosta itsestään ei ole luetteloa. Vuoden 1821 kirkkotileissä haudankaivaja Petter Heikkiselle maksettiin <i>för mull släpning emellan Kyrkan och Klockstapeln</i> (<i>mullan vetämisestä kirkon ja kellotapulin välillä</i>) ja hankittiin hänelle rautalapio. Lattian alle päätettiin samalla täyttää suuria kiviä.</p>
+
+      <h3>A. Asiakirjasta todetut kirkkohautaukset 1741–1777 (219)</h3>
+      <p class="pieni">Päivämäärä on hautauspäivä; jos sitä ei ole, rivillä on vuosi. Ikä on luettelon mukaan. Nimet, kylät ja asemat on tarkistettu HisKistä; [?] = luenta epävarma. Kuolinsyyt: pistos = <i>styng</i>, kuumetauti = <i>hitzig feber</i>, isorokko = <i>koppor</i>.</p>
+      <div class="haud-taulu"><table>
+        <thead><tr><th>Haudattu</th><th>Nimi</th><th>Ikä</th><th>Asema ja muut tiedot</th><th>Merkintä</th></tr></thead>
+        <tbody>
+<tr><td>28.5.1741</td><td><b>Anna Hedvig</b></td><td>4 kk</td><td>kirkkoherra Jacob Steniuksen tytär, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>7.6.1742</td><td><b>Eric Spoof</b></td><td>45 v</td><td>korpraali</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>18.7.1742</td><td><b>Maria Jöransdotter</b></td><td>48 v</td><td>Petter Walliuksen vaimo</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>10.10.1742</td><td><b>Petter Oinonen</b></td><td>28 v</td><td>talollinen Påhl Oinosen poika, Sikovaara</td><td><i>i Kyrkian</i></td></tr>
+<tr><td>17.10.1742</td><td><b>Påhl Oinonen</b></td><td>63 v</td><td>talollinen, Sikovaara</td><td><i>i Kyrkian</i></td></tr>
+<tr><td>31.10.1742</td><td><b>Johan Turunen</b></td><td>61 v</td><td>talollinen, Vuonislahti</td><td><i>i Kyrkian</i></td></tr>
+<tr><td>19.3.1744</td><td><b>Clemet Oinonen</b></td><td>40 v</td><td>vakinainen talollinen, keskivarakas, Sikovaara</td><td><i>i Kyrkian</i></td></tr>
+<tr><td>31.3.1746</td><td><b>Mats Sastamoinen</b></td><td>54 v</td><td>vakinainen talollinen, Viekki</td><td><i>i Kyrkian</i></td></tr>
+<tr><td>23.5.1748</td><td><b>Erich Sjöin [?]</b></td><td>78 v</td><td>varakas talollinen</td><td><i>uti Kyrkian</i></td></tr>
+<tr><td>27.8.1748</td><td><b>Elsa Catharina</b></td><td>3 vk</td><td>tullinhoitaja Johan Tiljanderin tytär, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>20.11.1748</td><td><b>Magdalena Kiiskinen</b></td><td></td><td>talollinen Lars Kärkäisen äiti, Jakonvaara</td><td><i>i Kyrkian</i></td></tr>
+<tr><td>27.11.1748</td><td><b>Margareta Kiiskinen</b></td><td></td><td>leski (Nevalainen)</td><td><i>ibidem</i></td></tr>
+<tr><td>27.11.1748</td><td><b>Ismael H.</b></td><td>69 v</td><td>köyhä talollinen</td><td><i>i Kyrkian</i></td></tr>
+<tr><td>13.12.1748</td><td><b>Margareta</b></td><td>8 kk</td><td>Johan Walliuksen tytär</td><td><i>ibidem</i></td></tr>
+<tr><td>18.12.1748</td><td><b>Johannes</b></td><td>1½ v</td><td>kirkkoherra Jacob Steniuksen poika</td><td><i>i Kyrkian</i></td></tr>
+<tr><td>1748</td><td><b>Mathias</b></td><td>4 kk</td><td>And. Kotilaisen poika, k. 27.12.</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>1748</td><td><b>Ericus</b></td><td></td><td>nimismies Johan Winterin poika</td><td><i>i Kyrkian</i></td></tr>
+<tr><td>6.1.1749</td><td><b>Maria</b></td><td>4½ v</td><td>Mårten Ignatiuksen tytär, tuhkarokko, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>8.1.1749</td><td><b>Berthel P.</b></td><td>19 v</td><td>köyhän talollisen veli, tuhkarokko</td><td><i>i Kyrkian</i></td></tr>
+<tr><td>29.1.1749</td><td><b>Anna</b></td><td>3½ v</td><td>Jöran Kärkäisen tytär, Jakonvaara, tuhkarokko</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>5.2.1749</td><td><b>Brita Knuutinen</b></td><td>56 v</td><td>talollisen sisar, Puso</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>5.2.1749</td><td><b>Andreas</b></td><td>2 v 4 kk</td><td>Lars Määttäsen poika, Lieksa, tuhkarokko</td><td><i>i Kyrkian</i></td></tr>
+<tr><td>23.2.1749</td><td><b>Henricus</b></td><td>3 vk</td><td>kirkkoherra Jacob Steniuksen poika, pistos</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>4.3.1749</td><td><b>Mathias</b></td><td>2v</td><td>Påhl M:n poika, tuhkarokko</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>4.3.1749</td><td><b>Martinus</b></td><td>1⅓ v</td><td>Jöran Kärkäisen poika, tuhkarokko</td><td><i>ibidem</i></td></tr>
+<tr><td>25.5.1749</td><td><b>Olof Kukkonen</b></td><td>40 v</td><td>talollinen, jonkin verran varakas, Vuonislahti, pistos</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>18.6.1749</td><td><b>Valborg Sorjonen</b></td><td>75 v</td><td>varakas leskiemäntä (Mats Turusen leski), Ahmovaara</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>10.9.1749</td><td><b>Christina</b></td><td>2 kk</td><td>Olof Kiiskisen tytär, Varaniemi</td><td><i>i Kyrkian</i></td></tr>
+<tr><td>13.9.1749</td><td><b>Greta Lisa</b></td><td>12 vrk</td><td>tullinhoitaja Johan Tilianderin tytär, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>25.3.1750</td><td><b>Zacharias</b></td><td>2 tuntia</td><td>Carl Walckendorfin poika</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>1.4.1750</td><td><b>Henrik Muikku</b></td><td>81 v</td><td>köyhä talollinen, vanhuudenheikkous</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>1.5.1750</td><td><b>Jöran</b></td><td>3 kk</td><td>Johan Walliuksen poika, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>2.6.1750</td><td><b>Lars Kärkäinen</b></td><td>80 v</td><td>talollisen appi, Varpasenvaara, vanhuudenheikkous</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>30.11.1750</td><td><b>Magdalena Mikkonen</b></td><td>39 v</td><td>varakas talon emäntä, Sokojärvi, kuoli lapsivuoteeseen</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>1.12.1750</td><td><b>Grels</b></td><td>8 kk</td><td>And. Sormusen poika, Hönttö</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>15.12.1750</td><td><b>Margeta Konturi</b></td><td>90 v</td><td>kirkon köyhä, Vuonislahti</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>21.12.1750</td><td><b>Cirstin</b></td><td>1 kk</td><td>Joh. Ruokolaisen tytär, Sokojärvi</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>6.1.1751</td><td><b>Jacob Sipoinen</b></td><td>76 v</td><td>talollinen, Nurmijärvi</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>13.1.1751</td><td><b>Carin Sastamoinen</b></td><td>38 v</td><td>emäntä, Lieksa, pistos</td><td><i>ibidem</i></td></tr>
+<tr><td>2.3.1751</td><td><b>Anna</b></td><td>¾v</td><td>Johan Kiiskisen tytär, Vedensuu</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>10.3.1751</td><td><b>Anna Mikkonen</b></td><td>37 v</td><td>köyhä emäntä, Varpasenvaara</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>23.3.1751</td><td><b>Jacob Pellikka</b></td><td>61 v</td><td>torppari, Vuonislahti</td><td><i>ibidem</i></td></tr>
+<tr><td>5.5.1751</td><td><b>Petter Porkka</b></td><td>52 v</td><td>köyhä loinen, Lieksa</td><td><i>ibidem</i></td></tr>
+<tr><td>12.5.1751</td><td><b>Eric</b></td><td></td><td>vanhan lukkarin Jonas Haran poika</td><td><i>ibidem</i></td></tr>
+<tr><td>12.5.1751</td><td><b>Lars</b></td><td>5v</td><td>Lars Kordelaisen poika, Pangajärvi</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>19.5.1751</td><td><b>Anna Loukoinen</b></td><td>31 v</td><td>Petter Sastamoisen vaimo, Pangajärvi, kuoli synnytykseen</td><td><i>under Kyrkian</i></td></tr>
+<tr><td>20.5.1751</td><td><b>Lisa Turkulainen</b></td><td>69 v</td><td>köyhä emäntä, Nunnanlahti</td><td><i>ibidem</i></td></tr>
+<tr><td>3.6.1751</td><td><b>Simon</b></td><td>1¼ v</td><td>Henrik Walliuksen poika, Lieksa</td><td><i>i Kyrkian</i></td></tr>
+<tr><td>15.9.1751</td><td><b>Jöran Wallius</b></td><td>49 v</td><td>talollinen, Lieksa</td><td><i>i Kyrkian</i></td></tr>
+<tr><td>4.11.1751</td><td><b>Simon Kordelin [?]</b></td><td>91 v</td><td>köyhä, pistos</td><td><i>i Kyrkian</i></td></tr>
+<tr><td>30.11.1751</td><td><b>Lars Utriainen</b></td><td>27 v</td><td>talollinen, Varaniemi</td><td><i>ibidem</i></td></tr>
+<tr><td>1751</td><td><b>Elisabet Neglik</b></td><td></td><td>vänrikki Jöran Bambergin vaimo</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>19.1.1752</td><td><b>Henrik K.</b></td><td>54½ v</td><td>varakas talollinen</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>9.2.1752</td><td><b>Johan</b></td><td>1 kk</td><td>Henrik Jöranssonin poika, pistos</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>3.3.1752</td><td><b>Michel</b></td><td>6 vrk</td><td>Erich W.:n poika</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>8.3.1752</td><td><b>Petter Anduin</b></td><td>72 v</td><td>loinen, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>8.3.1752</td><td><b>Anna</b></td><td>3 kk</td><td>Påhl Pumalaisen tytär, hinkuyskä, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>20.3.1752</td><td><b>Christopher</b></td><td></td><td>Carl Walckendorfin poika, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>12.9.1752</td><td><b>Ulrica</b></td><td>½v</td><td>Henrik Walliuksen tytär, Lieksa</td><td><i>ibidem</i></td></tr>
+<tr><td>15.11.1752</td><td><b>Brita Wallia</b></td><td>34 v</td><td>lesken tytär, keuhkotauti, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>29.11.1752</td><td><b>Brita Kokkonen</b></td><td>85 v</td><td>köyhä emäntä, Puso</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>1752</td><td><b>Elin</b></td><td>2 kk</td><td>Matts M.:n tytär</td><td><i>ibidem</i></td></tr>
+<tr><td>1752</td><td><b>Grels</b></td><td>5 v 11 kk</td><td>Johan Kärkäisen poika, pistos</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>1752</td><td><b>keskoset kaksoset (poika ja tytär)</b></td><td></td><td>Johan Kiiskisen lapset, Vedensuu</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>17.1.1753</td><td><b>Måns</b></td><td>3 vk</td><td>Michel Nevalaisen poika, Kylänlahti</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>24.1.1753</td><td><b>keskonen poika</b></td><td></td><td>And. Tolvasen lapsi</td><td><i>ibidem</i></td></tr>
+<tr><td>15.4.1753</td><td><b>Anna</b></td><td>4 vk</td><td>Olof Janhusen tytär, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>23.4.1753</td><td><b>kuolleena syntynyt poika</b></td><td></td><td></td><td><i>i Kyrkan</i></td></tr>
+<tr><td>27.5.1753</td><td><b>Petter Puittinen</b></td><td>81 v</td><td>talollinen, Pangajärvi, halvaus</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>1.7.1753</td><td><b>Henrik Lehikoinen</b></td><td>96 v</td><td>talollinen, Larinsaari</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>21.10.1753</td><td><b>Johan Winter</b></td><td>45 v</td><td>kruununnimismies, hukkui, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>4.11.1753</td><td><b>Sigfrid Silvennoinen</b></td><td>60 v</td><td>talollinen, Kontiovaara</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>6.1.1754</td><td><b>Carin Torvinen</b></td><td>½v</td><td>And. Torvisen tytär</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>3.3.1754</td><td><b>Anders Repo</b></td><td>77 v</td><td>jonkin verran varakas talollinen, Pangajärvi</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>25.3.1754</td><td><b>Anders Hyttinen</b></td><td>68 v</td><td>varakas talollinen, Kuhnusta</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>6.4.1754</td><td><b>Anders</b></td><td>2v</td><td>Jöran Sarkkisen poika, Kuora</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>7.4.1754</td><td><b>Thomas Mardikainen</b></td><td>78 v</td><td>köyhä talollinen, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>13.4.1754</td><td><b>Johan</b></td><td>10 v</td><td>Staffan Turusen poika, Vuonislahti, tuhkarokko</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>15.4.1754</td><td><b>Michel</b></td><td>2v</td><td>Anders Rynäsen poika, Vuonislahti, tuhkarokko</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>25.4.1754</td><td><b>Carin Turunen</b></td><td>80 v</td><td>talon emäntä, Vuonislahti</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>25.4.1754</td><td><b>Petter</b></td><td>7v</td><td>Petter Turusen poika, Vuonislahti, tuhkarokko</td><td><i>ibidem</i></td></tr>
+<tr><td>25.4.1754</td><td><b>Margeta</b></td><td>5v</td><td>Petter Turusen tytär, Vuonislahti, tuhkarokko</td><td><i>ibidem</i></td></tr>
+<tr><td>9.5.1754</td><td><b>Sigrid K.</b></td><td></td><td>varakkaan talollisen veljen vaimo, pistos</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>12.5.1754</td><td><b>Brita</b></td><td>16 v</td><td>Michel Rynäsen tytär, Vuonislahti, tuhkarokko</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>22.6.1754</td><td><b>Agneta Junduinen</b></td><td>85 v</td><td>köyhä talon emäntä, Nunnanlahti</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>30.6.1754</td><td><b>Hendrich</b></td><td>1v</td><td>Henrik Walliuksen poika, Lieksa, tuhkarokko</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>30.6.1754</td><td><b>Elin Laitinen</b></td><td>74 v</td><td>varakas talon emäntä, Vedensuu</td><td><i>ibidem</i></td></tr>
+<tr><td>14.7.1754</td><td><b>Michel</b></td><td>4½ v</td><td>Erich Igoisen poika, Lieksa, tuhkarokko</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>14.7.1754</td><td><b>Lars</b></td><td>2 kk</td><td>Olof Janhusen poika, Lieksa, tuhkarokko</td><td><i>ibidem</i></td></tr>
+<tr><td>29.9.1754</td><td><b>Erich</b></td><td>1v</td><td>Petter Igoisen poika, Lieksa, tuhkarokko</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>6.10.1754</td><td><b>Anders</b></td><td>11 v</td><td>And. Hongaisen poika, Kylänlahti, tuhkarokko</td><td><i>ibidem</i></td></tr>
+<tr><td>6.10.1754</td><td><b>Catharina</b></td><td>1v</td><td>Hendrich Jöranssonin tytär, Lieksa, tuhkarokko</td><td><i>ibidem</i></td></tr>
+<tr><td>13.10.1754</td><td><b>Påhl</b></td><td></td><td>Påhl Turusen poika, Ahmovaara</td><td><i>ibidem</i></td></tr>
+<tr><td>3.11.1754</td><td><b>Hendric</b></td><td>4v</td><td>Petter Walliuksen poika, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>10.11.1754</td><td><b>Carin Savolainen</b></td><td>17 v</td><td>Petter Myllysen tytärpuoli, Viekki, tuhkarokko</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>10.11.1754</td><td><b>Mats</b></td><td>1v</td><td>Olof Sastamoisen poika, Viekki, tuhkarokko</td><td><i>ibidem</i></td></tr>
+<tr><td>10.11.1754</td><td><b>Lijsa</b></td><td></td><td>Hendrich Kukkosen tytär, Vuonislahti, hinkuyskä</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>10.11.1754</td><td><b>Johan</b></td><td>6v</td><td>Petter Walliuksen poika, Lieksa, tuhkarokko</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>10.11.1754</td><td><b>Brita</b></td><td>4v</td><td>Olof Nevalaisen tytär, Kylänlahti, tuhkarokko</td><td><i>ibidem</i></td></tr>
+<tr><td>10.11.1754</td><td><b>Lasticka</b></td><td>2½ v</td><td>Walliuksen tytär, tuhkarokko</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>17.11.1754</td><td><b>Chirstin</b></td><td>4v</td><td>Michel Nevalaisen tytär, Kylänlahti</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>17.11.1754</td><td><b>Helena</b></td><td></td><td>Michel Nevalaisen tytär, Kylänlahti</td><td><i>ibidem</i></td></tr>
+<tr><td>17.11.1754</td><td><b>Johan</b></td><td></td><td>Johan Nevalaisen poika, Kylänlahti</td><td><i>ibidem</i></td></tr>
+<tr><td>30.11.1754</td><td><b>Påhl</b></td><td></td><td>Olof Kiiskisen poika, Varaniemi</td><td><i>ibidem</i></td></tr>
+<tr><td>18.1.1755</td><td><b>Elin</b></td><td>10 kk</td><td>Petter Torvisen tytär, Lieksa, tuhkarokko</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>20.1.1755</td><td><b>Påhl</b></td><td>10 kk</td><td>Petter Utriaisen poika, Lieksa, tuhkarokko</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>9.2.1755</td><td><b>Christer Sipoinen</b></td><td>85 v</td><td>varakas talollinen, Nurmijärvi</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>9.2.1755</td><td><b>Petter</b></td><td>3 v 11 kk</td><td>Måns Nevalaisen poika, Nurmijärvi, tuhkarokko</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>2.3.1755</td><td><b>Johan</b></td><td>½v</td><td>Petter Tenhusen poika, Lieksa, tuhkarokko</td><td><i>ibidem</i></td></tr>
+<tr><td>12.4.1755</td><td><b>Michel Kordelin</b></td><td>86 v</td><td>loinen</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>19.5.1755</td><td><b>Johan Tenhunen</b></td><td>33–35 v</td><td>talon mies, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>21.5.1755</td><td><b>Carin Sormunen [?]</b></td><td>67 v</td><td>varakas talon emäntä, vesitauti</td><td><i>ibidem</i></td></tr>
+<tr><td>13.7.1755</td><td><b>Anna</b></td><td>8 kk</td><td>Matts Rynäsen tytär, hinkuyskä</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>17.8.1755</td><td><b>Margeta</b></td><td>5 kk</td><td>Henrik Walliuksen tytär, hinkuyskä</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>5.10.1755</td><td><b>Clara Bergman</b></td><td>79 v</td><td>köyhä sotilaan leski, vanhuus</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>28.12.1755</td><td><b>Lars Sastamoinen</b></td><td>60 v</td><td>talollinen, Viekki</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>4.1.1756</td><td><b>Zacharias Savolainen</b></td><td>68 v</td><td>talollinen, Viekki</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>2.2.1756</td><td><b>Petter</b></td><td>½v</td><td>Johan Walliuksen poika, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>8.8.1756</td><td><b>Helena Turunen</b></td><td>45 v</td><td>köyhä emäntä, Vedensuu</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>9.10.1756</td><td><b>Petter Bergman</b></td><td>85 v</td><td>’Amteman’, Lieksa, vanhuus</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>19.12.1756</td><td><b>Anna Heinonen</b></td><td>70 v</td><td>varakas talon emäntä, Ahmovaara, vanhuus</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>16.1.1757</td><td><b>Anders Hyttinen [?]</b></td><td>67 v</td><td>talollinen, kuumetauti</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>20.3.1757</td><td><b>Isac</b></td><td>5 kk</td><td>Sigfrid Mustosen poika (Mustola, kirkon naapuri), Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>11.4.1757</td><td><b>Påhl Sarkkinen</b></td><td>50 v</td><td>talollinen, Sikovaara </td><td><i>under Kyrkan</i></td></tr>
+<tr><td>11.4.1757</td><td><b>Staffan</b></td><td>11 kk</td><td>And. Igoisen poika, Lieksa</td><td><i>ibidem</i></td></tr>
+<tr><td>16.4.1757</td><td><b>Johan Tilljander</b></td><td>51 v</td><td>rajatullinhoitaja, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>17.4.1757</td><td><b>Anders</b></td><td>2 kk</td><td>Anders Bambergin poika, Lieksa</td><td><i>ibidem</i></td></tr>
+<tr><td>24.4.1757</td><td><b>Anna Sarelainen</b></td><td>74 v</td><td>varakas talon emäntä, Lieksa</td><td><i>ibidem</i></td></tr>
+<tr><td>1.5.1757</td><td><b>Margeta Kärnä</b></td><td>90 v</td><td>köyhä leski, Lieksa</td><td><i>ibidem</i></td></tr>
+<tr><td>15.5.1757</td><td><b>Lars Wattulainen</b></td><td>71 v</td><td>talon mies, Puso</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>28.5.1757</td><td><b>Anna Sorjonen</b></td><td>72 v</td><td>talon emäntä, Vuonislahti</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>12.6.1757</td><td><b>Anders Pehkonen</b></td><td>18 v</td><td>talon mies, Kylänlahti</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>17.7.1757</td><td><b>Michel Pehkonen</b></td><td>34 v</td><td>talon mies, Kylänlahti, pistos</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>21.8.1757</td><td><b>Michel</b></td><td>2⅓ v</td><td>Olof Kiiskisen poika, Varaniemi</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>16.10.1757</td><td><b>Elisabeth</b></td><td>2½ v</td><td>Hendrich Jöranssonin tytär, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>23.10.1757</td><td><b>Hendrich Pehkonen</b></td><td>26 v</td><td>talon mies, Kylänlahti</td><td><i>ibidem</i></td></tr>
+<tr><td>5.2.1758</td><td><b>Merta Venäläinen</b></td><td>72 v</td><td>varakas talon emäntä, Vuonislahti</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>16.4.1758</td><td><b>Petter Kärkäinen</b></td><td>58 v</td><td>talon mies, Jakonvaara, pistos</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>30.4.1758</td><td><b>Påhl Muikku</b></td><td>83 v</td><td>talollinen, Vedensuu, pistos 2</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>15.7.1758</td><td><b>Anna Gisselkors</b></td><td>40 v</td><td>talon emäntä, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>16.7.1758</td><td><b>Valborg Kotilainen</b></td><td>67 v</td><td>Sigfrid Mustosen leski (Mustola, kirkon naapuri), Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>8.12.1758</td><td><b>Anna Catrina</b></td><td>2v</td><td>tullinhoitaja Crohnsin tytär, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>18.4.1759</td><td><b>Margeta Hara</b></td><td>42 v</td><td>Bertil Heikkisen vaimo, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>29.4.1759</td><td><b>Beata Tankainen</b></td><td>44 v</td><td>köyhä talon emäntä, Ahmovaara</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>4.6.1759</td><td><b>Hendrich Turunen</b></td><td>80 v</td><td>varakas talollinen, Vuonislahti, vanhuus</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>28.7.1759</td><td><b>Thomas</b></td><td>½v</td><td>Petter Mardikaisen poika, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>16.9.1759</td><td><b>Eric</b></td><td>1 kk</td><td>Johan Pelanderin poika, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>23.9.1759</td><td><b>Brigita</b></td><td>9 kk</td><td>And. Turusen tytär, Vuonislahti</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>12.12.1759</td><td><b>Mats H. Pehkonen</b></td><td>23 v</td><td>talon mies, Kylänlahti</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>7.4.1760</td><td><b>Margareta Pehkonen</b></td><td>80 v</td><td>varakas talon emäntä, Lieksa, vanhuus</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>8.4.1760</td><td><b>Sigfrid Mustonen</b></td><td>50 v</td><td>talollinen (Mustola, kirkon naapuri), Lieksa, kuumetauti</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>16.4.1760</td><td><b>Johan</b></td><td>2v</td><td>Jöran Horttanaisen poika, Lieksa</td><td><i>ibidem</i></td></tr>
+<tr><td>3.8.1760</td><td><b>Påhl Rynänen</b></td><td>91 v</td><td>talollinen, Vuonislahti, vanhuus</td><td><i>i Kyrkan gratis</i></td></tr>
+<tr><td>12.4.1761</td><td><b>Mats Kotilainen</b></td><td>76 v</td><td>loinen, Niemis</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>14.6.1761</td><td><b>Lars Mardikainen</b></td><td>84 v</td><td>varakas talollinen, kuumetauti</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>31.8.1761</td><td><b>Mårten Johan</b></td><td>5 kk</td><td>nimismies Henriciuksen poika, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>20.10.1761</td><td><b>Anders</b></td><td>3 vk</td><td>tullinhoitaja Crohnsin poika, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>13.12.1761</td><td><b>Sophia</b></td><td>11 vrk</td><td>Peter Walliuksen tytär, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>17.1.1762</td><td><b>Carin Kopoinen</b></td><td>77 v</td><td>varakas talon emäntä, Kuhnusta, vanhuus</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>21.3.1762</td><td><b>Anna Turpeinen</b></td><td>42 v</td><td>köyhä talon emäntä</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>4.7.1762</td><td><b>Elin Sormunen</b></td><td>76 v</td><td>Eric Igoisen leski, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>30.11.1762</td><td><b>Carin Oinonen</b></td><td>80 v</td><td>Påhl Pöllösen äiti, Sikovaara, k. 4.6.</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>16.1.1763</td><td><b>Lisa Karvinen</b></td><td>67 v</td><td>Hendrich Sikiön leski, Vuonislahti, kuumetauti</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>13.2.1763</td><td><b>Johan Kilpeläinen</b></td><td>23 v</td><td>And. Kilpeläisen poika, Lieksa, tuhkarokko</td><td><i>ibidem</i></td></tr>
+<tr><td>20.2.1763</td><td><b>Adam</b></td><td>2¾ v</td><td>Staffan Sarelaisen poika, Lieksa, tuhkarokko</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>25.2.1763</td><td><b>Eric</b></td><td>2 v 10 kk</td><td>And. Lahtanderin poika, Lieksa, tuhkarokko</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>6.6.1763</td><td><b>Chirstin Karjalainen</b></td><td>54 v</td><td>talon emäntä, Kontiovaara</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>13.6.1763</td><td><b>Christer Igoinen</b></td><td>80 v</td><td>talon mies, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>19.6.1763</td><td><b>Samuel</b></td><td>6v</td><td>Staphan St. Sarelaisen poika, Lieksa, tuhkarokko</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>19.6.1763</td><td><b>Staffan</b></td><td>11 v</td><td>Adam Sarelaisen poika, Lieksa, tuhkarokko</td><td><i>ibidem</i></td></tr>
+<tr><td>24.6.1763</td><td><b>Lars</b></td><td>2 v 10 kk</td><td>Johan Walliuksen poika, Lieksa, tuhkarokko</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>18.9.1763</td><td><b>kuolleena syntynyt poika</b></td><td></td><td>tullinhoitaja Crohnsin lapsi, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>2.10.1763</td><td><b>Margareta Wärttö</b></td><td>69 v</td><td>Hans Åbergin vaimo, Lieksa, keuhkotauti, k. 14.5.</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>4.12.1763</td><td><b>Eric Kotilainen</b></td><td>63 v</td><td>talollinen, Hönttö, k. 21.5.</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>1.1.1764</td><td><b>Olof Lamain</b></td><td>85 v</td><td>talollinen, Vuonislahti, k. 25.12.1763</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>26.2.1764</td><td><b>Elin Turunen</b></td><td>40 v</td><td>Grels J. Pardasen vaimo, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>15.4.1764</td><td><b>Margeta</b></td><td>1v</td><td>Henrik Walliuksen tytär, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>22.4.1764</td><td><b>Samuel Tickainen</b></td><td>71 v</td><td>talollinen, Kitsi</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>10.8.1764</td><td><b>Brita Hongainen</b></td><td>80 v</td><td>köyhä talon emäntä, Vuonislahti</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>8.11.1764</td><td><b>Carin Werrmuth</b></td><td>34 v</td><td>Petter Strömbergin vaimo, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>1764</td><td><b>Johan, hätäkastettu</b></td><td>1 vrk</td><td></td><td><i>ibidem</i></td></tr>
+<tr><td>1764</td><td><b>Carin</b></td><td>½v</td><td></td><td><i>ibidem</i></td></tr>
+<tr><td>10.3.1765</td><td><b>Petter Sarelainen</b></td><td>57 v</td><td>köyhä talollinen, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>28.4.1765</td><td><b>Eva Wallius</b></td><td>30 v</td><td>Carl Walckendorfin vaimo, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>9.2.1766</td><td><b>Anna Catharina</b></td><td>2 kk</td><td>Petter Walliuksen tytär, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>6.4.1766</td><td><b>Måns Sarelainen</b></td><td>85 v</td><td>talollinen, Varpasenvaara</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>11.4.1766</td><td><b>Jacob Stenius</b></td><td>63 v</td><td>kirkkoherra (Korpi-Jaakko), pistos</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>13.4.1766</td><td><b>Carin</b></td><td>1 vrk</td><td>hätäkastettu, And. Tickaisen tytär, Kitsi</td><td><i>ibidem</i></td></tr>
+<tr><td>20.4.1766</td><td><b>Adam ja Eva</b></td><td>6 vrk</td><td>hätäkastetut kaksoset, And. Haloisen lapset, Puso</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>27.4.1766</td><td><b>Eric</b></td><td>2 v 10 kk</td><td>Pål Karhun lesken poika, Lieksa</td><td><i>ibidem</i></td></tr>
+<tr><td>4.5.1766</td><td><b>Margareta</b></td><td>½v</td><td>Olof Bengtisen tytär, Kuora</td><td><i>ibidem</i></td></tr>
+<tr><td>25.5.1766</td><td><b>Maria</b></td><td>3 kk</td><td>Eva Mustosen tytär, Lieksa</td><td><i>ibidem</i></td></tr>
+<tr><td>27.5.1766</td><td><b>Sigrid Pehkonen</b></td><td>40 v</td><td>Clemet Oinosen vaimo, Hattuvaara</td><td><i>ibidem</i></td></tr>
+<tr><td>1.6.1766</td><td><b>Johannes</b></td><td>1 kk</td><td>Lars Ryhäsen poika, Lieksa</td><td><i>ibidem</i></td></tr>
+<tr><td>15.6.1766</td><td><b>Johannes</b></td><td>10 kk</td><td>Michel Wirkkusen poika, Pangajärvi</td><td><i>ibidem</i></td></tr>
+<tr><td>6.7.1766</td><td><b>Margeta</b></td><td>1v</td><td>Mårten Hilduisen tytär, Puso</td><td><i>ibidem</i></td></tr>
+<tr><td>8.10.1766</td><td><b>Margareta Ahllund</b></td><td>74 v</td><td>lukkari Israel Walliuksen vaimo, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>16.11.1766</td><td><b>Eskil Sarelainen</b></td><td>64 v</td><td>talollinen, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>1.12.1766</td><td><b>Gertrud Horttanainen</b></td><td>80 v</td><td>talon emäntä, Lieksa</td><td><i>ibidem</i></td></tr>
+<tr><td>18.1.1767</td><td><b>Henric</b></td><td>3 kk</td><td>Mats Timosen poika, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>20.4.1767</td><td><b>Staffan H. Turunen</b></td><td>41 v</td><td>talollinen, Vuonislahti </td><td><i>under kyrkan</i></td></tr>
+<tr><td>20.12.1767</td><td><b>Henric Tolvanen</b></td><td>80 v</td><td>talollinen, Vuonislahti</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>9.10.1768</td><td><b>Maria Sormunen</b></td><td>83 v</td><td>talon emäntä, Niemis</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>28.5.1769</td><td><b>Sophia</b></td><td>11 v</td><td>Henr. Walliuksen tytär, pistos, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>4.6.1769</td><td><b>And. Hongain</b></td><td>81 v</td><td>varakas talollinen, syöpä, Kylänlahti</td><td><i>under K:n gratis</i></td></tr>
+<tr><td>11.12.1769</td><td><b>Hel. Nevalain</b></td><td>50 v</td><td>varakas talon emäntä, Kylänlahti</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>23.12.1770</td><td><b>Jacob, hätäkastettu</b></td><td>2 vrk</td><td>Jacob Strömmerin poika, Lieksa</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>20.1.1771</td><td><b>Anna Wallia</b></td><td>80 v</td><td>kirkon köyhä, kuumetauti, Lieksa</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>10.3.1771</td><td><b>Elisabet Twist</b></td><td>60 v</td><td>tullinhoitaja Tilianderin leski, vilustumiskuume</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>23.3.1771</td><td><b>Maria</b></td><td>12 vrk</td><td>Berthel T:n tytär, Hattuvaara</td><td><i>ibidem</i></td></tr>
+<tr><td>23.3.1771</td><td><b>Mårten Ignatius</b></td><td>56 v</td><td>talollinen, keuhkotauti, Koriseva</td><td><i>ibidem</i></td></tr>
+<tr><td>23.3.1771</td><td><b>Helga Sastamoin</b></td><td>38 v</td><td>köyhä emäntä, Pangajärvi</td><td><i>ibidem</i></td></tr>
+<tr><td>23.3.1771</td><td><b>Anna</b></td><td>6 kk</td><td>Johan Grönin tytär, Palasma, isorokko</td><td><i>ibidem</i></td></tr>
+<tr><td>23.3.1771</td><td><b>Brita</b></td><td>2v</td><td>Johan Grönin tytär, Palasma, isorokko</td><td><i>ibidem</i></td></tr>
+<tr><td>23.3.1771</td><td><b>Helga</b></td><td>5v</td><td>Simon Kärjen tytär, Palasma, isorokko</td><td><i>ibidem</i></td></tr>
+<tr><td>12.1.1772</td><td><b>Anna Lovisa Heinricia</b></td><td>20 v</td><td>kirkkoherra Jacob Jacobsson Steniuksen vaimo, lapsivuode ja vilustumiskuume, k. 19.6.1771</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>4.3.1772</td><td><b>Sophia</b></td><td>1½ v</td><td>tullinhoitaja Grönmarkin tytär, hinkuyskä</td><td><i>under Kyrkan</i></td></tr>
+<tr><td>9.2.1776</td><td><b>Anders Gustaf</b></td><td></td><td>kirkkoherra Jacob Steniuksen poika, tuntematon lastentauti</td><td><i>i Kyrkan</i></td></tr>
+<tr><td>5.9.1776</td><td><b>Beata</b></td><td>12 v</td><td>Joh. Winterin tytär, pistos, Lieksa 3</td><td><i>under Kyrkan</i></td></tr>
+        </tbody></table></div>
+
+      <h3>B. Kirkon alle haudatuiksi oletettavat ennen vuotta 1741 ja vuosina 1777–1820</h3>
+      <p class="pieni">Näiltä vuosilta hautapaikkaa ei ole kirjattu. Kirkkohauta on päätelmä aseman perusteella. [K] = tieto kirjallisuudesta, [H] = lisätty HisKin läpikäynnissä 6.12.2026.</p>
+      <div class="haud-taulu"><table>
+        <thead><tr><th>Kuoli / haudattu</th><th>Nimi</th><th colspan="3">Asema</th></tr></thead>
+        <tbody>
+<tr class="vali"><td colspan="5">Ennen vuotta 1741</td></tr>
+<tr><td>1657 tai 1666</td><td><b>Henrik Ahlholm</b></td><td colspan="3">Brahean pormestari</td></tr>
+<tr><td>ennen 29.1.1679</td><td><b>Anna Uhlstadius</b></td><td colspan="3">pormestarin leski, kaupunginkirjuri Carl Lucassonin vaimo</td></tr>
+<tr><td>kevät 1684</td><td><b>Lars Björn</b></td><td colspan="3">skanssin luutnantti</td></tr>
+<tr><td>n. 1688</td><td><b>Lars Laurentii Hallitius</b></td><td colspan="3">rovasti ja kirkkoherra n. 1660–1688</td></tr>
+<tr><td>?</td><td><b>Petrus Laurentii Herkepaeus</b></td><td colspan="3">rovasti ja kirkkoherra 1688–1710</td></tr>
+<tr><td>29.3.1726</td><td><b>Simon Affleck</b></td><td colspan="3">majuri; hautapaikka jätetty kirjaamatta</td></tr>
+<tr><td>2.4.1726</td><td><b>Arved Cleve</b></td><td colspan="3">rovasti Joachim Cleven poika</td></tr>
+<tr><td>1729</td><td><b>Joachim Cleve</b></td><td colspan="3">rovasti, kirkkoherra 1723–1729 [K]</td></tr>
+<tr><td>13.7.1729, 73 v</td><td><b>Anders Ahlholm</b></td><td colspan="3">entinen siltavouti, pormestarin poika</td></tr>
+<tr><td>23.11.1729, 80 v</td><td><b>Erich Ahlholm</b></td><td colspan="3">skanssin luutnantti, pormestarin avioton poika</td></tr>
+<tr><td>23.11.1729</td><td><b>Anders, Jöran ja Maria Hara</b></td><td colspan="3">lukkari Jonas Haran lapset</td></tr>
+<tr><td>20.7.1733, 11 v</td><td><b>Erich Lackman</b></td><td colspan="3">kappalaisen poika</td></tr>
+<tr><td>8.3.1737, 50 v</td><td><b>Alfred Johansson</b></td><td colspan="3">nimismies</td></tr>
+<tr class="vali"><td colspan="5">1777–1820</td></tr>
+<tr><td>12.4.1778, 4 v</td><td><b>Gabriel Lyra</b></td><td colspan="3">Lyran pappissukua</td></tr>
+<tr><td>16.12.1781</td><td><b>Johan Fredrik Aschan</b></td><td colspan="3">kruununnimismies Nils Aschanin poika</td></tr>
+<tr><td>16.2.1782, 29 v</td><td><b>Helena Beata Stare</b></td><td colspan="3">kruununnimismies Nils Aschanin vaimo</td></tr>
+<tr><td>8.3.1782, 56 v</td><td><b>Mårten Henricius</b></td><td colspan="3">entinen nimismies</td></tr>
+<tr><td>18.5.1782, 60 v</td><td><b>Bengt Pihl</b></td><td colspan="3">inspehtori</td></tr>
+<tr><td>9.2.1783, 79 v</td><td><b>Israel Wallius</b></td><td colspan="3">lukkari 1730–1782</td></tr>
+<tr><td>29.11.1783, 80 v</td><td><b>Elisabeth Wallia</b></td><td colspan="3">lukkarin leski</td></tr>
+<tr><td>1784</td><td><b>Sofia Stephander</b></td><td colspan="3">Koski-Jaakon toinen vaimo [K]</td></tr>
+<tr><td>12.7.1785, 48 v</td><td><b>Henrik Johan Winter</b></td><td colspan="3">rajanratsastaja</td></tr>
+<tr><td>22.12.1785, 73 v</td><td><b>Engel Andersdotter</b></td><td colspan="3">nimismiehen leski</td></tr>
+<tr><td>1781, 1785</td><td><b>Abraham, Jacob Johan ja Lena Stina Stenius</b></td><td colspan="3">komissaari Simon Steniuksen lapset</td></tr>
+<tr><td>1781, 1782, 1785</td><td><b>Mårten Daniel, Catharina Helena ja Benedictus Stenius</b></td><td colspan="3">Koski-Jaakon lapset</td></tr>
+<tr><td>21.4.1788</td><td><b>Jurvelinin tytär</b></td><td colspan="3">kaupunginviskaali Jurvelinin lapsi</td></tr>
+<tr><td>11.1.1789, 44 v</td><td><b>Valborg Pellicka</b></td><td colspan="3">lukkari Walliuksen leski [H]</td></tr>
+<tr><td>6.2.1790, 6 v</td><td><b>Jonas Berg</b></td><td colspan="3">lukkarin poika [H]</td></tr>
+<tr><td>2.4.1791, 63 v</td><td><b>Maria Caslin</b></td><td colspan="3">nimismiehen leski</td></tr>
+<tr><td>29.5.1791, 42 v</td><td><b>Maria Hongainen ja tytär Christina</b></td><td colspan="3">siltavouti Bambergin vaimo ja tytär [H]</td></tr>
+<tr><td>7.7.1791, 9 v</td><td><b>Maria Ulrica Lacman</b></td><td colspan="3">lukkari Samuel Lackmanin tytär [H]</td></tr>
+<tr><td>6.9.1791, 5 ja 17 v</td><td><b>Ebba ja Gustava von Köler</b></td><td colspan="3">kapteeni von Kölerin tyttäret</td></tr>
+<tr><td>20.1.1792, 81 v</td><td><b>Anna Elisabeth Printz</b></td><td colspan="3">Korpi-Jaakon leski</td></tr>
+<tr><td>30.5.1793, 42 v</td><td><b>Hedvig Crohns</b></td><td colspan="3">lukkari Samuel Lackmanin vaimo</td></tr>
+<tr><td>1797, 18 v</td><td><b>Kristina Sofia Stenius</b></td><td colspan="3">Koski-Jaakon tytär, nimismies Mustelinin vaimo [K]</td></tr>
+<tr><td>24.5.1798, 86 v</td><td><b>Anna Greta Salmenius</b></td><td colspan="3">lukkarin leski</td></tr>
+<tr><td>22.11.1798, 45 v</td><td><b>Samuel Lackman</b></td><td colspan="3">lukkari</td></tr>
+<tr><td>10.10.1799</td><td><b>Jacob Joseph Lyra</b></td><td colspan="3">adjunkti Mårten Johan Lyran poika</td></tr>
+<tr><td>13.4.1803, 88 v</td><td><b>Johan Lackman</b></td><td colspan="3">kappalainen, varapastori</td></tr>
+<tr><td>16.2.1804, 20 v</td><td><b>Fredric Emanuel Crohns</b></td><td colspan="3">varanimismiehen poika</td></tr>
+<tr><td>9.4.1804, 68 v</td><td><b>Märta Margareta Neglik</b></td><td colspan="3">leski</td></tr>
+<tr><td>26.11.1804</td><td><b>Johan Grönmark ja vaimo A. G. Backman</b></td><td colspan="3">tullinhoitaja ja vaimo</td></tr>
+<tr><td>4.1.1806, 59 v</td><td><b>Jacob Töppstedt</b></td><td colspan="3">pedagogi</td></tr>
+<tr><td>17.7.1806, 39 v</td><td><b>Jakob Wallgren</b></td><td colspan="3">kappalainen</td></tr>
+<tr><td>30.12.1806, 47 v</td><td><b>Nils B. Jurwelin</b></td><td colspan="3">maafiskaali [H]</td></tr>
+<tr><td>15.2.1807, 79 v</td><td><b>Johan Justander</b></td><td colspan="3">kirkon kuudennusmies</td></tr>
+<tr><td>1808</td><td><b>Walborg Mäktä</b></td><td colspan="3">kappalainen Wallgrenin leski [K]</td></tr>
+<tr><td>k. 5.2., haud. 19.3.1809, 77 v</td><td><b>Jacob Stenius nuorempi (Koski-Jaakko)</b></td><td colspan="3">rovasti, kirkkoherra 1768–1809</td></tr>
+<tr><td>1798, 1808, 1809</td><td><b>Gabriel, Johannes ja Fredrik Melart</b></td><td colspan="3">kruununvouti Johan Melartin lapset</td></tr>
+<tr><td>19.6.1810, 1 v 8 kk</td><td><b>Anna Jacobina Stenius</b></td><td colspan="3">ylioppilas Jacob Steniuksen tytär, tuhkarokko [H]</td></tr>
+<tr><td>12.3.1811, 61 v</td><td><b>Christina Cahell</b></td><td colspan="3">lukkarin leski</td></tr>
+<tr><td>19.12.1819, 56 v</td><td><b>Matts Tolck</b></td><td colspan="3">rustmestari</td></tr>
+        </tbody></table></div>
+
+      <p class="lahde">Kansallisarkisto, Pielisjärven seurakunnan arkisto: vihittyjen ja haudattujen luettelot
+        <a href="https://astia.narc.fi/uusiastia/viewer/?fileId=&amp;aineistoId=1192693610" target="_blank" rel="noopener">1741–1764</a>,
+        <a href="https://astia.narc.fi/uusiastia/viewer/?fileId=&amp;aineistoId=1192704115" target="_blank" rel="noopener">1765–1796</a> ja
+        <a href="https://astia.narc.fi/uusiastia/viewer/?fileId=&amp;aineistoId=1192711360" target="_blank" rel="noopener">1797–1820</a>;
+        I Eb:2 1723–1740; II Ca:1 pitäjänkokousten pöytäkirjat (nostopäätös 27.4.1820); vaivais- ja kirkkokassan tilikirja 1764–1844.
+        HisKi, Pielisjärvi, haudatut 1741–1820 (Suomen Sukututkimusseura). Akiander: Herdaminne (1868–1869). Raportti <i>Ketkä makaavat Varasjoen suulla</i>.</p>
+    </div>
+  </section>
+
   <section class="paneeli leve" id="p-tietoa">
     <div class="tietoa">
       <div>
@@ -513,7 +837,7 @@
   const $ = id => document.getElementById(id);
 
   // ---------- välilehdet ----------
-  const PANEELIT = ['henkilot', 'paikat', 'tuomiokirjat', 'raportit', 'aikajana', 'luento', 'tietoa'];
+  const PANEELIT = ['henkilot', 'paikat', 'tuomiokirjat', 'raportit', 'aikajana', 'luento', 'haudat', 'tietoa'];
   function avaa(nimi, rullaa) {
     if (!PANEELIT.includes(nimi)) nimi = 'henkilot';
     PANEELIT.forEach(p => $('p-' + p).classList.toggle('auki', p === nimi));

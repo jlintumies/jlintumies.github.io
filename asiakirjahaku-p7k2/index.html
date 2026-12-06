@@ -40,6 +40,7 @@
   .valilehdet { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--ruutu); box-shadow: 0 2px 10px rgba(31,43,54,0.06); }
   .valilehdet .sisa { max-width: 1180px; margin: 0 auto; padding: 0 20px; display: flex; gap: 2px; overflow-x: auto; }
   .valilehdet a { flex: none; display: block; padding: 15px 16px 13px; font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 0.04em; color: var(--meri); text-decoration: none; border-bottom: 3px solid transparent; }
+  @media (min-width: 900px) { .valilehdet .sisa { flex-wrap: wrap; overflow-x: visible; } .valilehdet a { padding: 13px 10px 11px; font-size: 15px; } }
   .valilehdet a:hover { color: var(--leima); }
   .valilehdet a[aria-current="page"] { color: var(--leima); border-bottom-color: var(--leima); }
 
@@ -219,8 +220,10 @@
     <a href="#raportit" data-p="raportit">Raportit ja muistiot</a>
     <a href="#aikajana" data-p="aikajana">Aikajana</a>
     <a href="#luento" data-p="luento">Luento: hauskat</a>
-    <a href="#haudat" data-p="haudat">Kirkon alle haudatut</a>
-    <a href="#tietoa" data-p="tietoa">Aineisto ja ohjeet</a>
+    <a href="#haudat" data-p="haudat">Kirkkohaudat</a>
+    <a href="#esitys" data-p="esitys">Luento: esitys</a>
+    <a href="#asuttamatta" data-p="asuttamatta">ASUTTAMATTA</a>
+    <a href="#tietoa" data-p="tietoa">Ohjeet</a>
   </div>
 </nav>
 
@@ -774,6 +777,32 @@
     </div>
   </section>
 
+  <section class="paneeli leve" id="p-esitys">
+    <div>
+      <h2>Luento: esitys PDF:nä</h2>
+      <p class="ingressi">Lieksan kansalaisopiston luento <i>Sijaitsiko Brahean kaupunki Varasjoen pohjoispuolella?</i> Kalvot kuvateksteineen ja lähteineen yhtenä PDF-tiedostona.</p>
+      <div class="haud-luvut">
+        <div><a href="../esitys-r8m3/Brahea-luento-Lieksa.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span>Avaa esitys</span>PDF, 50 sivua · avautuu uuteen ikkunaan</a></div>
+        <div><a href="#luento" style="text-decoration:none;color:inherit"><span>Luento: hauskat</span>kalvon tapaukset tarkemmin</a></div>
+        <div><a href="#haudat" style="text-decoration:none;color:inherit"><span>Kirkon alle haudatut</span>koko luettelo 1657–1820</a></div>
+      </div>
+      <p>Esityksen sisältö on © 2026 Juri Jukola. Kuvien lähteet ja oikeudet ovat kuvateksteissä.</p>
+    </div>
+  </section>
+  <section class="paneeli leve" id="p-asuttamatta">
+    <div>
+      <h2>ASUTTAMATTA</h2>
+      <p class="ingressi"><i>Tontit oli mitattu.</i> · Pielisjärvi 1656–1681 · PIELISJÄRVI-sarjan ensimmäinen kirja</p>
+      <img src="../asuttamatta-t5k8/ASUTTAMATTA-kansi-levitys.jpg" alt="ASUTTAMATTA-kirjan avattu kansi: takakansi tekstineen, selkä ja etukansi." style="width:100%;max-width:980px;height:auto;display:block;box-shadow:0 6px 24px rgba(0,0,0,.18);margin:6px 0 8px">
+      <p class="pieni" style="font-size:14px;color:var(--jaa)">Avattu kansi: takakansi, selkä ja etukansi. Kansi on luonnos, eikä kirjaa ole vielä julkaistu.</p>
+      <div class="haud-luvut">
+        <div><a href="../asuttamatta-t5k8/ASUTTAMATTA-lukunayte.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span>Lukunäyte</span>neljä lukua romaanista · PDF, 18 sivua</a></div>
+        <div><a href="../asuttamatta-t5k8/ASUTTAMATTA-dokumenttiosa.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span>Dokumenttiosa</span>mikä on asiakirjoista ja mikä kirjoitettua · PDF, 9 sivua</a></div>
+      </div>
+      <p>Kesällä 1656 sissit polttivat Brahean, kolme vuotta vanhan kaupungin Lieksanjoen suulla. Se rakennettiin uudelleen, ja raastuvassa riideltiin vielä parikymmentä vuotta. Tammikuussa 1681 raatihuoneen uunia ei enää lämmitetty.</p>
+      <p>Romaani perustuu Brahean raastuvanoikeuden pöytäkirjoihin 1668–1679, Pielisjärven maakirjoihin ja vuoden 1688 käräjien pöytäkirjaan. Dokumenttiosa kertoo, mitkä henkilöt, tapahtumat ja sanat ovat asiakirjoista ja mihin tarina on tehty. © 2026 Juri Jukola · käsikirjoitus, ei saa julkaista edelleen ilman lupaa.</p>
+    </div>
+  </section>
   <section class="paneeli leve" id="p-tietoa">
     <div class="tietoa">
       <div>
@@ -837,11 +866,12 @@
   const $ = id => document.getElementById(id);
 
   // ---------- välilehdet ----------
-  const PANEELIT = ['henkilot', 'paikat', 'tuomiokirjat', 'raportit', 'aikajana', 'luento', 'haudat', 'tietoa'];
+  const PANEELIT = ['henkilot', 'paikat', 'tuomiokirjat', 'raportit', 'aikajana', 'luento', 'haudat', 'esitys', 'asuttamatta', 'tietoa'];
   function avaa(nimi, rullaa) {
     if (!PANEELIT.includes(nimi)) nimi = 'henkilot';
     PANEELIT.forEach(p => $('p-' + p).classList.toggle('auki', p === nimi));
     document.querySelectorAll('.valilehdet a').forEach(a => a.setAttribute('aria-current', a.dataset.p === nimi ? 'page' : 'false'));
+    { const ak = document.querySelector('.valilehdet a[data-p="' + nimi + '"]'); if (ak) ak.parentElement.scrollLeft = Math.max(0, ak.offsetLeft - 40); }
     if (nimi === 'raportit' || nimi === 'aikajana') lataa();
     if (rullaa) document.querySelector('.valilehdet').scrollIntoView({ behavior: 'smooth' });
   }

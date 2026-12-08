@@ -1294,6 +1294,9 @@
     fd.forEach((v, k) => { o[k] = v; });
     if (o.botcheck) return;
     if (Object.keys(o).filter(k => k[0] !== '_' && String(o[k]).trim()).length === 0) { tila.textContent = 'Valitse ainakin yksi vastaus tai kirjoita palaute.'; return; }
+    const kentat = ['kokonaisarvio','aihe_kiinnostava','helppo_seurata','kartat_auttoivat','uutta_tietoa','vakuuttiko','pituus','kayttaako_hakua','lisaa_luentoja','vapaa_palaute'];
+    const t = {}; kentat.forEach(k => { const v = String(o[k] || '').trim(); t[k] = v || '-'; });
+    Object.keys(o).forEach(k => delete o[k]); Object.assign(o, t); o.lomake = 'v1';
     o.access_key = '6861f54e-3d7a-479e-a77e-652a64aa7663'; o.subject = 'Palaute: Brahea-luento Lieksa'; o.from_name = 'Brahea-luennon palautelomake';
     const b = f.querySelector('.laheta'); b.disabled = true; tila.textContent = 'Lähetetään…';
     try {

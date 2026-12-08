@@ -833,11 +833,11 @@
         <fieldset><legend>8. Aiotko kokeilla tämän sivun asiakirjahakua?</legend><div class="vaihto" data-n="kayttaako_hakua" data-v="Kyllä|Ehkä|En"></div></fieldset>
         <fieldset><legend>9. Haluaisitko kuulla lisää vastaavia luentoja?</legend><div class="vaihto" data-n="lisaa_luentoja" data-v="Kyllä|Ehkä|En"></div></fieldset>
         <fieldset><legend>Vapaa palaute</legend><textarea name="vapaa_palaute" rows="6" placeholder="Mikä jäi mieleen, mikä jäi epäselväksi, mistä haluaisit kuulla lisää?"></textarea></fieldset>
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
         <button type="submit" class="laheta">Lähetä palaute</button>
         <p class="palaute-tila" id="palaute-tila" role="status"></p>
       </form>
-      <p class="pieni" style="font-size:14px;color:var(--jaa)">Kaikki kohdat ovat vapaaehtoisia. Palaute menee luennoitsijalle sähköpostina lomakepalvelu FormSubmitin kautta. Lomake ei kysy nimeä eikä sähköpostiosoitetta.</p>
+      <p class="pieni" style="font-size:14px;color:var(--jaa)">Kaikki kohdat ovat vapaaehtoisia. Palaute menee luennoitsijalle sähköpostina lomakepalvelu Web3Formsin kautta. Lomake ei kysy nimeä eikä sähköpostiosoitetta.</p>
       <div class="haud-luvut">
         <div><a href="#esitys" style="text-decoration:none;color:inherit"><span>Luento: esitys</span>kalvot PDF:nä</a></div>
         <div><a href="#henkilot" style="text-decoration:none;color:inherit"><span>Asiakirjahaku</span>hae henkilöitä ja paikkoja</a></div>
@@ -1292,13 +1292,13 @@
     e.preventDefault();
     const fd = new FormData(f); const o = {};
     fd.forEach((v, k) => { o[k] = v; });
-    if (o._honey) return;
+    if (o.botcheck) return;
     if (Object.keys(o).filter(k => k[0] !== '_' && String(o[k]).trim()).length === 0) { tila.textContent = 'Valitse ainakin yksi vastaus tai kirjoita palaute.'; return; }
-    o._subject = 'Palaute: Brahea-luento Lieksa'; o._template = 'table'; o._captcha = 'false';
+    o.access_key = '6861f54e-3d7a-479e-a77e-652a64aa7663'; o.subject = 'Palaute: Brahea-luento Lieksa'; o.from_name = 'Brahea-luennon palautelomake';
     const b = f.querySelector('.laheta'); b.disabled = true; tila.textContent = 'Lähetetään…';
     try {
-      const r = await fetch('https://formsubmit.co/ajax/jujukol@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(o) });
-      if (!r.ok) throw 0;
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(o) });
+      const j = await r.json(); if (!j.success) throw 0;
       f.reset(); tila.textContent = 'Kiitos palautteesta!';
     } catch (_) { tila.textContent = 'Lähetys ei onnistunut. Yritä hetken päästä uudelleen.'; }
     b.disabled = false;

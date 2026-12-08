@@ -190,6 +190,20 @@
     main { padding: 24px 16px 50px; }
     .hakurivi .nappi { flex: 1 1 auto; }
   }
+
+.palaute fieldset{border:0;border-bottom:1px solid #d9d3c4;margin:0;padding:14px 0 16px;min-width:0}
+.palaute legend{font-weight:700;font-size:17px;padding:0;margin-bottom:10px;line-height:1.35}
+.palaute .asteikko,.palaute .vaihto{display:flex;flex-wrap:wrap;gap:8px}
+.palaute label.v{position:relative}
+.palaute label.v input{position:absolute;opacity:0;pointer-events:none}
+.palaute label.v span{display:inline-block;min-width:52px;padding:12px 14px;border:2px solid #b9b2a2;border-radius:10px;text-align:center;font-size:18px;cursor:pointer;background:#fff;user-select:none}
+.palaute label.v input:checked+span{background:#1F2B36;border-color:#1F2B36;color:#fff}
+.palaute label.v input:focus-visible+span{outline:3px solid #B5531F;outline-offset:2px}
+.palaute .selite{font-size:13px;color:var(--jaa);margin:6px 0 0}
+.palaute textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px;border:2px solid #b9b2a2;border-radius:10px}
+.palaute .laheta{margin-top:14px;font:inherit;font-size:18px;font-weight:700;padding:14px 28px;border:0;border-radius:10px;background:#B5531F;color:#fff;cursor:pointer}
+.palaute .laheta:disabled{opacity:.6;cursor:wait}
+.palaute-tila{font-weight:700;margin:12px 0 0}
 </style>
 </head>
 <body>
@@ -223,6 +237,7 @@
     <a href="#haudat" data-p="haudat">Kirkkohaudat</a>
     <a href="#esitys" data-p="esitys">Luento: esitys</a>
     <a href="#asuttamatta" data-p="asuttamatta">ASUTTAMATTA</a>
+    <a href="#palaute" data-p="palaute">Palaute</a>
     <a href="#tietoa" data-p="tietoa">Ohjeet</a>
   </div>
 </nav>
@@ -782,7 +797,7 @@
       <h2>Luento: esitys PDF:nä</h2>
       <p class="ingressi">Lieksan kansalaisopiston luento <i>Sijaitsiko Brahean kaupunki Varasjoen pohjoispuolella?</i> Kalvot kuvateksteineen ja lähteineen yhtenä PDF-tiedostona.</p>
       <div class="haud-luvut">
-        <div><a href="../esitys-r8m3/Brahea-luento-Lieksa.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span>Avaa esitys</span>PDF, 50 sivua · avautuu uuteen ikkunaan</a></div>
+        <div><a href="../esitys-r8m3/Brahea-luento-Lieksa.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span>Avaa esitys</span>PDF, 51 sivua · avautuu uuteen ikkunaan</a></div>
         <div><a href="#luento" style="text-decoration:none;color:inherit"><span>Luento: hauskat</span>kalvon tapaukset tarkemmin</a></div>
         <div><a href="#haudat" style="text-decoration:none;color:inherit"><span>Kirkon alle haudatut</span>koko luettelo 1657–1820</a></div>
       </div>
@@ -801,6 +816,32 @@
       </div>
       <p>Kesällä 1656 sissit polttivat Brahean, kolme vuotta vanhan kaupungin Lieksanjoen suulla. Se rakennettiin uudelleen, ja raastuvassa riideltiin vielä parikymmentä vuotta. Tammikuussa 1681 raatihuoneen uunia ei enää lämmitetty.</p>
       <p>Romaani perustuu Brahean raastuvanoikeuden pöytäkirjoihin 1668–1679, Pielisjärven maakirjoihin ja vuoden 1688 käräjien pöytäkirjaan. Dokumenttiosa kertoo, mitkä henkilöt, tapahtumat ja sanat ovat asiakirjoista ja mihin tarina on tehty. © 2026 Juri Jukola · käsikirjoitus, ei saa julkaista edelleen ilman lupaa.</p>
+    </div>
+  </section>
+  <section class="paneeli leve" id="p-palaute">
+    <div>
+      <h2>Palaute luennosta</h2>
+      <p class="ingressi">Luento <i>Sijaitsiko Brahean kaupunki Varasjoen pohjoispuolella?</i>, Lieksan kansalaisopisto. Vastaaminen vie noin minuutin. Vastaukset ovat nimettömiä.</p>
+      <form id="palaute-lomake" class="palaute">
+        <fieldset><legend>1. Kokonaisarvio luennosta</legend><div class="asteikko" data-n="kokonaisarvio"></div><p class="selite">1 = heikko · 5 = erinomainen</p></fieldset>
+        <fieldset><legend>2. Aihe oli kiinnostava</legend><div class="asteikko" data-n="aihe_kiinnostava"></div><p class="selite">1 = täysin eri mieltä · 5 = täysin samaa mieltä</p></fieldset>
+        <fieldset><legend>3. Esitystä oli helppo seurata</legend><div class="asteikko" data-n="helppo_seurata"></div><p class="selite">1 = täysin eri mieltä · 5 = täysin samaa mieltä</p></fieldset>
+        <fieldset><legend>4. Kartat ja asiakirjojen kuvat auttoivat ymmärtämään</legend><div class="asteikko" data-n="kartat_auttoivat"></div><p class="selite">1 = täysin eri mieltä · 5 = täysin samaa mieltä</p></fieldset>
+        <fieldset><legend>5. Sain uutta tietoa Lieksan historiasta</legend><div class="asteikko" data-n="uutta_tietoa"></div><p class="selite">1 = täysin eri mieltä · 5 = täysin samaa mieltä</p></fieldset>
+        <fieldset><legend>6. Vakuuttiko päätelmä, että Brahea oli Varasjoen pohjoispuolella?</legend><div class="vaihto" data-n="vakuuttiko" data-v="Kyllä|Osittain|Ei|En osaa sanoa"></div></fieldset>
+        <fieldset><legend>7. Luennon pituus oli</legend><div class="vaihto" data-n="pituus" data-v="Liian lyhyt|Sopiva|Liian pitkä"></div></fieldset>
+        <fieldset><legend>8. Aiotko kokeilla tämän sivun asiakirjahakua?</legend><div class="vaihto" data-n="kayttaako_hakua" data-v="Kyllä|Ehkä|En"></div></fieldset>
+        <fieldset><legend>9. Haluaisitko kuulla lisää vastaavia luentoja?</legend><div class="vaihto" data-n="lisaa_luentoja" data-v="Kyllä|Ehkä|En"></div></fieldset>
+        <fieldset><legend>Vapaa palaute</legend><textarea name="vapaa_palaute" rows="6" placeholder="Mikä jäi mieleen, mikä jäi epäselväksi, mistä haluaisit kuulla lisää?"></textarea></fieldset>
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <button type="submit" class="laheta">Lähetä palaute</button>
+        <p class="palaute-tila" id="palaute-tila" role="status"></p>
+      </form>
+      <p class="pieni" style="font-size:14px;color:var(--jaa)">Kaikki kohdat ovat vapaaehtoisia. Palaute menee luennoitsijalle sähköpostina lomakepalvelu FormSubmitin kautta. Lomake ei kysy nimeä eikä sähköpostiosoitetta.</p>
+      <div class="haud-luvut">
+        <div><a href="#esitys" style="text-decoration:none;color:inherit"><span>Luento: esitys</span>kalvot PDF:nä</a></div>
+        <div><a href="#henkilot" style="text-decoration:none;color:inherit"><span>Asiakirjahaku</span>hae henkilöitä ja paikkoja</a></div>
+      </div>
     </div>
   </section>
   <section class="paneeli leve" id="p-tietoa">
@@ -866,7 +907,7 @@
   const $ = id => document.getElementById(id);
 
   // ---------- välilehdet ----------
-  const PANEELIT = ['henkilot', 'paikat', 'tuomiokirjat', 'raportit', 'aikajana', 'luento', 'haudat', 'esitys', 'asuttamatta', 'tietoa'];
+  const PANEELIT = ['henkilot', 'paikat', 'tuomiokirjat', 'raportit', 'aikajana', 'luento', 'haudat', 'esitys', 'asuttamatta', 'palaute', 'tietoa'];
   function avaa(nimi, rullaa) {
     if (!PANEELIT.includes(nimi)) nimi = 'henkilot';
     PANEELIT.forEach(p => $('p-' + p).classList.toggle('auki', p === nimi));
@@ -1233,6 +1274,35 @@
   $('tklomake').addEventListener('submit', e => { e.preventDefault(); haeTk(); });
 
   avaa(location.hash.slice(1) || (new URLSearchParams(location.search).get('q') ? 'raportit' : 'henkilot'));
+})();
+
+(function(){
+  const f = document.getElementById('palaute-lomake'); if (!f) return;
+  f.querySelectorAll('.asteikko').forEach(d => {
+    for (let i = 1; i <= 5; i++) { const l = document.createElement('label'); l.className = 'v';
+      l.innerHTML = '<input type="radio" name="' + d.dataset.n + '" value="' + i + '"><span>' + i + '</span>'; d.appendChild(l); }
+  });
+  f.querySelectorAll('.vaihto').forEach(d => {
+    d.dataset.v.split('|').forEach(t => { const l = document.createElement('label'); l.className = 'v';
+      const i = document.createElement('input'); i.type = 'radio'; i.name = d.dataset.n; i.value = t;
+      const s = document.createElement('span'); s.textContent = t; l.append(i, s); d.appendChild(l); });
+  });
+  const tila = document.getElementById('palaute-tila');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(f); const o = {};
+    fd.forEach((v, k) => { o[k] = v; });
+    if (o._honey) return;
+    if (Object.keys(o).filter(k => k[0] !== '_' && String(o[k]).trim()).length === 0) { tila.textContent = 'Valitse ainakin yksi vastaus tai kirjoita palaute.'; return; }
+    o._subject = 'Palaute: Brahea-luento Lieksa'; o._template = 'table'; o._captcha = 'false';
+    const b = f.querySelector('.laheta'); b.disabled = true; tila.textContent = 'Lähetetään…';
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/jujukol@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(o) });
+      if (!r.ok) throw 0;
+      f.reset(); tila.textContent = 'Kiitos palautteesta!';
+    } catch (_) { tila.textContent = 'Lähetys ei onnistunut. Yritä hetken päästä uudelleen.'; }
+    b.disabled = false;
+  });
 })();
 </script>
 </body>

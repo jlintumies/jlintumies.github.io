@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kruunun kala ja kansan kala – kalastus Pielisellä ja Lieksanjoella 1650–2026 – videoesitelmä</title>
+<style>
+body{margin:0;background:#1f2a36;color:#eef2f5;font-family:Calibri,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 40px}
+h1{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:1.7rem;margin:0 0 6px}
+p{margin:6px 0;color:#c9d3db}
+video{width:100%;height:auto;margin-top:16px;background:#000;border-radius:4px}
+a{color:#e0a95a}
+.laskuri{font-size:.9rem;color:#9fb0bd;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Kruunun kala ja kansan kala</h1>
+<p>Kalastus Pielisellä, Lieksanjoella ja Pielisjärven pitäjässä 1650–2026</p>
+<p>Juri Jukola · videoesitelmä, noin 36 minuuttia</p>
+<video controls preload="metadata" playsinline poster="kansi.jpg">
+<source src="Kruunun-kala.mp4" type="video/mp4">
+Selaimesi ei näytä videota. <a href="Kruunun-kala.mp4">Lataa video tästä.</a>
+</video>
+<p><a href="Kruunun-kala-kalvot.pdf">Kalvot PDF:nä</a> · Aiemmat esitelmät: <a href="../video-k7w3/">Sijaitsiko Brahean kaupunki Varasjoen pohjoispuolella?</a> · <a href="../video-n4h8/">Brahean ihmiset</a> · <a href="../video-q2v6/">Vuokraajien aika</a> · <a href="../video-t6h3/">Talot kaupungin alla</a> · <a href="../video-w5s9/">Laki, synti ja sakko</a></p>
+<p class="laskuri" id="laskuri" hidden></p>
+<script>
+(function(){
+var A='https://abacus.jasoncameron.dev/',K='jlintumies-esitelmat/m2k9',el=document.getElementById('laskuri'),s=0,t=0;
+function kk(n){return n.toLocaleString('fi-FI')+(n==1?' kerran':' kertaa')}
+function nayta(){if(s){el.textContent='Sivulla käyty '+kk(s)+(t?' · video käynnistetty '+kk(t):'');el.hidden=false;}}
+fetch(A+'hit/'+K).then(function(r){return r.json()}).then(function(j){s=j.value;nayta()}).catch(function(){});
+fetch(A+'get/'+K+'-toisto').then(function(r){return r.ok?r.json():{value:0}}).then(function(j){t=j.value||0;nayta()}).catch(function(){});
+var v=document.querySelector('video'),kerran=false;
+v.addEventListener('play',function(){if(kerran)return;kerran=true;fetch(A+'hit/'+K+'-toisto').then(function(r){return r.json()}).then(function(j){t=j.value;nayta()}).catch(function(){});});
+})();
+</script>
+</main>
+</body>
+</html>

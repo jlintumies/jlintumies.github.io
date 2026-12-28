@@ -12,6 +12,7 @@ h1{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:1.7rem;margin:
 p{margin:6px 0;color:#c9d3db}
 video{width:100%;height:auto;margin-top:16px;background:#000;border-radius:4px}
 a{color:#e0a95a}
+.laskuri{font-size:.9rem;color:#9fb0bd;margin-top:14px}
 </style>
 </head>
 <body>
@@ -24,6 +25,17 @@ a{color:#e0a95a}
 Selaimesi ei näytä videota. <a href="Laki-synti-ja-sakko.mp4">Lataa video tästä.</a>
 </video>
 <p><a href="Laki-synti-ja-sakko-kalvot.pdf">Kalvot PDF:nä</a> · Aiemmat esitelmät: <a href="../video-k7w3/">Sijaitsiko Brahean kaupunki Varasjoen pohjoispuolella?</a> · <a href="../video-n4h8/">Brahean ihmiset</a> · <a href="../video-q2v6/">Vuokraajien aika</a> · <a href="../video-t6h3/">Talot kaupungin alla</a></p>
+<p class="laskuri" id="laskuri" hidden></p>
+<script>
+(function(){
+var A='https://abacus.jasoncameron.dev/',K='jlintumies-esitelmat/w5s9',el=document.getElementById('laskuri'),s=0,t=0;
+function nayta(){if(s){el.textContent='Sivulla käyty '+s.toLocaleString('fi-FI')+' kertaa'+(t?' · video käynnistetty '+t.toLocaleString('fi-FI')+' kertaa':'');el.hidden=false;}}
+fetch(A+'hit/'+K).then(function(r){return r.json()}).then(function(j){s=j.value;nayta()}).catch(function(){});
+fetch(A+'get/'+K+'-toisto').then(function(r){return r.ok?r.json():{value:0}}).then(function(j){t=j.value||0;nayta()}).catch(function(){});
+var v=document.querySelector('video'),kerran=false;
+v.addEventListener('play',function(){if(kerran)return;kerran=true;fetch(A+'hit/'+K+'-toisto').then(function(r){return r.json()}).then(function(j){t=j.value;nayta()}).catch(function(){});});
+})();
+</script>
 </main>
 </body>
 </html>

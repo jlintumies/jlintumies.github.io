@@ -1341,5 +1341,18 @@
   });
 })();
 </script>
+<script>
+(function(){
+var A='https://abacus.jasoncameron.dev/get/jlintumies-esitelmat/';
+document.querySelectorAll('a.esit-kortti[href*="video-"]').forEach(function(a){
+  var m=a.getAttribute('href').match(/video-(\w+)/); if(!m)return;
+  fetch(A+m[1]).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j||!j.value)return;
+    var meta=a.querySelector('.meta'); var sp=document.createElement('span'); sp.className='esit-laskuri';
+    sp.textContent=' · '+j.value.toLocaleString('fi-FI')+' käyntiä'; meta.appendChild(sp);
+  }).catch(function(){});
+});
+})();
+</script>
 </body>
 </html>

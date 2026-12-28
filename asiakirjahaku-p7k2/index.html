@@ -1349,7 +1349,7 @@ document.querySelectorAll('a.esit-kortti[href*="video-"]').forEach(function(a){
   fetch(A+m[1]).then(function(r){return r.ok?r.json():null}).then(function(j){
     if(!j||!j.value)return;
     var meta=a.querySelector('.meta'); var sp=document.createElement('span'); sp.className='esit-laskuri';
-    sp.textContent=' · '+j.value.toLocaleString('fi-FI')+' käyntiä'; meta.appendChild(sp);
+    sp.textContent=' · '+j.value.toLocaleString('fi-FI')+(j.value==1?' käynti':' käyntiä'); meta.appendChild(sp);
   }).catch(function(){});
 });
 })();

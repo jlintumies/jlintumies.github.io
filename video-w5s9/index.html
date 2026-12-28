@@ -29,7 +29,8 @@ Selaimesi ei näytä videota. <a href="Laki-synti-ja-sakko.mp4">Lataa video täs
 <script>
 (function(){
 var A='https://abacus.jasoncameron.dev/',K='jlintumies-esitelmat/w5s9',el=document.getElementById('laskuri'),s=0,t=0;
-function nayta(){if(s){el.textContent='Sivulla käyty '+s.toLocaleString('fi-FI')+' kertaa'+(t?' · video käynnistetty '+t.toLocaleString('fi-FI')+' kertaa':'');el.hidden=false;}}
+function kk(n){return n.toLocaleString('fi-FI')+(n==1?' kerran':' kertaa')}
+function nayta(){if(s){el.textContent='Sivulla käyty '+kk(s)+(t?' · video käynnistetty '+kk(t):'');el.hidden=false;}}
 fetch(A+'hit/'+K).then(function(r){return r.json()}).then(function(j){s=j.value;nayta()}).catch(function(){});
 fetch(A+'get/'+K+'-toisto').then(function(r){return r.ok?r.json():{value:0}}).then(function(j){t=j.value||0;nayta()}).catch(function(){});
 var v=document.querySelector('video'),kerran=false;

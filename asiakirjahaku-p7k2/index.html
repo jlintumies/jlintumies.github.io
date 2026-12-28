@@ -47,6 +47,17 @@
   /* ---------- runko ---------- */
   main { max-width: 1180px; margin: 0 auto; padding: 34px 28px 60px; }
   .paneeli { display: none; }
+  .esit-ryhma { font-family: 'Spectral', serif; font-weight: 600; font-size: 22px; color: var(--meri); margin: 26px 0 10px; }
+  .esit-kortit { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin: 0 0 10px; }
+  .esit-kortti { display: block; background: #fff; border: 1px solid #dde3e8; border-top: 4px solid var(--leima); color: var(--muste); text-decoration: none; transition: box-shadow .15s, transform .15s; }
+  a.esit-kortti:hover { box-shadow: 0 6px 20px rgba(31,43,54,.14); transform: translateY(-2px); }
+  .esit-kortti img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-bottom: 1px solid #e6e9ec; }
+  .esit-kortti .teksti { padding: 12px 14px 14px; }
+  .esit-kortti h3 { font-family: 'Spectral', serif; font-weight: 600; font-size: 19px; color: var(--meri); margin: 0 0 4px; line-height: 1.2; }
+  .esit-kortti .meta { font-size: 13px; color: var(--leima); letter-spacing: .03em; margin-bottom: 6px; }
+  .esit-kortti p { font-size: 15px; color: var(--jaa); margin: 0; line-height: 1.45; }
+  .esit-kortti.tulossa { border-top-color: #b9c2ca; }
+  .esit-kortti.tulossa img { filter: grayscale(.5) opacity(.8); }
   .haud-luvut { display: flex; flex-wrap: wrap; gap: 14px; margin: 14px 0 18px; }
   .haud-luvut div { flex: 1 1 200px; background: #fff; border: 1px solid #dde3e8; border-top: 4px solid var(--leima, #B8511F); padding: 12px 14px; font-size: 15px; }
   .haud-luvut span { display: block; font-family: 'Spectral', serif; font-weight: 600; font-size: 30px; color: var(--meri); }
@@ -236,6 +247,7 @@
     <a href="#luento" data-p="luento">Luento: hauskat</a>
     <a href="#haudat" data-p="haudat">Kirkkohaudat</a>
     <a href="#esitys" data-p="esitys">Luento: esitys</a>
+    <a href="#esitelmat" data-p="esitelmat">Esitelmät ja kartat</a>
     <a href="#asuttamatta" data-p="asuttamatta">ASUTTAMATTA</a>
     <a href="#palaute" data-p="palaute">Palaute</a>
     <a href="#tietoa" data-p="tietoa">Ohjeet</a>
@@ -804,6 +816,27 @@
       <p>Esityksen sisältö on © 2026 Juri Jukola. Kuvien lähteet ja oikeudet ovat kuvateksteissä.</p>
     </div>
   </section>
+  <section class="paneeli leve" id="p-esitelmat">
+    <div>
+      <h2>Esitelmät ja kartat</h2>
+      <p class="ingressi">Kertojan äänellä kulkevat videoesitelmät Brahean kaupungista ja Lieksan vanhasta kylästä sekä kokonaisiksi kootut vanhat kartat. Valinta avautuu uuteen välilehteen.</p>
+      <div class="esit-ryhma">Videoesitelmät</div>
+      <div class="esit-kortit">
+        <a class="esit-kortti" href="../video-k7w3/" target="_blank" rel="noopener"><img src="esitelmat/k7w3.jpg" alt="" loading="lazy"><div class="teksti"><div class="meta">1 · Video, noin 31 min</div><h3>Sijaitsiko Brahean kaupunki Varasjoen pohjoispuolella?</h3><p>Asiakirjoihin perustuva uusi tulkinta Brahean ja Lieksan vanhan kirkon paikasta. Lieksan kansalaisopiston luento.</p></div></a>
+        <a class="esit-kortti" href="../video-n4h8/" target="_blank" rel="noopener"><img src="esitelmat/n4h8.jpg" alt="" loading="lazy"><div class="teksti"><div class="meta">2 · Video, noin 33 min</div><h3>Brahean ihmiset</h3><p>Ketä Lieksanjoen suulla asui ennen kaupunkia, sen aikana ja sen jälkeen, 1618–1729.</p></div></a>
+        <a class="esit-kortti" href="../video-q2v6/" target="_blank" rel="noopener"><img src="esitelmat/q2v6.jpg" alt="" loading="lazy"><div class="teksti"><div class="meta">3 · Video, noin 32 min</div><h3>Vuokraajien aika</h3><p>Pielisjärvi 1681–1725: verot, nälkä ja Simon Affleck.</p></div></a>
+        <a class="esit-kortti" href="../video-t6h3/" target="_blank" rel="noopener"><img src="esitelmat/t6h3.jpg" alt="" loading="lazy"><div class="teksti"><div class="meta">4 · Video, noin 34 min</div><h3>Talot kaupungin alla</h3><p>Lieksan tilat ja talot 1618–1840 aikajärjestyksessä, talojen siirtymät animaatioina vuosien 1838–1840 isojakokartan päällä.</p></div></a>
+        <div class="esit-kortti tulossa"><img src="esitelmat/laki.jpg" alt="" loading="lazy"><div class="teksti"><div class="meta">5 · Tulossa</div><h3>Laki, synti ja sakko</h3><p>Oikeus Braheassa ja Pielisjärvellä 1653–1800: lait, sakot, häpeärangaistukset ja kuolemantuomion pitkä tie. Video julkaistaan, kun kerronta valmistuu.</p></div></div>
+      </div>
+      <div class="esit-ryhma">Kartat</div>
+      <div class="esit-kortit">
+        <a class="esit-kortti" href="../kartat-m3v8/Brahea-ja-ymparisto.jpg" target="_blank" rel="noopener"><img src="esitelmat/kartta-brahea.jpg" alt="" loading="lazy"><div class="teksti"><div class="meta">Kartta · JPG, 1,5 Mt</div><h3>Vanha Brahea ja ympäristö</h3><p>Brahean kaupunki, kirkot, hovi, skanssi ja kylän talot merkittyinä vuosien 1838–1840 isojakokartan pohjalle.</p></div></a>
+        <a class="esit-kortti" href="../kartat-m3v8/Lieksa-verollepanokartta-1818-1819.jpg" target="_blank" rel="noopener"><img src="esitelmat/kartta1818.jpg" alt="" loading="lazy"><div class="teksti"><div class="meta">Kartta · JPG, 16 Mt, 9 103 × 12 498 px</div><h3>Lieksan kylän verollepanokartta 1818–1819</h3><p>Carl Gabr. Backmanin kartan kaikki 12 lehteä (125:1 Lieksa 4:2a–l) koottuna yhdeksi kartaksi. Lähde: Kansallisarkisto.</p></div></a>
+        <a class="esit-kortti" href="../kartat-m3v8/Lieksa-isojakokartta-1838-1840.jpg" target="_blank" rel="noopener"><img src="esitelmat/kartta1838.jpg" alt="" loading="lazy"><div class="teksti"><div class="meta">Kartta · JPG, 5,5 Mt, 3 738 × 5 458 px</div><h3>Lieksan isojakokartta 1838–1840</h3><p>A. J. v. Fieandtin isojakokartan vuoden 1914 jäljennöksen lehdet 1 ja 2a–2d koottuna. Lehdet 2e–2g puuttuvat. Lähde: Maanmittauslaitos.</p></div></a>
+      </div>
+      <p class="pieni" style="font-size:14px;color:var(--jaa)">Kootuissa kartoissa lehdet on sovitettu yhteen viivojen ja palstanumeroiden jatkuvuuden perusteella; saumoissa voi olla pieniä heittoja. Esitelmien sisältö © 2026 Juri Jukola.</p>
+    </div>
+  </section>
   <section class="paneeli leve" id="p-asuttamatta">
     <div>
       <h2>ASUTTAMATTA</h2>
@@ -907,7 +940,7 @@
   const $ = id => document.getElementById(id);
 
   // ---------- välilehdet ----------
-  const PANEELIT = ['henkilot', 'paikat', 'tuomiokirjat', 'raportit', 'aikajana', 'luento', 'haudat', 'esitys', 'asuttamatta', 'palaute', 'tietoa'];
+  const PANEELIT = ['henkilot', 'paikat', 'tuomiokirjat', 'raportit', 'aikajana', 'luento', 'haudat', 'esitys', 'esitelmat', 'asuttamatta', 'palaute', 'tietoa'];
   function avaa(nimi, rullaa) {
     if (!PANEELIT.includes(nimi)) nimi = 'henkilot';
     PANEELIT.forEach(p => $('p-' + p).classList.toggle('auki', p === nimi));

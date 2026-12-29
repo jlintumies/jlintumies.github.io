@@ -12,7 +12,6 @@ h1{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:1.7rem;margin:
 p{margin:6px 0;color:#c9d3db}
 video{width:100%;height:auto;margin-top:16px;background:#000;border-radius:4px}
 a{color:#e0a95a}
-.laskuri{font-size:.9rem;color:#9fb0bd;margin-top:14px}
 </style>
 </head>
 <body>
@@ -25,16 +24,12 @@ a{color:#e0a95a}
 Selaimesi ei näytä videota. <a href="Linnan-kaupunki.mp4">Lataa video tästä.</a>
 </video>
 <p><a href="Linnan-kaupunki-kalvot.pdf">Kalvot PDF:nä</a> · Aiemmat esitelmät: <a href="../video-k7w3/">Sijaitsiko Brahean kaupunki Varasjoen pohjoispuolella?</a> · <a href="../video-n4h8/">Brahean ihmiset</a> · <a href="../video-q2v6/">Vuokraajien aika</a> · <a href="../video-t6h3/">Talot kaupungin alla</a> · <a href="../video-w5s9/">Laki, synti ja sakko</a> · <a href="../video-m2k9/">Kruunun kala ja kansan kala</a> · <a href="../video-h7c4/">Tähikki, Lämmikki ja Mansikki</a> · <a href="../video-p5r2/">Lös och ledig</a></p>
-<p class="laskuri" id="laskuri" hidden></p>
 <script>
 (function(){
-var A='https://abacus.jasoncameron.dev/',K='jlintumies-esitelmat/k3j8',el=document.getElementById('laskuri'),s=0,t=0;
-function kk(n){return n.toLocaleString('fi-FI')+(n==1?' kerran':' kertaa')}
-function nayta(){if(s){el.textContent='Sivulla käyty '+kk(s)+(t?' · video käynnistetty '+kk(t):'');el.hidden=false;}}
-fetch(A+'hit/'+K).then(function(r){return r.json()}).then(function(j){s=j.value;nayta()}).catch(function(){});
-fetch(A+'get/'+K+'-toisto').then(function(r){return r.ok?r.json():{value:0}}).then(function(j){t=j.value||0;nayta()}).catch(function(){});
+var A='https://abacus.jasoncameron.dev/hit/',K='jlintumies-esitelmat/k3j8';
+fetch(A+K).catch(function(){});
 var v=document.querySelector('video'),kerran=false;
-v.addEventListener('play',function(){if(kerran)return;kerran=true;fetch(A+'hit/'+K+'-toisto').then(function(r){return r.json()}).then(function(j){t=j.value;nayta()}).catch(function(){});});
+if(v)v.addEventListener('play',function(){if(kerran)return;kerran=true;fetch(A+K+'-toisto').catch(function(){});});
 })();
 </script>
 </main>
